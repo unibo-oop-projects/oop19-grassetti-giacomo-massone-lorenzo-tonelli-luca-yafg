@@ -1,3 +1,10 @@
+/**
+ * @author Giacomo Grassetti
+ * @version 1.0 
+ * This class represent a Character.
+ * 
+ */
+
 package model;
 
 import java.io.FileInputStream; 
