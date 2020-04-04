@@ -16,9 +16,8 @@ public class TestCharacter extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        System.out.println();
-        File absolutePath = new File("src/main/resources/character/prova.png");
-        c1 = new Character(absolutePath.getAbsolutePath());
+        
+        c1 = new Character("src/main/resources/character/prova.png");
         
         //Creating a Group object  
         HBox root = new HBox(c1.getImageView());
