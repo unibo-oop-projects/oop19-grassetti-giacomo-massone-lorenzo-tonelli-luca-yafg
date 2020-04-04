@@ -4,7 +4,9 @@ import java.io.File;
 
 import javafx.application.Application;
 import javafx.scene.Group;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import model.Character;
 
@@ -19,7 +21,7 @@ public class TestCharacter extends Application {
         c1 = new Character(absolutePath.getAbsolutePath());
         
         //Creating a Group object  
-        Group root = new Group(c1.getImageView());  
+        HBox root = new HBox(c1.getImageView());
         
         //Creating a scene object 
         Scene scene = new Scene(root, 600, 500);  
