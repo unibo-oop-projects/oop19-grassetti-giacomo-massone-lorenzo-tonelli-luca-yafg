@@ -7,7 +7,6 @@ public abstract class AttackCommand implements Command{
 	/**
 	 * the type of attack depends on the move ( light, strong, special)
 	 */
-	@Override
 	public void execute() {
 		// the modus operandi for all "commands"
 		hit();
