@@ -19,7 +19,7 @@ import model.Floor;
 public class TestGraphicsContent extends Application {
     private Floor floor;
     private Character c1;
-    private static final double W = 600, H = 400;
+    private static final double W = 1280, H = 800;
 
     public void start(Stage stage) throws Exception {
        
