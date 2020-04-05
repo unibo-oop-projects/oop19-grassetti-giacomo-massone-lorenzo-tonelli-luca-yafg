@@ -1,26 +1,27 @@
 package controllers.commands;
 
+import model.Character;
+
 public class Movement implements Command{
     
     /**
-     * @param takes the direction of the movement ( up, down, left, right or a jump ).
+     * @param c - takes in input the character that moves;
+     * @param dir - takes the direction of the movement ( up, down, left, right or a jump ).
+     * 
      */
-    public void execute(MOVEMENT dir) {
+    public void move(Character c , MOVEMENT dir) {
         switch (dir) {
         case UP:
-            System.out.println("Up");
+            c.setY((int)c.getY()-5);
             break;
         case DOWN:
-            System.out.println("Down");
+            c.setY((int)c.getY()+5);
             break;
         case RIGHT:
-            System.out.println("Right");
+            c.setX((int)c.getX()+5);
             break;
         case LEFT:
-            System.out.println("Left");
-            break;
-        case JUMP:
-            System.out.println("Jump");
+            c.setX((int)c.getX()-5);
             break;
         }
     }

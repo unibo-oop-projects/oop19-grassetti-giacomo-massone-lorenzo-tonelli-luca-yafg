@@ -8,7 +8,7 @@ import model.Character;
 
 public class TestCharacter extends Application {
     
-   private Character c1;
+   public Character c1;
 
     @Override
     public void start(Stage stage) throws Exception {

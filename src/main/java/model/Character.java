@@ -83,4 +83,5 @@ public class Character {
     public double getHeight() {
         return this.sprite.getFitHeight();
     }
+    
 }
