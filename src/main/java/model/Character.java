@@ -34,7 +34,7 @@ public class Character {
         
         //Setting the position of the image default
         sprite.setX(50); 
-        sprite.setY(800); 
+        sprite.setY(450); 
         
         //setting the fit height and width of the image view default 
         sprite.setFitHeight(400); 

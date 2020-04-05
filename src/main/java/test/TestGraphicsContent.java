@@ -25,6 +25,7 @@ public class TestGraphicsContent extends Application {
        
         Group root = new Group();
         root.setId("pane");
+       
         /*BackgroundImage bkim = new BackgroundImage(new Image(new FileInputStream("src/main/resources/character/background.png")), 
                 BackgroundRepeat.REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.DEFAULT,
                 BackgroundSize.DEFAULT);

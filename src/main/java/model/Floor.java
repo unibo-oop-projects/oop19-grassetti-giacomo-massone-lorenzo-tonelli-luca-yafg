@@ -32,10 +32,10 @@ public class Floor{
      
      //Setting the position of the image 
      floor.setX(0);
-     floor.setY(1000);
+     floor.setY(650);
      
      //setting the fit height and width of the image view 
-     floor.setFitHeight(455);
+     floor.setFitHeight(300);
      floor.setFitWidth(1920);
      
      //Setting the preserve ratio of the image view 
