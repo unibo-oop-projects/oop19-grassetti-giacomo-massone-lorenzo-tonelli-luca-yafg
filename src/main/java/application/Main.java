@@ -54,12 +54,6 @@ public final class Main extends Application {
             }
         });
 
-        scene.setOnKeyReleased(new EventHandler<KeyEvent>() {
-            @Override
-            public void handle(KeyEvent event) {
-
-            }
-        });
 
         stage.setScene(scene);
         stage.show();

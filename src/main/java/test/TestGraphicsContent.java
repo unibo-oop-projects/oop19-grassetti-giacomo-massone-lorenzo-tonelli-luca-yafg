@@ -4,13 +4,14 @@ import java.io.File;
 import java.io.FileInputStream;
 
 import javafx.application.Application;
-
+import javafx.event.EventHandler;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 import model.Character;
 import model.Floor;
@@ -18,6 +19,7 @@ import model.Floor;
 public class TestGraphicsContent extends Application {
     private Floor floor;
     private Character c1;
+    private static final double W = 600, H = 400;
 
     public void start(Stage stage) throws Exception {
        
@@ -49,7 +51,37 @@ public class TestGraphicsContent extends Application {
         root.getChildren().add(c1.getImageView());
         
         //Creating a scene object 
-        Scene scene = new Scene(root, stage.getHeight(), stage.getWidth());
+        Scene scene = new Scene(root, W, H);
+        
+        //Adding a Key Listener to "scene"
+        scene.setOnKeyPressed(new EventHandler<KeyEvent>() {
+            @Override
+            public void handle(KeyEvent event) {
+                switch (event.getText()) {
+                case "w":
+                    System.out.println("Up");
+                    break;
+                case "s":
+                    System.out.println("Down");
+                    break;
+                case "d":
+                    System.out.println("Right");
+                    break;
+                case "a":
+                    System.out.println("Left");
+                    break;
+                case "c":
+                    System.out.println("Light Attack");
+                    break;
+                case "v":
+                    System.out.println("Heavy Attack");
+                    break;
+                case "b":
+                    System.out.println("Special Move");
+                    break;
+                }
+            }
+        });
 
         //Setting title to the Stage 
         stage.setTitle("Loading an image");  
@@ -57,7 +89,7 @@ public class TestGraphicsContent extends Application {
         //Adding scene to the stage 
         stage.setScene(scene);
         
-        //Displaying the contents of the stage 
+        //Displaying the contents of the stage
         stage.show();
         
         
