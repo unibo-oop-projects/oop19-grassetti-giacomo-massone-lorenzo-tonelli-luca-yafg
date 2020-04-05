@@ -6,3 +6,4 @@ out/
 # Ignored, as Gradle Buildship generates it on import / refresh
 .classpath
 .metadata/.lock
+.metadata/.lock
