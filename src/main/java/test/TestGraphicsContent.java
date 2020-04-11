@@ -16,10 +16,11 @@ import model.Character;
 import model.Floor;
 
 public class TestGraphicsContent extends Application {
+    private static final double W_STAGE = 1280, H_STAGE = 800;
     private Floor floor;
     private Character c1;
     private Movement m1;
-    private static final double W = 1280, H = 800;
+    
 
     public void start(Stage stage) throws Exception {
        
@@ -53,7 +54,11 @@ public class TestGraphicsContent extends Application {
         root.getChildren().add(c1.getImageView());
         
         //Creating a scene object 
-        Scene scene = new Scene(root, W, H);
+        Scene scene = new Scene(root, W_STAGE, H_STAGE);
+        
+        //Set Height and Width FLOOR
+        floor.setWidth(W_STAGE);
+        floor.setY(H_STAGE-floor.getHeight()/2);
         
         //Adding a Key Listener to "scene"
         scene.setOnKeyPressed(new EventHandler<KeyEvent>() {
