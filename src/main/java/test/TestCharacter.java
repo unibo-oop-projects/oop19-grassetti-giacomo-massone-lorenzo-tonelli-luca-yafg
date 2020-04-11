@@ -1,10 +1,6 @@
 package test;
 
-import java.io.File;
-
 import javafx.application.Application;
-import javafx.scene.Group;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
@@ -12,7 +8,7 @@ import model.Character;
 
 public class TestCharacter extends Application {
     
-   private Character c1;
+   public Character c1;
 
     @Override
     public void start(Stage stage) throws Exception {

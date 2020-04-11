@@ -1,14 +1,13 @@
 package test;
 
-import java.io.File;
 import java.io.FileInputStream;
 
+import controllers.commands.Command;
+import controllers.commands.Movement;
 import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.scene.Group;
 import javafx.scene.Scene;
-import javafx.scene.canvas.Canvas;
-import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
@@ -19,6 +18,7 @@ import model.Floor;
 public class TestGraphicsContent extends Application {
     private Floor floor;
     private Character c1;
+    private Movement m1;
     private static final double W = 1280, H = 800;
 
     public void start(Stage stage) throws Exception {
@@ -38,6 +38,7 @@ public class TestGraphicsContent extends Application {
         
         floor = new Floor("src/main/resources/character/test.png");
         c1 = new Character("src/main/resources/character/prova.png");
+        m1 = new Movement();
         ImageView backgroundImg = new ImageView(new Image(new FileInputStream("src/main/resources/character/background.png")));
         
         /*
@@ -60,15 +61,19 @@ public class TestGraphicsContent extends Application {
             public void handle(KeyEvent event) {
                 switch (event.getText()) {
                 case "w":
+                    m1.move(c1, Command.MOVEMENT.UP);
                     System.out.println("Up");
                     break;
                 case "s":
+                    m1.move(c1, Command.MOVEMENT.DOWN);
                     System.out.println("Down");
                     break;
                 case "d":
+                    m1.move(c1, Command.MOVEMENT.RIGHT);
                     System.out.println("Right");
                     break;
                 case "a":
+                    m1.move(c1, Command.MOVEMENT.LEFT);
                     System.out.println("Left");
                     break;
                 case "c":
@@ -97,8 +102,7 @@ public class TestGraphicsContent extends Application {
     }
     
     public static void main(String[] args) {
-        launch();
-        
+        launch();  
     }
 
 }

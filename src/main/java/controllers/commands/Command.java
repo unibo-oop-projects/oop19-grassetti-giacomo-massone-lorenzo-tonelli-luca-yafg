@@ -1,22 +1,22 @@
 package controllers.commands;
 
 public interface Command {
-
-    public enum TYPE {
-
-        JUMP;
-
-        public enum ATTACK {
-            LIGHT_ATTACK, STRONG_ATTACK, SPECIAL_MOVE;
-        }
-
-        public enum MOVEMENT {
-            UP, DOWN, LEFT, RIGHT
-        }
-
+    /**
+     * @author Lorenzo
+     * The type of attacks we can manage.
+     */
+    public enum ATTACK {
+        LIGHT_ATTACK, STRONG_ATTACK, SPECIAL_MOVE;
     }
-
-    // method to execute the proper action of the class
-    public abstract void execute();
-
+    
+    /**
+     * 
+     * @author Lorenzo
+     * The type of Movement we can manage.
+     * No "down movement" included. Also, Jump corresponds to a movement of up type.
+     */
+    public enum MOVEMENT {
+        UP, DOWN, LEFT, RIGHT;
+    }
+    
 }
