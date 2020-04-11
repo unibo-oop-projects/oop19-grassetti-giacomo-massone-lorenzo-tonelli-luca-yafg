@@ -27,14 +27,15 @@ public class Character {
      * @param path required
      * @throws FileNotFoundException if path is not valid.
      */
+    
     public Character(String path) throws FileNotFoundException {
         this.path = path.toString();
         this.sprite_image = new Image(new FileInputStream(this.path));
         this.sprite = new ImageView(this.sprite_image); 
         
         //Setting the position of the image default
-        sprite.setX(50); 
-        sprite.setY(450); 
+        sprite.setX(50);
+        sprite.setY(450);
         
         //setting the fit height and width of the image view default 
         sprite.setFitHeight(400); 
@@ -57,6 +58,7 @@ public class Character {
     /** set position x of the Character */
     public void setX(int value){
         this.sprite.setX(value);
+        
     }
     
     /** set position y of the Character */
