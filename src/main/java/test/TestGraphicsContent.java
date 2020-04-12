@@ -5,12 +5,10 @@ import java.io.FileInputStream;
 import controllers.commands.Command;
 import controllers.commands.Movement;
 import javafx.application.Application;
-import javafx.event.EventHandler;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 import model.Character;
 import model.Floor;
@@ -56,39 +54,37 @@ public class TestGraphicsContent extends Application {
         Scene scene = new Scene(root, W, H);
         
         //Adding a Key Listener to "scene"
-        scene.setOnKeyPressed(new EventHandler<KeyEvent>() {
-            @Override
-            public void handle(KeyEvent event) {
-                switch (event.getText()) {
-                case "w":
-                    m1.move(c1, Command.MOVEMENT.UP);
-                    System.out.println("Up");
-                    break;
-                case "s":
-                    m1.move(c1, Command.MOVEMENT.DOWN);
-                    System.out.println("Down");
-                    break;
-                case "d":
-                    m1.move(c1, Command.MOVEMENT.RIGHT);
-                    System.out.println("Right");
-                    break;
-                case "a":
-                    m1.move(c1, Command.MOVEMENT.LEFT);
-                    System.out.println("Left");
-                    break;
-                case "c":
-                    System.out.println("Light Attack");
-                    break;
-                case "v":
-                    System.out.println("Heavy Attack");
-                    break;
-                case "b":
-                    System.out.println("Special Move");
-                    break;
-                }
+        
+        scene.setOnKeyPressed(event -> {
+            switch (event.getText()) {
+            case "w":
+                m1.move(c1, Command.MOVEMENT.UP);
+                System.out.println("Up");
+                break;
+            case "s":
+                m1.move(c1, Command.MOVEMENT.DOWN);
+                System.out.println("Down");
+                break;
+            case "d":
+                m1.move(c1, Command.MOVEMENT.RIGHT);
+                System.out.println("Right");
+                break;
+            case "a":
+                m1.move(c1, Command.MOVEMENT.LEFT);
+                System.out.println("Left");
+                break;
+            case "c":
+                System.out.println("Light Attack");
+                break;
+            case "v":
+                System.out.println("Heavy Attack");
+                break;
+            case "b":
+                System.out.println("Special Move");
+                break;
             }
         });
-
+        
         //Setting title to the Stage 
         stage.setTitle("Loading an image");  
         
@@ -97,7 +93,6 @@ public class TestGraphicsContent extends Application {
         
         //Displaying the contents of the stage
         stage.show();
-        
         
     }
     
