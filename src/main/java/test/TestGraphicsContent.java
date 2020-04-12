@@ -15,9 +15,8 @@ import model.Floor;
 
 public class TestGraphicsContent extends Application {
     private Floor floor;
-    private Character c1;
-    private Movement m1;
     private static final double W = 1280, H = 800;
+    private Character c1;
 
     public void start(Stage stage) throws Exception {
        
@@ -36,7 +35,6 @@ public class TestGraphicsContent extends Application {
         
         floor = new Floor("src/main/resources/character/test.png");
         c1 = new Character("src/main/resources/character/prova.png");
-        m1 = new Movement();
         ImageView backgroundImg = new ImageView(new Image(new FileInputStream("src/main/resources/character/background.png")));
         
         /*
@@ -52,38 +50,6 @@ public class TestGraphicsContent extends Application {
         
         //Creating a scene object 
         Scene scene = new Scene(root, W, H);
-        
-        //Adding a Key Listener to "scene"
-        
-        scene.setOnKeyPressed(event -> {
-            switch (event.getText()) {
-            case "w":
-                m1.move(c1, Command.MOVEMENT.UP);
-                System.out.println("Up");
-                break;
-            case "s":
-                m1.move(c1, Command.MOVEMENT.DOWN);
-                System.out.println("Down");
-                break;
-            case "d":
-                m1.move(c1, Command.MOVEMENT.RIGHT);
-                System.out.println("Right");
-                break;
-            case "a":
-                m1.move(c1, Command.MOVEMENT.LEFT);
-                System.out.println("Left");
-                break;
-            case "c":
-                System.out.println("Light Attack");
-                break;
-            case "v":
-                System.out.println("Heavy Attack");
-                break;
-            case "b":
-                System.out.println("Special Move");
-                break;
-            }
-        });
         
         //Setting title to the Stage 
         stage.setTitle("Loading an image");  
