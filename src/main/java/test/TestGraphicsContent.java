@@ -26,29 +26,14 @@ public class TestGraphicsContent extends Application {
        
         Group root = new Group();
         root.setId("pane");
-       
-        /*BackgroundImage bkim = new BackgroundImage(new Image(new FileInputStream("src/main/resources/character/background.png")), 
-                BackgroundRepeat.REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.DEFAULT,
-                BackgroundSize.DEFAULT);
-        */
-        //stage.setFullScreen(true);
-        /*Canvas canvas = new Canvas(1920, 1080);
-        root.getChildren().add( canvas );
-        */
-        //GraphicsContext gc = canvas.getGraphicsContext2D();
         
         floor = new Floor("src/main/resources/character/test.png");
         c1 = new Character("src/main/resources/character/prova.png");
         m1 = new Movement();
+        
+        //background
         ImageView backgroundImg = new ImageView(new Image(new FileInputStream("src/main/resources/character/background.png")));
         
-        /*
-        gc.drawImage(backgroundImg, 0 , 0);
-        gc.drawImage( floor.getImage(), 0, 1070 );
-        */
-
-        //set background
-        //root.setBackground(new Background(bkim));
         root.getChildren().add(backgroundImg);
         root.getChildren().add(floor.getImageView());
         root.getChildren().add(c1.getImageView());
@@ -59,6 +44,9 @@ public class TestGraphicsContent extends Application {
         //Set Height and Width FLOOR
         floor.setWidth(W_STAGE);
         floor.setY(H_STAGE-floor.getHeight()/2);
+        
+        //
+        c1.setY(H_STAGE-floor.getHeight());
         
         //Adding a Key Listener to "scene"
         scene.setOnKeyPressed(new EventHandler<KeyEvent>() {

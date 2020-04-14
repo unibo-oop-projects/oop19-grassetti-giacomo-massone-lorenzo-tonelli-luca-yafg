@@ -34,8 +34,8 @@ public class Character {
         this.sprite = new ImageView(this.sprite_image); 
         
         //Setting the position of the image default
-        sprite.setX(50);
-        sprite.setY(450);
+        sprite.setX(0);
+        //sprite.setY(450);
         
         //setting the fit height and width of the image view default 
         sprite.setFitHeight(400); 
@@ -56,14 +56,14 @@ public class Character {
     }
     
     /** set position x of the Character */
-    public void setX(int value){
+    public void setX(double value){
         this.sprite.setX(value);
         
     }
     
     /** set position y of the Character */
-    public void setY(int value){
-        this.sprite.setY(value);
+    public void setY(double d){
+        this.sprite.setY(d);
     }
     
     /** set position x of the Character */
