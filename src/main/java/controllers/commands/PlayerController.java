@@ -1,18 +1,23 @@
+/**
+ * A class representing the controller associated to each player currently present on screen
+ * @author Lorenzo Massone
+ */
 package controllers.commands;
 
+import model.Character;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 
 public class PlayerController {
 
-    private final Player player ;
+    private final Character player ;
     private final KeyCode leftKey ;
     private final KeyCode rightKey ;
     private final KeyCode upKey ;
     private final KeyCode downKey ;
-
-    public PlayerController(Player player, KeyCode leftKey, KeyCode rightKey, KeyCode upKey, KeyCode downKey) {
+    
+    public PlayerController(Character player, KeyCode leftKey, KeyCode rightKey, KeyCode upKey, KeyCode downKey) {
         this.player = player;
         this.leftKey = leftKey;
         this.rightKey = rightKey;
@@ -20,7 +25,10 @@ public class PlayerController {
         this.downKey = downKey;
     }
 
-
+    /**
+     * The method used to register keyboard inputs and to redirect the associated player.
+     * @param scene used to catch inputs for the character controller istantiated
+     */
     public void register(Scene scene) {
         scene.addEventHandler(KeyEvent.KEY_PRESSED, e -> {
             if (e.getCode() == leftKey) player.setLeft(true);;
