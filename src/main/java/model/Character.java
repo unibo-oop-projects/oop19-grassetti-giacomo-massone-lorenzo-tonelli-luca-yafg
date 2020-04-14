@@ -21,7 +21,7 @@ public class Character {
     private Image sprite_image;
     private ImageView sprite;
     
-    private static final double SPEED = 100 ; // pixels/second
+    private static final double SPEED = 350 ; // pixels/second
     
     /**
      * Booleans indicative of the direction our character is pointing to.
@@ -42,12 +42,9 @@ public class Character {
     /**
      * Constructor 
      * Set position (x,y), height and width.
-     * @param path required
+     * @param path, @param minX, @param minY, @param maxX, @param maxY
      * @throws FileNotFoundException if path is not valid.
      */
-
-
-
     public Character(String path, double minX, double maxX, double minY, double maxY) throws FileNotFoundException {
         this.path = path.toString();
         this.sprite_image = new Image(new FileInputStream(this.path));
@@ -60,7 +57,7 @@ public class Character {
         
         //Setting the position of the image default
         sprite.setX(0);
-        //sprite.setY(450);
+        sprite.setY(475);
         
         //setting the fit height and width of the image view default 
         sprite.setFitHeight(400); 

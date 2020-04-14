@@ -17,10 +17,9 @@ import model.Floor;
 public class TestGraphicsContent extends Application {
     private static final double W_STAGE = 1280, H_STAGE = 800;
     private Floor floor;
-    private Movement m1;
 
     private static final double W = 1280, H = 800;
-    private Character player1;
+    private Character player1, player2;
 
     public void start(Stage stage) throws Exception {
        
@@ -29,21 +28,25 @@ public class TestGraphicsContent extends Application {
         
         floor = new Floor("src/main/resources/character/test.png"); 
         player1 = new Character("src/main/resources/character/prova.png", 0, 1280, 0, 800);
-
+        player2 = new Character("src/main/resources/character/character2.png", 0, 1280, 0, 800);
+        
         ImageView backgroundImg = new ImageView(new Image(new FileInputStream("src/main/resources/character/background.png")));
         
+        //Creating a scene object        
         root.getChildren().add(backgroundImg);
         root.getChildren().add(floor.getImageView());
         root.getChildren().add(player1.getImageView());
-        
-        //Creating a scene object 
+        root.getChildren().add(player2.getImageView());
 
+        player2.setX(800);
+        
         //Set Height and Width FLOOR
         floor.setWidth(W_STAGE);
         floor.setY(H_STAGE-floor.getHeight()/2);
 
         Scene scene = new Scene(root, W, H);
         new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S).register(scene);
+        new PlayerController(player2, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S).register(scene);
         
         //Creating an AnimationTimer to manage correct movements of our character
         AnimationTimer gameLoop = new AnimationTimer() {
@@ -62,7 +65,7 @@ public class TestGraphicsContent extends Application {
                 long elapsedNanoSeconds = now - lastUpdate ;
                 double elapsedSeconds = elapsedNanoSeconds / 1_000_000_000.0 ;
                 player1.move(elapsedSeconds);
-
+                player2.move(elapsedSeconds);
                 lastUpdate = now ;
             }
         };
