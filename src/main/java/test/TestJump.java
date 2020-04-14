@@ -3,7 +3,9 @@ package test;
 import java.io.FileInputStream;
 
 import controllers.commands.Command;
+import controllers.commands.Command.MOVEMENT;
 import controllers.commands.Movement;
+import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.scene.Group;
@@ -36,7 +38,11 @@ public class TestJump extends Application{
         root.getChildren().add( canvas );
         */
         //GraphicsContext gc = canvas.getGraphicsContext2D();
-        
+        boolean goNorth = false;
+      
+        boolean goWest = false;
+        boolean goEast = false;
+
         floor = new Floor("src/main/resources/character/test.png");
         c1 = new Character("src/main/resources/character/prova.png");
         m1 = new Movement();
@@ -54,53 +60,57 @@ public class TestJump extends Application{
         root.getChildren().add(c1.getImageView());
         
         //Creating a scene object 
-        Scene scene = new Scene(root, W, H);
+        Scene scene = new Scene(root,W, H);
         
         //Adding a Key Listener to "scene"
         scene.setOnKeyPressed(new EventHandler<KeyEvent>() {
+           
+
             @Override
             public void handle(KeyEvent event) {
-                switch (event.getText()) {
-                case "w":
-                    m1.move(c1, Command.MOVEMENT.UP);
-                    System.out.println("Up");
-                    break;
-                case "s":
-                    m1.move(c1, Command.MOVEMENT.DOWN);
-                    System.out.println("Down");
-                    break;
-                case "d":
-                    m1.move(c1, Command.MOVEMENT.RIGHT);
-                    System.out.println("Right");
-                    break;
-                case "a":
-                    m1.move(c1, Command.MOVEMENT.LEFT);
-                    System.out.println("Left");
-                    break;
-                case "c":
-                    System.out.println("Light Attack");
-                    break;
-                case "v":
-                    System.out.println("Heavy Attack");
-                    break;
-                case "b":
-                    System.out.println("Special Move");
-                    break;
+                switch (event.getCode()) {
+                    case UP:    goNorth = true; break;
+                  
+                    case LEFT:  goWest  = true; break;
+                    case RIGHT: goEast  = true; break;
+                   
                 }
             }
         });
 
-        //Setting title to the Stage 
-        stage.setTitle("Loading an image");  
-        
-        //Adding scene to the stage 
+        scene.setOnKeyReleased(new EventHandler<KeyEvent>() {
+            @Override
+            public void handle(KeyEvent event) {
+                switch (event.getCode()) {
+                    case UP:    goNorth = false; break;
+                  
+                    case LEFT:  goWest  = false; break;
+                    case RIGHT: goEast  = false; break;
+    
+                }
+            }
+        });
+
         stage.setScene(scene);
-        
-        //Displaying the contents of the stage
         stage.show();
-        
-        
+
+        AnimationTimer timer = new AnimationTimer() {
+            @Override
+            public void handle(long now) {
+                
+                if (goNorth) m1.move(c1, MOVEMENT.UP);
+                
+                if (goEast) m1.move(c1, MOVEMENT.RIGHT);
+                if (goWest)  m1.move(c1, MOVEMENT.LEFT);
+               
+
+                
+            }
+        };
+        timer.start();
     }
+
+
     
     public static void main(String[] args) {
         launch();  
