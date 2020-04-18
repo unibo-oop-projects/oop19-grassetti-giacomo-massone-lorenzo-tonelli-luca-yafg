@@ -46,7 +46,7 @@ public class TestGraphicsContent extends Application {
 
         Scene scene = new Scene(root, W, H);
         new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S).register(scene);
-        new PlayerController(player2, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S).register(scene);
+        new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN).register(scene);
         
         //Creating an AnimationTimer to manage correct movements of our character
         AnimationTimer gameLoop = new AnimationTimer() {
