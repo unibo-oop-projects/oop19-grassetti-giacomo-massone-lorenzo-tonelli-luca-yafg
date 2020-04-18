@@ -2,6 +2,8 @@ package test;
 
 import java.io.FileInputStream;
 
+import org.ini4j.Wini;
+
 import controllers.commands.PlayerController;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
@@ -13,9 +15,11 @@ import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import model.Character;
 import model.Floor;
+import model.ParserIni;
 
 public class TestMain extends Application {
     private static final double W_STAGE = 1280, H_STAGE = 800;
+    private Wini ini = new ParserIni().getIni();
     private Floor floor;
 
     private static final double W = 1280, H = 800;
@@ -26,11 +30,11 @@ public class TestMain extends Application {
         Group root = new Group();
         root.setId("pane");
         
-        floor = new Floor("src/main/resources/character/test.png"); 
+        floor = new Floor("src/main/resources/floor/test.png"); 
         player1 = new Character("src/main/resources/character/prova.png", 0, 1280, 0, 800);
         player2 = new Character("src/main/resources/character/character2.png", 0, 1280, 0, 800);
         
-        ImageView backgroundImg = new ImageView(new Image(new FileInputStream("src/main/resources/character/background.png")));
+        ImageView backgroundImg = new ImageView(new Image(new FileInputStream("src/main/resources/background/background.png")));
         
         //Creating a scene object        
         root.getChildren().add(backgroundImg);
