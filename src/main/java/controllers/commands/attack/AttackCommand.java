@@ -1,8 +1,8 @@
 package controllers.commands.attack;
 
-import controllers.commands.Command;
+import controllers.commands.attack.*;;
 
-public abstract class AttackCommand implements Command{
+public abstract class AttackCommand {
 	
 	/**
 	 * the type of attack depends on the move ( light, strong, special)

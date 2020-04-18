@@ -2,24 +2,22 @@ package test;
 
 import java.io.FileInputStream;
 
-import controllers.commands.Command;
-import controllers.commands.Movement;
+import controllers.commands.PlayerController;
+import javafx.animation.AnimationTimer;
 import javafx.application.Application;
-import javafx.event.EventHandler;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyEvent;
+import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import model.Character;
 import model.Floor;
 
 public class TestGraphicsContent extends Application {
     private Floor floor;
-    private Character c1;
-    private Movement m1;
     private static final double W = 1280, H = 800;
+    private Character player1;
 
     public void start(Stage stage) throws Exception {
        
@@ -37,8 +35,9 @@ public class TestGraphicsContent extends Application {
         //GraphicsContext gc = canvas.getGraphicsContext2D();
         
         floor = new Floor("src/main/resources/character/test.png");
-        c1 = new Character("src/main/resources/character/prova.png");
-        m1 = new Movement();
+        
+        player1 = new Character("src/main/resources/character/prova.png", 0, 1280,0, 800);
+       
         ImageView backgroundImg = new ImageView(new Image(new FileInputStream("src/main/resources/character/background.png")));
         
         /*
@@ -50,45 +49,36 @@ public class TestGraphicsContent extends Application {
         //root.setBackground(new Background(bkim));
         root.getChildren().add(backgroundImg);
         root.getChildren().add(floor.getImageView());
-        root.getChildren().add(c1.getImageView());
+        root.getChildren().add(player1.getImageView());
         
         //Creating a scene object 
         Scene scene = new Scene(root, W, H);
+        new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S).register(scene);
         
-        //Adding a Key Listener to "scene"
-        scene.setOnKeyPressed(new EventHandler<KeyEvent>() {
-            @Override
-            public void handle(KeyEvent event) {
-                switch (event.getText()) {
-                case "w":
-                    m1.move(c1, Command.MOVEMENT.UP);
-                    System.out.println("Up");
-                    break;
-                case "s":
-                    m1.move(c1, Command.MOVEMENT.DOWN);
-                    System.out.println("Down");
-                    break;
-                case "d":
-                    m1.move(c1, Command.MOVEMENT.RIGHT);
-                    System.out.println("Right");
-                    break;
-                case "a":
-                    m1.move(c1, Command.MOVEMENT.LEFT);
-                    System.out.println("Left");
-                    break;
-                case "c":
-                    System.out.println("Light Attack");
-                    break;
-                case "v":
-                    System.out.println("Heavy Attack");
-                    break;
-                case "b":
-                    System.out.println("Special Move");
-                    break;
-                }
-            }
-        });
+        //Creating an AnimationTimer to manage correct movements of our character
+        AnimationTimer gameLoop = new AnimationTimer() {
 
+            private long lastUpdate = 0 ;
+
+            @Override
+            public void handle(long now) {
+
+                // The first iteration our Animation Timer does
+                if (lastUpdate == 0) {
+                    lastUpdate = now ;
+                    return ;
+                }
+
+                long elapsedNanoSeconds = now - lastUpdate ;
+                double elapsedSeconds = elapsedNanoSeconds / 1_000_000_000.0 ;
+                player1.move(elapsedSeconds);
+
+                lastUpdate = now ;
+            }
+        };
+
+        gameLoop.start();
+        
         //Setting title to the Stage 
         stage.setTitle("Loading an image");  
         
@@ -97,7 +87,6 @@ public class TestGraphicsContent extends Application {
         
         //Displaying the contents of the stage
         stage.show();
-        
         
     }
     

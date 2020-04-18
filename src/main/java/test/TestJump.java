@@ -44,8 +44,7 @@ public class TestJump extends Application{
         boolean goEast = false;
 
         floor = new Floor("src/main/resources/character/test.png");
-        c1 = new Character("src/main/resources/character/prova.png");
-        m1 = new Movement();
+     
         ImageView backgroundImg = new ImageView(new Image(new FileInputStream("src/main/resources/character/background.png")));
         
         /*
@@ -97,11 +96,7 @@ public class TestJump extends Application{
         AnimationTimer timer = new AnimationTimer() {
             @Override
             public void handle(long now) {
-                
-                if (goNorth) m1.move(c1, MOVEMENT.UP);
-                
-                if (goEast) m1.move(c1, MOVEMENT.RIGHT);
-                if (goWest)  m1.move(c1, MOVEMENT.LEFT);
+
                
 
                 

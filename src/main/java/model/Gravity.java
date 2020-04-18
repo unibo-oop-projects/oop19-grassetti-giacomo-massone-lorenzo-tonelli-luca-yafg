@@ -8,24 +8,19 @@ package model;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 
-import controllers.commands.Command.MOVEMENT;
+
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
 public class Gravity {
     public final static int GRAVITY=10;
-    int speed_jump=70;
-    public Pair<Integer,Integer> nextPosExpected(Pair <Integer,Integer> start_pos, int speed, MOVEMENT dir ) {
+    private int speed_jump=70;
+    public Pair<Double,Double> nextPosExpected(Pair <Double,Double> start_pos, double speed, int dir ) {
         // Basic movement on the x-axis.
-        int x=start_pos.getX();
-        int y=start_pos.getY();
-        if (dir.equals(MOVEMENT.RIGHT))
-         x += speed;
-        else if (dir.equals(MOVEMENT.LEFT))
-         x -= speed;
+        double x=start_pos.getX();
+        double y=start_pos.getY();
         
-        // Jump code
-        if (dir.equals(MOVEMENT.UP) || y >= 450) // Must be on the ground to jump.
+        if ( y >= 450) // Must be on the ground to jump.
 
         
             y -= speed_jump; // Move the player on the y-axis based on the strength of the jump.
@@ -36,7 +31,7 @@ public class Gravity {
             y = 450; // Ensure the player does not fall through the floor.
         }
         
-        return new Pair<Integer,Integer> (x,y);
+        return new Pair<Double,Double> (x,y);
     
   }
 }
