@@ -14,7 +14,7 @@ import javafx.stage.Stage;
 import model.Character;
 import model.Floor;
 
-public class TestGraphicsContent extends Application {
+public class TestMain extends Application {
     private static final double W_STAGE = 1280, H_STAGE = 800;
     private Floor floor;
 
@@ -54,19 +54,19 @@ public class TestGraphicsContent extends Application {
             private long lastUpdate = 0 ;
 
             @Override
-            public void handle(long now) {
+            public void handle(long currentTime) {
 
                 // The first iteration our Animation Timer does
                 if (lastUpdate == 0) {
-                    lastUpdate = now ;
+                    lastUpdate = currentTime ;
                     return ;
                 }
 
-                long elapsedNanoSeconds = now - lastUpdate ;
+                long elapsedNanoSeconds = currentTime - lastUpdate ;
                 double elapsedSeconds = elapsedNanoSeconds / 1_000_000_000.0 ;
                 player1.move(elapsedSeconds);
                 player2.move(elapsedSeconds);
-                lastUpdate = now ;
+                lastUpdate = currentTime ;
             }
         };
 

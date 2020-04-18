@@ -8,7 +8,7 @@ public class TestLauncher {
      * @param args unused
      */
     public static void main(final String[] args) {
-        TestGraphicsContent.main(args);
+        TestMain.main(args);
     }
 
 }
