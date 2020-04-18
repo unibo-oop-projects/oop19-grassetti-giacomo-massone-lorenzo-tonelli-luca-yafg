@@ -1,6 +1,8 @@
+/**
+ * A class representing attack commands
+ * 
+ */
 package controllers.commands.attack;
-
-import controllers.commands.attack.*;;
 
 public abstract class AttackCommand {
 	
