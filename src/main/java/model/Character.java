@@ -16,6 +16,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
 public class Character {
+   
+    private boolean jump=false;
 
     private String path;
     private Image sprite_image;
@@ -38,14 +40,18 @@ public class Character {
     private final double maxX ;
     private final double minY ;
     private final double maxY ;
-    
+    //gravity
+    private double speed_jump=12;
+
     /**
      * Constructor 
      * Set position (x,y), height and width.
      * @param path, @param minX, @param minY, @param maxX, @param maxY
      * @throws FileNotFoundException if path is not valid.
      */
+
     public Character(String path, double minX, double maxX, double minY, double maxY) throws FileNotFoundException {
+        
         this.path = path.toString();
         this.sprite_image = new Image(new FileInputStream(this.path));
         this.sprite = new ImageView(this.sprite_image); 
@@ -95,13 +101,24 @@ public class Character {
      */
     public void move(double elapsedSeconds) {
         int horiz = 0 ;
-        if (isLeft()) horiz = horiz - 1 ;
-        if (isRight()) horiz = horiz + 1 ;
+        if (isLeft()) horiz = horiz - 3 ;
+        if (isRight()) horiz = horiz + 3 ;
 
         setX(clamp(getX() + horiz * SPEED * elapsedSeconds, minX, maxX));
 
         int vert = 0 ;
-        if (isUp()) vert = vert - 1 ;
+        if (isUp() && !this.jump) {
+            this.jump=true;
+        }
+        if(this.jump) {
+            vert-=speed_jump; // Move the player on the y-axis based on the strength of the jump.
+            speed_jump -= 0.45;
+        }
+        if(this.getY() >= 450) {
+            speed_jump=12;
+            this.jump=false;
+            this.setY(450);
+        }
         if (isDown()) vert = vert + 1 ;
 
         setY(clamp(getY() + vert * SPEED * elapsedSeconds, minY, maxY));
