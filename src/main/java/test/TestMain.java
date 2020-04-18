@@ -14,7 +14,7 @@ import javafx.stage.Stage;
 import model.Character;
 import model.Floor;
 
-public class TestGraphicsContent extends Application {
+public class TestMain extends Application {
     private static final double W_STAGE = 1280, H_STAGE = 800;
     private Floor floor;
 
