@@ -1,11 +1,14 @@
 package application;
 
+import java.io.FileInputStream;
+import controllers.animations.AnimatedImage;
+import javafx.animation.AnimationTimer;
 import javafx.application.Application;
-import javafx.event.EventHandler;
 import javafx.scene.Group;
 import javafx.scene.Scene;
-import javafx.scene.input.KeyEvent;
-import javafx.scene.paint.Color;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 /**
@@ -13,56 +16,49 @@ import javafx.stage.Stage;
  */
 public final class Main extends Application {
 
-    private static final double W = 600, H = 400;
+    private static final double W = 1280, H = 800;
 
     @Override
-    public void start(Stage stage) throws Exception {
-
-        Group dungeon = new Group();
-
-        Scene scene = new Scene(dungeon, W, H, Color.FORESTGREEN);
-
-        /**
-         *  An switcher for commands the JavaFX window takes as input
-         */
-        scene.setOnKeyPressed(new EventHandler<KeyEvent>() {
-            @Override
-            public void handle(KeyEvent event) {
-                switch (event.getText()) {
-                case "w":
-                    System.out.println("Up");
-                    break;
-                case "s":
-                    System.out.println("Down");
-                    break;
-                case "d":
-                    System.out.println("Right");
-                    break;
-                case "a":
-                    System.out.println("Left");
-                    break;
-                case "c":
-                    System.out.println("Light Attack");
-                    break;
-                case "v":
-                    System.out.println("Heavy Attack");
-                    break;
-                case "b":
-                    System.out.println("Special Move");
-                    break;
-                }
+    public void start(Stage primaryStage) throws Exception {
+        
+        primaryStage.setTitle( "Timeline Example" );
+        
+        Group root = new Group();
+        Scene theScene = new Scene( root );
+        primaryStage.setScene( theScene );
+     
+        Canvas canvas = new Canvas( W, H );
+        root.getChildren().add( canvas );
+     
+        GraphicsContext gc = canvas.getGraphicsContext2D();
+     
+        Image background = new Image(new FileInputStream("src/main/resources/background/background.png"));
+        AnimatedImage knight = new AnimatedImage(0.200);
+     
+        final long startNanoTime = System.nanoTime();
+        
+        
+     
+        new AnimationTimer()
+        {
+            int x = 100;
+            public void handle(long currentNanoTime)
+            {
+                double t = (currentNanoTime - startNanoTime) / 1000000000.0; 
+     
+                // background image clears canvas
+               gc.drawImage(background, 0, 0 );
+               gc.drawImage(knight.getFrame(t), x++, 100);
+                
             }
-        });
-
-
-        stage.setScene(scene);
-        stage.show();
+        }.start();
+     
+        primaryStage.show();
+        
     }
-
     /**
      * 
-     * @param args
-     *                 unused
+     * @param args unused
      */
     public static void main(final String[] args) {
         launch();
