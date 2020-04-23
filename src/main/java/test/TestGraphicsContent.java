@@ -3,6 +3,7 @@ package test;
 import java.io.FileInputStream;
 
 import controllers.commands.PlayerController;
+import controllers.update.Settings;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.scene.Group;
@@ -18,6 +19,7 @@ public class TestGraphicsContent extends Application {
     private Floor floor;
     private static final double W = 1280, H = 800;
     private Character player1;
+    private Settings updateSettings = new Settings();
 
     public void start(Stage stage) throws Exception {
        
@@ -59,7 +61,7 @@ public class TestGraphicsContent extends Application {
         AnimationTimer gameLoop = new AnimationTimer() {
 
             private long lastUpdate = 0 ;
-
+            
             @Override
             public void handle(long now) {
 
@@ -71,7 +73,7 @@ public class TestGraphicsContent extends Application {
 
                 long elapsedNanoSeconds = now - lastUpdate ;
                 double elapsedSeconds = elapsedNanoSeconds / 1_000_000_000.0 ;
-                player1.move(elapsedSeconds);
+                updateSettings.updateCharacters(player1,elapsedSeconds);
 
                 lastUpdate = now ;
             }
@@ -88,6 +90,10 @@ public class TestGraphicsContent extends Application {
         //Displaying the contents of the stage
         stage.show();
         
+    }
+    
+    private Settings getSetting() {
+        return this.updateSettings;
     }
     
     public static void main(String[] args) {

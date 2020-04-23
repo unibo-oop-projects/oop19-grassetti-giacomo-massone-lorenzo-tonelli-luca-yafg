@@ -16,7 +16,9 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
 public class Character {
-   
+   /**
+    * Value set to identify if the character is jumping or not  
+    */
     private boolean jump=false;
 
     private String path;
@@ -41,8 +43,8 @@ public class Character {
     private final double minY ;
     private final double maxY ;
     //gravity
-    private final static int GRAVITY=10;
-    private double speed_jump=12;
+    
+    private double speed_jump=13;
 
     /**
      * Constructor 
@@ -99,7 +101,7 @@ public class Character {
      * Updates the current position of the character based to the current speed and to the elapsed time.
      * @param elapsedSeconds since the last call of the method
      */
-    public void move(double elapsedSeconds) {
+   /* public void move(double elapsedSeconds) {
         int horiz = 0 ;
         if (isLeft()) horiz = horiz - 3 ;
         if (isRight()) horiz = horiz + 3 ;
@@ -123,7 +125,7 @@ public class Character {
 
         setY(clamp(getY() + vert * SPEED * elapsedSeconds, minY, maxY));
     }
-    
+    */
     /**
      * 
      * @param value of the character in a "clamped" moment
@@ -131,7 +133,7 @@ public class Character {
      * @param maxValue is the maximum our value could be
      * @return value if it is a legal position, otherwise minValue or maxValue based on context.
      */
-    private double clamp(double value, double minValue, double maxValue) {
+    public double clamp(double value, double minValue, double maxValue) {
         if (value < minValue) return minValue ;
         if (value > maxValue) return maxValue ;
         return value ;
@@ -158,6 +160,21 @@ public class Character {
         return this.sprite.getFitHeight();
     }
     
+    /** @return jump speed of the Character */
+    public double getJumpSpeed() {
+        return this.speed_jump;
+    }
+    
+    /** set the jump speed of the character */
+    public void setJumpSpeed(final double value) {
+        this.speed_jump=value;
+    }
+    
+    /** @return the speed of the Character */
+    public double getSpeed() {
+        return this.SPEED;
+    }
+    
     /**
      * A set of methods to get and set the current direction of the character.
      * 
@@ -176,6 +193,30 @@ public class Character {
     
     public final boolean isRight() { return right ; }
     
-    public final void setRight(boolean right) { this.right = right ;} 
+    public final void setRight(boolean right) { this.right = right ;}
+
+    public double getMinX() {
+        return this.minX;
+    }
+
+    public double getMaxX() {
+        return this.maxX;
+    }
+
+    public double getMinY() {
+        return this.minY;
+    }
+
+    public double getMaxY() {
+        return this.maxY;
+    } 
+    
+    public final boolean getJumpStatement() {
+        return this.jump;
+    }
+    
+    public final void setJumpStatement(final boolean value) {
+        this.jump=value;
+    }
     
 }
