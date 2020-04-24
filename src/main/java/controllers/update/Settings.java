@@ -1,14 +1,24 @@
 package controllers.update;
 
-import model.Pair;
+import controllers.animations.AnimatedImage;
 import model.Character;
 
 public class Settings {
-    public void updateCharacters (final Character c, double elapsedSeconds){
+    public void updateCharacters (final Character c, AnimatedImage sprite, double elapsedSeconds){
         int horiz = 0 ;
         int vert = 0 ;
-        if (c.isLeft()) horiz = horiz - 3 ;
-        if (c.isRight()) horiz = horiz + 3 ;
+        
+        // Test variable
+        int walking_index = 0;
+                
+        if (c.isLeft()) {
+          horiz = horiz - 3 ;
+            sprite.setNextFrame(walking_index++);
+        }
+        if (c.isRight()) {
+            horiz = horiz + 3 ;
+            sprite.setNextFrame(walking_index++);
+        }
 
         c.setX(c.clamp(c.getX() + horiz * c.getSpeed() * elapsedSeconds, c.getMinX(), c.getMaxX()));
 
