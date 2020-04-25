@@ -33,7 +33,7 @@
       </MenuBar>
       <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" stylesheets="@../style/game_menu.css" VBox.vgrow="ALWAYS">
          <children>
-            <GridPane alignment="CENTER" vgap="20.0">
+            <GridPane fx:id="menu_gridpane" alignment="CENTER" vgap="20.0">
               <columnConstraints>
                 <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" percentWidth="50.0" />
               </columnConstraints>
