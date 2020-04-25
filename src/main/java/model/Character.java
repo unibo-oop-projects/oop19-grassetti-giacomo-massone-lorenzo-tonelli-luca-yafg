@@ -11,6 +11,9 @@ package model;
 
 import java.io.FileInputStream; 
 import java.io.FileNotFoundException;
+
+import com.google.common.collect.EvictingQueue;
+
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
@@ -88,8 +91,8 @@ public class Character {
      * A method to update the current frame of this character
      * @param nextFrame is the image that will substitute the current frame
      */
-    public void setImage(ImageView nextFrame) {
-        this.sprite = nextFrame;
+    public void setImage(Image nextFrame) {
+        this.sprite_image = nextFrame;
     }
     
     /** set position x of the Character */

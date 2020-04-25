@@ -3,6 +3,8 @@ package application;
 import model.Floor;
 import model.Character;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+
 import controllers.animations.AnimatedImage;
 import controllers.commands.PlayerController;
 import controllers.update.Settings;
@@ -49,15 +51,17 @@ public final class Main extends Application {
         floor.setY(H - floor.getHeight() / 2);
 
         // Istantiate players
-        Character player1 = new Character("src/main/resources/characters/player1/walk_1.png", 0, 1280, 0, 800);
+        Character player1 = new Character("src/main/resources/characters/player1/walking/Run__000.png", 0, 1280, 0, 800);
         player1.setX(110);
-        player1.setY(710);
+        player1.setY(200);
 
         // Istantiate controllers for Characters and screen updater
         new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S).register(scene);
         player1Sprite = new AnimatedImage();
         Settings st = new Settings();
 
+        final long startNanoTime = System.nanoTime();
+        
         new AnimationTimer() {
             private long lastUpdate = 0;
 
@@ -69,14 +73,19 @@ public final class Main extends Application {
                     return;
                 }
 
+                double t = (currentNanoTime - startNanoTime) / 1000000000.0;
                 double elapsedNanoSeconds = (double) currentNanoTime - lastUpdate;
                 double elapsedSeconds = elapsedNanoSeconds / 1_000_000_000.0;
 
                 // background image clears canvas
                 gc.drawImage(background, 0, 0);
                 gc.drawImage(floor.getImage(), 0, 750);
-                gc.drawImage(player1Sprite.getNextFrame(), player1.getX(), player1.getY());
-                st.updateCharacters(player1, player1Sprite, elapsedSeconds);
+                st.updateCharacterPosition(player1, player1Sprite, elapsedSeconds);
+                if(player1.isRight()) {
+                    gc.drawImage(player1Sprite.getWalkingFrame(t), player1.getX(), player1.getY());
+                } else {
+                    gc.drawImage(player1Sprite.getIdleFrame(t), player1.getX(), player1.getY());
+                }
                 lastUpdate = currentNanoTime;
             }
         }.start();
@@ -86,12 +95,10 @@ public final class Main extends Application {
 
     /**
      * 
-     * @param args
-     *                 unused
+     * @param args unused
      */
     public static void main(final String[] args) {
         launch();
-
     }
 
 }

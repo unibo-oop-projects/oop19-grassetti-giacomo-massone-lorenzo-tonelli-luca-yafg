@@ -8,30 +8,33 @@ import javafx.scene.image.Image;
 
 public class AnimatedImage {
 
-    private List<Image> frames = new LinkedList<Image>();
-    private Image nextFrame;
-    private int index;
+    private List<Image> idle = new LinkedList<Image>();
+    private List<Image> walk = new LinkedList<Image>();
     private double duration = 0.200;
 
     public AnimatedImage() throws FileNotFoundException {
-        for (int i = 1; i < 7; i++) {
-            String tmp = String.format("src/main/resources/characters/player1/walk_%d.png", i);
-            System.out.print(tmp + "\n");
+        for (int i = 0; i < 10; i++) {
+            String tmp = String.format("src/main/resources/characters/player1/idle/Idle__00%d.png", i);
+            String tmp2 = String.format("src/main/resources/characters/player1/walking/Run__00%d.png", i);
             Image image = new Image(new FileInputStream(tmp));
-            this.frames.add(image);
+            Image image2 = new Image(new FileInputStream(tmp2));
+            this.idle.add(image);
+            this.walk.add(image2);
             tmp = null;
         }
     }
 
-    public Image setNextFrame(int index) {
-        //int index = (int) ((time % (frames.size() * duration)) / duration);
+    public Image getWalkingFrame(double time) {
+        int index = (int) ((time % (walk.size() * duration)) / duration);
         System.out.println("Index: " + index);
-        return this.nextFrame = frames.get(index);
-
+        return walk.get(index);
     }
     
-    public Image getNextFrame() {
-        return this.nextFrame;
+    public Image getIdleFrame(double time) {
+        int index = (int) ((time % (idle.size() * duration)) / duration);
+        System.out.println("Index: " + index);
+        return idle.get(index);
     }
+    
 
 }
