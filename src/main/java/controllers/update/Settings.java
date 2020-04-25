@@ -20,13 +20,12 @@ public class Settings {
             vert-=c.getJumpSpeed();// Move the player on the y-axis based on the strength of the jump.
             c.setJumpSpeed(c.getJumpSpeed()-0.45);
         }
-        if(c.getY() >= 450) {
+        if(c.getY() >= 450 ) {
             c.setJumpSpeed(12);
             c.setJumpStatement(false);
             c.setY(450);
         }
         if (c.isDown()) vert = vert + 1 ;
-
         c.setY(c.clamp(c.getY() + vert * c.getSpeed() * elapsedSeconds, c.getMinY(), c.getMaxY()));
     }
 }

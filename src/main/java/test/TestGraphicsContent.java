@@ -38,7 +38,7 @@ public class TestGraphicsContent extends Application {
         
         floor = new Floor("src/main/resources/character/test.png");
         
-        player1 = new Character("src/main/resources/character/prova.png", 0, 1280,0, 800);
+        player1 = new Character("src/main/resources/character/prova.png", 0, 1280,0, 450);
        
         ImageView backgroundImg = new ImageView(new Image(new FileInputStream("src/main/resources/character/background.png")));
         
@@ -74,6 +74,7 @@ public class TestGraphicsContent extends Application {
                 long elapsedNanoSeconds = now - lastUpdate ;
                 double elapsedSeconds = elapsedNanoSeconds / 1_000_000_000.0 ;
                 updateSettings.updateCharacters(player1,elapsedSeconds);
+            
 
                 lastUpdate = now ;
             }
