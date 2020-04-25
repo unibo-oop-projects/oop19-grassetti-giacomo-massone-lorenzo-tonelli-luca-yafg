@@ -12,6 +12,8 @@ package model;
 import java.io.FileInputStream; 
 import java.io.FileNotFoundException;
 
+import com.google.common.collect.EvictingQueue;
+
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
@@ -25,7 +27,7 @@ public class Character {
     private Image sprite_image;
     private ImageView sprite;
     
-    private static final double SPEED = 100 ; // pixels/second
+    private static final double SPEED = 350 ; // pixels/second
     
     /**
      * Booleans indicative of the direction our character is pointing to.
@@ -42,14 +44,13 @@ public class Character {
     private final double maxX ;
     private final double minY ;
     private final double maxY ;
-    //gravity
-    
+    //gravity    
     private double speed_jump=13;
 
     /**
      * Constructor 
      * Set position (x,y), height and width.
-     * @param path required
+     * @param path, @param minX, @param minY, @param maxX, @param maxY
      * @throws FileNotFoundException if path is not valid.
      */
 
@@ -65,8 +66,8 @@ public class Character {
         this.maxY = maxY;
         
         //Setting the position of the image default
-        sprite.setX(50);
-        sprite.setY(450);
+        sprite.setX(0);
+        sprite.setY(475);
         
         //setting the fit height and width of the image view default 
         sprite.setFitHeight(400); 
@@ -86,6 +87,14 @@ public class Character {
         return this.sprite_image;
     }
     
+    /**
+     * A method to update the current frame of this character
+     * @param nextFrame is the image that will substitute the current frame
+     */
+    public void setImage(Image nextFrame) {
+        this.sprite_image = nextFrame;
+    }
+    
     /** set position x of the Character */
     public void setX(double value){
         this.sprite.setX(value);
@@ -93,6 +102,7 @@ public class Character {
     }
     
     /** set position y of the Character */
+
     public void setY(double value){
         this.sprite.setY(value);
     }
@@ -159,6 +169,7 @@ public class Character {
     public double getHeight() {
         return this.sprite.getFitHeight();
     }
+
     
     /** @return jump speed of the Character */
     public double getJumpSpeed() {

@@ -10,7 +10,6 @@ package model;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 
-import javafx.scene.Node;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
@@ -31,12 +30,11 @@ public class Floor{
      this.floor = new ImageView(this.floor_image);
      
      //Setting the position of the image 
-     floor.setX(0);
-     floor.setY(650);
+     //floor.setX(0);
+     //floor.setY(500);
      
      //setting the fit height and width of the image view 
      floor.setFitHeight(300);
-     floor.setFitWidth(1920);
      
      //Setting the preserve ratio of the image view 
      floor.setPreserveRatio(true);  
@@ -53,12 +51,12 @@ public class Floor{
     }
     
     /** set position x of the Floor */
-    public void setX(int value){
+    public void setX(double value){
         this.floor.setX(value);
     }
     
     /** v position y of the Floor */
-    public void setY(int value){
+    public void setY(double value){
         this.floor.setY(value);
     }
     
@@ -80,5 +78,13 @@ public class Floor{
     /** @return height of the Floor */
     public double getHeight() {
         return this.floor.getFitHeight();
+    }
+    
+    public void setHeight(double value) {
+        this.floor.setFitHeight(value);
+    }
+    
+    public void setWidth(double value) {
+        this.floor.setFitWidth(value);
     }
 }

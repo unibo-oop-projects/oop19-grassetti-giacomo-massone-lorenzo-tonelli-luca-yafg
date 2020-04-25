@@ -73,8 +73,9 @@ public class TestGraphicsContent extends Application {
 
                 long elapsedNanoSeconds = now - lastUpdate ;
                 double elapsedSeconds = elapsedNanoSeconds / 1_000_000_000.0 ;
-                updateSettings.updateCharacters(player1,elapsedSeconds);
-            
+
+               // updateSettings.updateCharacters(player1,elapsedSeconds);
+
 
                 lastUpdate = now ;
             }

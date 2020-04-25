@@ -1,5 +1,6 @@
 package test;
 
+
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.HBox;
@@ -13,7 +14,7 @@ public class TestCharacter extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         
-        c1 = new Character("src/main/resources/character/prova.png", 0, 1280, 0, 800);
+        //c1 = new Character("src/main/resources/character/prova.png", 0, 1280, 0, 800);
         
         //Creating a Group object  
         HBox root = new HBox(c1.getImageView());

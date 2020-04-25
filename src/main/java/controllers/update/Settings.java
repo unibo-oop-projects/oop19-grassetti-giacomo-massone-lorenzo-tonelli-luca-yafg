@@ -1,15 +1,18 @@
 package controllers.update;
 
-import model.Pair;
+import controllers.animations.AnimatedImage;
 import model.Character;
 
 public class Settings {
-    public void updateCharacters (final Character c, double elapsedSeconds){
+    
+    public void updateCharacterPosition (final Character c, AnimatedImage sprite, double elapsedSeconds){
         int horiz = 0 ;
         int vert = 0 ;
+                
         if (c.isLeft()) horiz = horiz - 3 ;
+        
         if (c.isRight()) horiz = horiz + 3 ;
-
+        
         c.setX(c.clamp(c.getX() + horiz * c.getSpeed() * elapsedSeconds, c.getMinX(), c.getMaxX()));
 
        
@@ -28,4 +31,5 @@ public class Settings {
         if (c.isDown()) vert = vert + 1 ;
         c.setY(c.clamp(c.getY() + vert * c.getSpeed() * elapsedSeconds, c.getMinY(), c.getMaxY()));
     }
+
 }
