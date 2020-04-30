@@ -2,7 +2,7 @@ package test;
 
 import java.io.FileInputStream;
 
-import controllers.commands.PlayerController;
+import controllers.player_controller.PlayerController;
 import controllers.update.Settings;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
@@ -55,7 +55,7 @@ public class TestGraphicsContent extends Application {
         
         //Creating a scene object 
         Scene scene = new Scene(root, W, H);
-        new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S).register(scene);
+        //new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S).register(scene);
         
         //Creating an AnimationTimer to manage correct movements of our character
         AnimationTimer gameLoop = new AnimationTimer() {

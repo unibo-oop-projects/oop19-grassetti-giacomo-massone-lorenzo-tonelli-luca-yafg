@@ -3,10 +3,9 @@ package application;
 import model.Floor;
 import model.Character;
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 
 import controllers.animations.AnimatedImage;
-import controllers.commands.PlayerController;
+import controllers.player_controller.PlayerController;
 import controllers.update.Settings;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
@@ -56,8 +55,8 @@ public final class Main extends Application {
         player1.setY(200);
 
         // Istantiate controllers for Characters and screen updater
-        new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S).register(scene);
-        player1Sprite = new AnimatedImage();
+        new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K).register(scene);
+        player1Sprite = new AnimatedImage(1);
         Settings st = new Settings();
 
         final long startNanoTime = System.nanoTime();
@@ -80,7 +79,7 @@ public final class Main extends Application {
                 // background image clears canvas
                 gc.drawImage(background, 0, 0);
                 gc.drawImage(floor.getImage(), 0, 750);
-                st.updateCharacterPosition(player1, player1Sprite, elapsedSeconds);
+                st.updateCharacterPosition(player1, elapsedSeconds);
                 if(player1.isRight()) {
                     gc.drawImage(player1Sprite.getWalkingFrame(t), player1.getX(), player1.getY());
                 } else {

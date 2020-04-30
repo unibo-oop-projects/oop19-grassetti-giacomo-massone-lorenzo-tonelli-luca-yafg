@@ -1,11 +1,15 @@
 package controllers.update;
 
-import controllers.animations.AnimatedImage;
 import model.Character;
 
 public class Settings {
     
-    public void updateCharacterPosition (final Character c, AnimatedImage sprite, double elapsedSeconds){
+    /**
+     * Updates the current position of the character based to the current speed and to the elapsed time.
+     * @param c is the character that has to be moved
+     * @param elapsedSeconds since the last call of the method
+     */
+    public void updateCharacterPosition (final Character c, double elapsedSeconds){
         int horiz = 0 ;
         int vert = 0 ;
                 
@@ -15,7 +19,6 @@ public class Settings {
         
         c.setX(c.clamp(c.getX() + horiz * c.getSpeed() * elapsedSeconds, c.getMinX(), c.getMaxX()));
 
-       
         if (c.isUp() && !c.getJumpStatement()) {
             c.setJumpStatement(true);
         }
