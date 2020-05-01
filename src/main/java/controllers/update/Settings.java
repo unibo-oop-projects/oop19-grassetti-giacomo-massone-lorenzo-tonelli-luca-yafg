@@ -1,5 +1,14 @@
+/**
+ * A class representing the utility methods necessary to opportunely manage the drawing of sprites
+ * and the update of characters'coordinates.
+ * @author Lorenzo Massone
+ * @author Luca Tonelli
+ * @version 1.1
+ */
 package controllers.update;
 
+import controllers.animations.AnimatedImage;
+import javafx.scene.canvas.GraphicsContext;
 import model.Character;
 
 public class Settings {
@@ -34,6 +43,26 @@ public class Settings {
         if (c.isDown()) vert = vert + 1 ;
 
         c.setY(c.clamp(c.getY() + vert * c.getSpeed() * elapsedSeconds, c.getMinY(), c.getMaxY()));
+    }
+    
+    /**
+     * A method to draw the right frame according to the current action the player is currently doing.
+     * @param gc is the GraphicsContext we are drawing in
+     * @param animation is the AnimatedImage associated with the player we have to move
+     * @param elapsedSeconds are the seconds elapsed since the first launch of the AnimationTimer
+     */
+    public void drawPlayer(GraphicsContext gc, AnimatedImage animation, double elapsedSeconds) {
+        Character player = animation.getPlayer();
+        double x = player.getX();
+        double y = player.getY();
+        
+        if (player.isAttacking()) {
+            gc.drawImage(animation.getAttackFrame(elapsedSeconds), x, y);
+        } else if(player.isRight()) {
+            gc.drawImage(animation.getWalkingFrame(elapsedSeconds), x, y);
+        } else {
+            gc.drawImage(animation.getIdleFrame(elapsedSeconds), x, y);
+        }
     }
 
 }

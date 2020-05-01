@@ -34,10 +34,12 @@ public class Character {
     /**
      * Booleans indicative of the direction our character is pointing to.
      */
-    private boolean up ;
-    private boolean down ;
-    private boolean left ;
-    private boolean right ;
+    private boolean up;
+    private boolean down;
+    private boolean left;
+    private boolean right;
+    private boolean attacking;
+    
     
     /**
      * Double type values about the size of the scene where the character can move.
@@ -163,21 +165,25 @@ public class Character {
      * A set of methods to get and set the current direction of the character.
      * 
      */
-    public final boolean isUp() { return up ;}
+    public final boolean isUp() { return up; }
     
-    public final void setUp(boolean up) { this.up = up ;}
+    public final void setUp(boolean up) { this.up = up; }
     
-    public final boolean isDown() { return down ; }
+    public final boolean isDown() { return down; }
     
-    public final void setDown(boolean down) { this.down = down ; }
+    public final void setDown(boolean down) { this.down = down; }
     
     public final boolean isLeft() { return left; }
     
-    public final void setLeft(boolean left) { this.left = left ;}   
+    public final void setLeft(boolean left) { this.left = left; }   
     
-    public final boolean isRight() { return right ; }
+    public final boolean isRight() { return right; }
     
-    public final void setRight(boolean right) { this.right = right ;}
+    public final void setRight(boolean right) { this.right = right; }
+    
+    public final boolean isAttacking() { return attacking; }
+    
+    public final void setAttacking(boolean attack) { this.attacking = attack; }
 
     public double getMinX() {
         return this.minX;

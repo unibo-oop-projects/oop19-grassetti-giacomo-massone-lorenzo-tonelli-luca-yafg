@@ -1,5 +1,6 @@
 package controllers.animations;
 
+import model.Character;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.util.LinkedList;
@@ -15,9 +16,11 @@ public class AnimatedImage {
     private List<Image> walk = new LinkedList<Image>();
     private List<Image> attack = new LinkedList<Image>();
     private List<Image> jump = new LinkedList<Image>();
+    private Character player;
     private double duration = 0.050;
 
-    public AnimatedImage(int playerID) throws FileNotFoundException{
+    public AnimatedImage(Character player1, int playerID) throws FileNotFoundException{
+        this.player = player1;
         initImageList(playerID);
     }
     
@@ -61,6 +64,14 @@ public class AnimatedImage {
         return jump.get(index);
     }
     
+    /**
+     * A method to return to player associated with this AnimatedImage
+     * @return
+     */
+    public Character getPlayer() {
+        return this.player;
+    }
+
     /**
      * A method to initialize the list of images necessary to animate the many actions of the player.
      * @param playerID is the number represting the number of the player which images have to be loaded

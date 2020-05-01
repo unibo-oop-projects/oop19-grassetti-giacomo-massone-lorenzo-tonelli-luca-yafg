@@ -3,7 +3,6 @@ package application;
 import model.Floor;
 import model.Character;
 import java.io.FileInputStream;
-
 import controllers.animations.AnimatedImage;
 import controllers.player_controller.PlayerController;
 import controllers.update.Settings;
@@ -39,7 +38,7 @@ public final class Main extends Application {
 
         // Initiate the classes necessary to animate our entities
         GraphicsContext gc = canvas.getGraphicsContext2D();
-        AnimatedImage player1Sprite;
+        AnimatedImage animation1;
 
         // Set the background image
         Image background = new Image(new FileInputStream("src/main/resources/background/background.png"));
@@ -56,7 +55,7 @@ public final class Main extends Application {
 
         // Istantiate controllers for Characters and screen updater
         new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K).register(scene);
-        player1Sprite = new AnimatedImage(1);
+        animation1 = new AnimatedImage(player1, 1);
         Settings st = new Settings();
 
         final long startNanoTime = System.nanoTime();
@@ -79,12 +78,11 @@ public final class Main extends Application {
                 // background image clears canvas
                 gc.drawImage(background, 0, 0);
                 gc.drawImage(floor.getImage(), 0, 750);
+                
+                // we use the settings class to update the sprites coordinates and their representation on screen
                 st.updateCharacterPosition(player1, elapsedSeconds);
-                if(player1.isRight()) {
-                    gc.drawImage(player1Sprite.getWalkingFrame(t), player1.getX(), player1.getY());
-                } else {
-                    gc.drawImage(player1Sprite.getIdleFrame(t), player1.getX(), player1.getY());
-                }
+                st.drawPlayer(gc, animation1, t);
+                
                 lastUpdate = currentNanoTime;
             }
         }.start();

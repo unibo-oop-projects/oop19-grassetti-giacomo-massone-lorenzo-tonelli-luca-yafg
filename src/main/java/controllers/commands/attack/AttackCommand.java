@@ -1,6 +1,8 @@
 /**
- * A class representing attack commands
- * 
+ * An abstract class representing attack commands. It must be implemented by each character for 
+ * the different types of moves he can do
+ * @author Lorenzo Massone
+ * @version 1.0
  */
 package controllers.commands.attack;
 

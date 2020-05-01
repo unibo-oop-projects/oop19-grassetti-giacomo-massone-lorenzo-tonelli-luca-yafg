@@ -38,13 +38,14 @@ public class PlayerController {
             if (e.getCode() == rightKey) player.setRight(true);
             if (e.getCode() == upKey) player.setUp(true);
             if (e.getCode() == downKey) player.setDown(true);
-            if (e.getCode() == attackKey);
+            if (e.getCode() == attackKey) player.setAttacking(true);
         });
         scene.addEventHandler(KeyEvent.KEY_RELEASED, e -> {
             if (e.getCode() == leftKey) player.setLeft(false);
             if (e.getCode() == rightKey) player.setRight(false);
             if (e.getCode() == upKey) player.setUp(false);
             if (e.getCode() == downKey) player.setDown(false);
+            if (e.getCode() == attackKey) player.setAttacking(false);
         });
     }
 }
