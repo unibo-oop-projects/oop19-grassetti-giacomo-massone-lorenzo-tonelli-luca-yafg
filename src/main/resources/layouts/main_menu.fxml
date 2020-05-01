@@ -6,7 +6,6 @@
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
 
@@ -31,9 +30,9 @@
           </Menu>
         </menus>
       </MenuBar>
-      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" stylesheets="@../style/game_menu.css" VBox.vgrow="ALWAYS">
+      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" stylesheets="@../style/main_menu.css" VBox.vgrow="ALWAYS">
          <children>
-            <GridPane fx:id="menu_gridpane" alignment="CENTER" vgap="20.0">
+            <GridPane fx:id="game_menu_gridpane" alignment="CENTER" vgap="20.0">
               <columnConstraints>
                 <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" percentWidth="50.0" />
               </columnConstraints>

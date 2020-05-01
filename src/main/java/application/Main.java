@@ -91,7 +91,6 @@ public final class Main extends Application {
      */
     public static void main(final String[] args) {
         launch();
-
     }
 
 }
