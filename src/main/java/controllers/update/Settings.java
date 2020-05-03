@@ -57,7 +57,14 @@ public class Settings {
         double y = player.getY();
         
         if (player.isAttacking()) {
-            gc.drawImage(animation.getAttackFrame(elapsedSeconds), x, y);
+            // a cycle to test the idea of completing the entire attack animation
+            for (int i = 0; i < 9; i++) {
+                gc.drawImage(animation.getAttackFrame(elapsedSeconds+i), x, y);   
+            }
+        } else if(player.isUp()) {
+            for (int i = 0; i < 9; i++) {
+                gc.drawImage(animation.getJumpFrame(elapsedSeconds+i), x, y);   
+            }
         } else if(player.isRight()) {
             gc.drawImage(animation.getWalkingFrame(elapsedSeconds), x, y);
         } else {

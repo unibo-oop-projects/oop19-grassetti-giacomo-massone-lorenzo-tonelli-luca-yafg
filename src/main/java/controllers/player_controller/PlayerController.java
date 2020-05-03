@@ -1,6 +1,7 @@
 /**
  * A class representing the controller associated to each player currently present on screen
  * @author Lorenzo Massone
+ * @version 1.0
  */
 package controllers.player_controller;
 
@@ -18,6 +19,7 @@ public class PlayerController {
     private final KeyCode downKey;
     private final KeyCode attackKey;
     
+    //TODO Make all key 
     public PlayerController(Character player, KeyCode leftKey, KeyCode rightKey, KeyCode upKey, KeyCode downKey, KeyCode attackKey) {
         this.player = player;
         this.leftKey = leftKey;

@@ -12,9 +12,6 @@ package model;
 
 import java.io.FileInputStream; 
 import java.io.FileNotFoundException;
-
-import com.google.common.collect.EvictingQueue;
-
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
@@ -39,6 +36,7 @@ public class Character {
     private boolean left;
     private boolean right;
     private boolean attacking;
+    private boolean jumping;
     
     
     /**
@@ -184,6 +182,11 @@ public class Character {
     public final boolean isAttacking() { return attacking; }
     
     public final void setAttacking(boolean attack) { this.attacking = attack; }
+    
+    public final boolean isJumping() { return attacking; }
+    
+    public final void setJumping(boolean jump) { this.jump = jump; }
+
 
     public double getMinX() {
         return this.minX;
