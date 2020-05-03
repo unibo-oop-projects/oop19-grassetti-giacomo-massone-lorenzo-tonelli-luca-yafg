@@ -4,5 +4,5 @@ import java.util.List;
 
 public interface GameCanvas extends GameView {
 
-    void setGraphicElements(List<Sprite> list);
+    void setGraphicElements(List<Sprite> sprites);
 }

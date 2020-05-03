@@ -86,8 +86,7 @@ public final class Main extends Application {
 
     /**
      * 
-     * @param args
-     *                 unused
+     * @param args unused
      */
     public static void main(final String[] args) {
         launch();
