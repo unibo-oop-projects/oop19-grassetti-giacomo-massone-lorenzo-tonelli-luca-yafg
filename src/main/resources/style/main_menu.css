@@ -1,0 +1,5 @@
+.button {
+	-fx-font-size: 25.0;
+	-fx-max-width: infinity;
+	mnemonicParsing: true;
+}
