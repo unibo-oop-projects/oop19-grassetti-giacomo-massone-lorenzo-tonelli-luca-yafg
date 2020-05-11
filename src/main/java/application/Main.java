@@ -41,6 +41,7 @@ public final class Main extends Application {
         // Initiate the classes necessary to animate our entities
         GraphicsContext gc = canvas.getGraphicsContext2D();
         AnimatedImage player1Sprite;
+        AnimatedImage player2Sprite;
 
         // Set the background image
         Image background = new Image(new FileInputStream("src/main/resources/background/background.png"));
@@ -54,10 +55,15 @@ public final class Main extends Application {
         Character player1 = new Character("src/main/resources/characters/player1/walking/Run__000.png", 0, 1280, 0, 800);
         player1.setX(110);
         player1.setY(200);
+        Character player2 = new Character("src/main/resources/characters/player1/walking/Run__000.png", 0, 1280, 0, 800);
+        player1.setX(610);
+        player1.setY(200);
 
         // Istantiate controllers for Characters and screen updater
         new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S).register(scene);
         player1Sprite = new AnimatedImage();
+        new PlayerController(player2, KeyCode.H, KeyCode.K, KeyCode.U, KeyCode.J).register(scene);
+        player2Sprite = new AnimatedImage();
         Settings st = new Settings();
 
         final long startNanoTime = System.nanoTime();
@@ -79,12 +85,18 @@ public final class Main extends Application {
 
                 // background image clears canvas
                 gc.drawImage(background, 0, 0);
-                gc.drawImage(floor.getImage(), 0, 750);
-                st.updateCharacterPosition(player1, player1Sprite, elapsedSeconds);
+                gc.drawImage(floor.getImage(), 0, H - floor.getHeight() / 2);
+                st.updateCharacterPosition(player1,player2, player1Sprite, elapsedSeconds,(H - floor.getHeight() / 2)-player1.getHeight());
+                st.updateCharacterPosition(player2,player1, player1Sprite, elapsedSeconds,(H - floor.getHeight() / 2)-player1.getHeight());
                 if(player1.isRight()) {
                     gc.drawImage(player1Sprite.getWalkingFrame(t), player1.getX(), player1.getY());
                 } else {
                     gc.drawImage(player1Sprite.getIdleFrame(t), player1.getX(), player1.getY());
+                }
+                if(player2.isRight()) {
+                    gc.drawImage(player2Sprite.getWalkingFrame(t), player2.getX(), player2.getY());
+                } else {
+                    gc.drawImage(player2Sprite.getIdleFrame(t), player2.getX(), player2.getY());
                 }
                 lastUpdate = currentNanoTime;
             }
