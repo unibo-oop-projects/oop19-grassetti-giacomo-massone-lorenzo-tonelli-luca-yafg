@@ -71,26 +71,7 @@ public class Settings {
         return true;
     }
     
-    private boolean collisionsControlerRight(final Character c1, final Character c2) {
-        if(this.determinateFirstCharacterPosition(c1.getX(), c2.getX())) {
-            if(c1.getX()+c1.getWidth()-Settings.COLLISION_BOUNDS>c2.getX() && c1.isRight() && this.collisionsControlerJump(c1, c2)) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-    
-    private boolean collisionsControlerLeft(final Character c1, final Character c2) {
-        if(this.determinateFirstCharacterPosition(c2.getX(), c1.getX())) {
-            if(c1.getX()+Settings.COLLISION_BOUNDS<c2.getX()+c2.getWidth() && c1.isLeft() && this.collisionsControlerJump(c1, c2)) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-    
+
     private boolean collisionsControlerJump(final Character c1, final Character c2) {
        
             if(c1.getY()-Settings.COLLISION_BOUNDS+c1.getHeight()<c2.getY() && c1.getJumpStatement()) {
