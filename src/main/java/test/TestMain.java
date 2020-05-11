@@ -2,7 +2,7 @@ package test;
 
 import java.io.FileInputStream;
 
-import org.ini4j.Wini;
+//import org.ini4j.Wini;
 
 import controllers.commands.PlayerController;
 import javafx.animation.AnimationTimer;
@@ -19,7 +19,7 @@ import model.ParserIni;
 
 public class TestMain extends Application {
     private static final double W_STAGE = 1280, H_STAGE = 800;
-    private Wini ini = new ParserIni().getIni();
+    //private Wini ini = new ParserIni().getIni();
     private Floor floor;
 
     private static final double W = 1280, H = 800;
