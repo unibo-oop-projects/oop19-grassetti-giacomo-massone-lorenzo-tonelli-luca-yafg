@@ -2,7 +2,7 @@ package test;
 
 import java.io.FileInputStream;
 
-import controllers.player_controller.PlayerController;
+import controllers.commands.PlayerController;
 import controllers.update.Settings;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
@@ -38,7 +38,7 @@ public class TestGraphicsContent extends Application {
         
         floor = new Floor("src/main/resources/character/test.png");
         
-        player1 = new Character("src/main/resources/character/prova.png", 0, 1280,0, 800);
+        player1 = new Character("src/main/resources/character/prova.png", 0, 1280,0, 450);
        
         ImageView backgroundImg = new ImageView(new Image(new FileInputStream("src/main/resources/character/background.png")));
         
@@ -55,7 +55,7 @@ public class TestGraphicsContent extends Application {
         
         //Creating a scene object 
         Scene scene = new Scene(root, W, H);
-        //new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S).register(scene);
+        new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S).register(scene);
         
         //Creating an AnimationTimer to manage correct movements of our character
         AnimationTimer gameLoop = new AnimationTimer() {
@@ -73,7 +73,9 @@ public class TestGraphicsContent extends Application {
 
                 long elapsedNanoSeconds = now - lastUpdate ;
                 double elapsedSeconds = elapsedNanoSeconds / 1_000_000_000.0 ;
-                //updateSettings.updateCharacters(player1,elapsedSeconds);
+
+               // updateSettings.updateCharacters(player1,elapsedSeconds);
+
 
                 lastUpdate = now ;
             }
