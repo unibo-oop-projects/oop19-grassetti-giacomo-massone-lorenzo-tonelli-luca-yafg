@@ -1,8 +1,9 @@
 package test;
 
 import java.io.FileInputStream;
+
+import controllers.player_controller.PlayerController;
 import controllers.update.Settings;
-import controllers.commands.PlayerController;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.scene.Group;
@@ -53,8 +54,8 @@ public class TestMain extends Application {
         
         Scene scene = new Scene(root, W, H);
         stage.setScene(scene);
-        new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S).register(scene);
-        new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN).register(scene);
+        //new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S).register(scene);
+        //new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN).register(scene);
 
         // Creating an AnimationTimer to manage correct movements of our character
         AnimationTimer gameLoop = new AnimationTimer() {

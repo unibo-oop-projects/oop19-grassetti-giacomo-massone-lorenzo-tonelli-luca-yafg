@@ -3,6 +3,7 @@
  * a position (x,y), height and width.
  * Getter and Setter included
  * @author Giacomo Grassetti
+ * @author Lorenzo Massone
  * @version 1.1 
  * 
  */
@@ -11,12 +12,10 @@ package model;
 
 import java.io.FileInputStream; 
 import java.io.FileNotFoundException;
-
-import com.google.common.collect.EvictingQueue;
-
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
+// This class has to be refactored!!!
 public class Character {
    /**
     * Value set to identify if the character is jumping or not  
@@ -32,10 +31,13 @@ public class Character {
     /**
      * Booleans indicative of the direction our character is pointing to.
      */
-    private boolean up ;
-    private boolean down ;
-    private boolean left ;
-    private boolean right ;
+    private boolean up;
+    private boolean down;
+    private boolean left;
+    private boolean right;
+    private boolean attacking;
+    private boolean jumping;
+    
     
     /**
      * Double type values about the size of the scene where the character can move.
@@ -108,35 +110,6 @@ public class Character {
     }
     
     /**
-     * Updates the current position of the character based to the current speed and to the elapsed time.
-     * @param elapsedSeconds since the last call of the method
-     */
-   /* public void move(double elapsedSeconds) {
-        int horiz = 0 ;
-        if (isLeft()) horiz = horiz - 3 ;
-        if (isRight()) horiz = horiz + 3 ;
-
-        setX(clamp(getX() + horiz * SPEED * elapsedSeconds, minX, maxX));
-
-        int vert = 0 ;
-        if (isUp() && !this.jump) {
-            this.jump=true;
-        }
-        if(this.jump) {
-            vert-=speed_jump; // Move the player on the y-axis based on the strength of the jump.
-            speed_jump -= 0.45;
-        }
-        if(this.getY() >= 450) {
-            speed_jump=12;
-            this.jump=false;
-            this.setY(450);
-        }
-        if (isDown()) vert = vert + 1 ;
-
-        setY(clamp(getY() + vert * SPEED * elapsedSeconds, minY, maxY));
-    }
-    */
-    /**
      * 
      * @param value of the character in a "clamped" moment
      * @param minValue is the minimum our value could be
@@ -190,21 +163,30 @@ public class Character {
      * A set of methods to get and set the current direction of the character.
      * 
      */
-    public final boolean isUp() { return up ;}
+    public final boolean isUp() { return up; }
     
-    public final void setUp(boolean up) { this.up = up ;}
+    public final void setUp(boolean up) { this.up = up; }
     
-    public final boolean isDown() { return down ; }
+    public final boolean isDown() { return down; }
     
-    public final void setDown(boolean down) { this.down = down ; }
+    public final void setDown(boolean down) { this.down = down; }
     
     public final boolean isLeft() { return left; }
     
-    public final void setLeft(boolean left) { this.left = left ;}   
+    public final void setLeft(boolean left) { this.left = left; }   
     
-    public final boolean isRight() { return right ; }
+    public final boolean isRight() { return right; }
     
-    public final void setRight(boolean right) { this.right = right ;}
+    public final void setRight(boolean right) { this.right = right; }
+    
+    public final boolean isAttacking() { return attacking; }
+    
+    public final void setAttacking(boolean attack) { this.attacking = attack; }
+    
+    public final boolean isJumping() { return attacking; }
+    
+    public final void setJumping(boolean jump) { this.jump = jump; }
+
 
     public double getMinX() {
         return this.minX;

@@ -1,16 +1,26 @@
+
+/**
+ * A class representing the utility methods necessary to opportunely manage the drawing of sprites
+ * and the update of characters'coordinates.
+ * @author Lorenzo Massone
+ * @author Luca Tonelli
+ * @version 1.1
+ */
 package controllers.update;
 
 import controllers.animations.AnimatedImage;
+import javafx.scene.canvas.GraphicsContext;
 import model.Character;
-
-
 
 public class Settings {
     private final static int COLLISION_BOUNDS=3;
-    private static final double COLLISION_BOUND = 0;
     
-
-    public void updateCharacterPosition (final Character c1,final Character c2, AnimatedImage sprite, double elapsedSeconds, final double floor){
+    /**
+     * Updates the current position of the character based to the current speed and to the elapsed time.
+     * @param c is the character that has to be moved
+     * @param elapsedSeconds since the last call of the method
+     */
+    public void updateCharacterPosition (final Character c1, final Character c2, double elapsedSeconds){
         int horiz = 0 ;
         int vert = 0 ;
                 
@@ -20,7 +30,6 @@ public class Settings {
         
         c1.setX(c1.clamp(c1.getX() + horiz * c1.getSpeed() * elapsedSeconds, c1.getMinX(), c1.getMaxX()));
 
-       
         if (c1.isUp() && !c1.getJumpStatement()) {
             c1.setJumpStatement(true);
         }
@@ -28,18 +37,46 @@ public class Settings {
             vert-=c1.getJumpSpeed();// Move the player on the y-axis based on the strength of the jump.
             c1.setJumpSpeed(c1.getJumpSpeed()-0.45);
         }
-        if(c1.getY() >= floor ) {
+        if(c1.getY() >= 450) {
             c1.setJumpSpeed(12);
             c1.setJumpStatement(false);
-            c1.setY(floor);
+            c1.setY(450);
         }
         if (c1.isDown()) vert = vert + 1 ;
+
         c1.setY(c1.clamp(c1.getY() + vert * c1.getSpeed() * elapsedSeconds, c1.getMinY(), c1.getMaxY()));
+    }
+    
+    /**
+     * A method to draw the right frame according to the current action the player is currently doing.
+     * @param gc is the GraphicsContext we are drawing in
+     * @param animation is the AnimatedImage associated with the player we have to move
+     * @param elapsedSeconds are the seconds elapsed since the first launch of the AnimationTimer
+     */
+    public void drawPlayer(GraphicsContext gc, AnimatedImage animation, double elapsedSeconds) {
+        Character player = animation.getPlayer();
+        double x = player.getX();
+        double y = player.getY();
+        
+        if (player.isAttacking()) {
+            // a cycle to test the idea of completing the entire attack animation
+            for (int i = 0; i < 9; i++) {
+                gc.drawImage(animation.getAttackFrame(elapsedSeconds+i), x, y);   
+            }
+        } else if(player.isUp()) {
+            for (int i = 0; i < 9; i++) {
+                gc.drawImage(animation.getJumpFrame(elapsedSeconds+i), x, y);   
+            }
+        } else if(player.isRight() && !player.getJumpStatement()) {
+            gc.drawImage(animation.getWalkingFrame(elapsedSeconds), x, y);
+        } else {
+            gc.drawImage(animation.getIdleFrame(elapsedSeconds), x, y);
+        }
     }
     
     private boolean collisionsControlerRight(final Character c1, final Character c2) {
         if(this.determinateFirstCharacterPosition(c1.getX(), c2.getX())) {
-            if(c1.getX()+c1.getWidth()-Settings.COLLISION_BOUND>c2.getX() && c1.isRight() && this.collisionsControlerJump(c1, c2)) {
+            if(c1.getX()+c1.getWidth()-Settings.COLLISION_BOUNDS>c2.getX() && c1.isRight() && this.collisionsControlerJump(c1, c2)) {
                 return false;
             }
             return true;
@@ -49,7 +86,7 @@ public class Settings {
     
     private boolean collisionsControlerLeft(final Character c1, final Character c2) {
         if(this.determinateFirstCharacterPosition(c2.getX(), c1.getX())) {
-            if(c1.getX()+Settings.COLLISION_BOUND<c2.getX()+c2.getWidth() && c1.isLeft() && this.collisionsControlerJump(c1, c2)) {
+            if(c1.getX()+Settings.COLLISION_BOUNDS<c2.getX()+c2.getWidth() && c1.isLeft() && this.collisionsControlerJump(c1, c2)) {
                 return false;
             }
             return true;
@@ -59,7 +96,7 @@ public class Settings {
     
     private boolean collisionsControlerJump(final Character c1, final Character c2) {
        
-            if(c1.getY()-Settings.COLLISION_BOUND+c1.getHeight()<c2.getY() && c1.getJumpStatement()) {
+            if(c1.getY()-Settings.COLLISION_BOUNDS+c1.getHeight()<c2.getY() && c1.getJumpStatement()) {
                 return false;
                 
             }
@@ -73,6 +110,6 @@ public class Settings {
     
 
     
-    
 
 }
+
