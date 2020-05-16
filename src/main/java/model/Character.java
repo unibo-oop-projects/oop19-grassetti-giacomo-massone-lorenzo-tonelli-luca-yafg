@@ -12,20 +12,24 @@ package model;
 
 import java.io.FileInputStream; 
 import java.io.FileNotFoundException;
+
+
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
 // This class has to be refactored!!!
 public class Character {
+    
+    private Indicator health;
+    private Indicator fury;
+    
    /**
     * Value set to identify if the character is jumping or not  
     */
     private boolean jump=false;
-
     private String path;
     private Image sprite_image;
     private ImageView sprite;
-    
     private static final double SPEED = 350 ; // pixels/second
     
     /**
@@ -57,6 +61,8 @@ public class Character {
      */
 
     public Character(String path, double minX, double maxX, double minY, double maxY) throws FileNotFoundException {
+        this.health = new Indicator(100);
+        this.fury = new Indicator(0);
         
         this.path = path.toString();
         this.sprite_image = new Image(new FileInputStream(this.path));
@@ -77,6 +83,10 @@ public class Character {
         
         //Setting the preserve ratio of the image view  default
         sprite.setPreserveRatio(true);  
+    }
+    
+    public Indicator getFury() {
+        return this.fury;
     }
     
     /** @return the ImageView related to the path */

@@ -1,6 +1,7 @@
 package application;
 
 import model.Floor;
+import view.IndicatorView;
 import model.Character;
 import java.io.FileInputStream;
 import controllers.animations.AnimatedImage;
@@ -12,6 +13,7 @@ import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
@@ -22,10 +24,12 @@ import javafx.stage.Stage;
 public final class Main extends Application {
 
     private static final double W = 1280, H = 800;
-
+    private IndicatorView indicator;
+    
     @Override
     public void start(Stage stage) throws Exception {
-
+        this.indicator = new IndicatorView(100);
+        
         stage.setTitle("YAFG");
 
         Group root = new Group();
@@ -35,7 +39,8 @@ public final class Main extends Application {
         // Managing canvas
         Canvas canvas = new Canvas(W, H);
         root.getChildren().add(canvas);
-
+        root.getChildren().add(indicator.getProgressBar());
+        
         // Initiate the classes necessary to animate our entities
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
@@ -73,7 +78,7 @@ public final class Main extends Application {
             private long lastUpdate = 0;
 
             public void handle(long currentNanoTime) {
-
+                
                 // The first iteration our Animation Timer does
                 if (lastUpdate == 0) {
                     lastUpdate = currentNanoTime;
@@ -84,6 +89,7 @@ public final class Main extends Application {
                 double elapsedNanoSeconds = (double) currentNanoTime - lastUpdate;
                 double elapsedSeconds = elapsedNanoSeconds / 1_000_000_000.0;
 
+                
                 // background image clears canvas
                 gc.drawImage(background, 0, 0);
                 gc.drawImage(floor.getImage(), 0, 750);
@@ -98,7 +104,6 @@ public final class Main extends Application {
                 st.updateCharacterPosition(player2,player1, elapsedSeconds);
                 st.drawPlayer(gc, animation2, t);
                 
-
                 lastUpdate = currentNanoTime;
             }
         }.start();
