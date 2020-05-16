@@ -14,9 +14,11 @@ import model.Character;
 
 public class Settings {
 
+
     private final static int COLLISION_BOUNDS=125;
 
     
+
     /**
      * Updates the current position of the character based to the current speed and to the elapsed time.
      * @param c is the character that has to be moved
@@ -25,6 +27,13 @@ public class Settings {
     public void updateCharacterPosition (final Character c1, final Character c2, double elapsedSeconds){
         int horiz = 0 ;
         int vert = 0 ;
+        
+        if(c1.getX()==c2.getX() && c1.getY()==c2.getY() && c1.getX()==c1.getMinX()) {
+            c2.setX(c2.getX()+c2.getWidth()-Settings.COLLISION_BOUNDS);
+        }
+        if(c1.getX()==c2.getX() && c1.getY()==c2.getY() && c1.getX()==c1.getMaxX()) {
+            c2.setX(c2.getX()-c2.getWidth()+Settings.COLLISION_BOUNDS);
+        }
                 
         if (c1.isLeft() && this.collisionsControlerLeft(c1, c2)) horiz = horiz - 3 ;
         
@@ -78,7 +87,7 @@ public class Settings {
     
     public boolean collisionsControlerRight(final Character c1, final Character c2) {
         if(this.determinateFirstCharacterPosition(c1.getX(), c2.getX())) {
-            if(c1.getX()+c1.getWidth()-Settings.COLLISION_BOUNDS>c2.getX() && c1.isRight() && this.collisionsControlerJump(c1, c2)) {
+            if(c1.getX()+c1.getWidth()-Settings.COLLISION_BOUNDS>c2.getX() && c1.isRight() && this.collisionsControlerJump(c1, c2) && this.collisionsControlerUnder(c1, c2)) {
                 return false;
             }
             return true;
@@ -88,7 +97,7 @@ public class Settings {
     
     public boolean collisionsControlerLeft(final Character c1, final Character c2) {
         if(this.determinateFirstCharacterPosition(c2.getX(), c1.getX())) {
-            if(c1.getX()+Settings.COLLISION_BOUNDS<c2.getX()+c2.getWidth() && c1.isLeft() && this.collisionsControlerJump(c1, c2)) {
+            if(c1.getX()+Settings.COLLISION_BOUNDS<c2.getX()+c2.getWidth() && c1.isLeft() && this.collisionsControlerJump(c1, c2) && this.collisionsControlerUnder(c1, c2)) {
                 return false;
             }
             return true;
@@ -106,9 +115,21 @@ public class Settings {
     
     }
     
+    private boolean collisionsControlerUnder(final Character c1, final Character c2) {
+        
+        if(c2.getY()-Settings.COLLISION_BOUNDS+c1.getHeight()<c1.getY() && c2.getJumpStatement()) {
+            return false;
+            
+        }
+        return true;
+
+}
+    
     private boolean determinateFirstCharacterPosition(final double x1, final double x2) {
         return (x1>x2)?false:true;
     }
+    
+
     
 
     

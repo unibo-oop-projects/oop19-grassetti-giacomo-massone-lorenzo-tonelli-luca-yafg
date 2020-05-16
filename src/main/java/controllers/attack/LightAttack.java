@@ -3,7 +3,7 @@ package controllers.attack;
 import controllers.update.Settings;
 import model.Character;
 
-public class LightAttack extends AttackCommand {
+public class LightAttack extends Attack {
 
 	private int lightDamage = 5;
 	private Character c1;
@@ -25,7 +25,7 @@ public class LightAttack extends AttackCommand {
      */
 	@Override
 	public int hit() {
-	    if (s.collisionsControlerLeft(c1, c2) || s.collisionsControlerRight(c1, c2)) {
+	    if (!s.collisionsControlerLeft(c1, c2) || !s.collisionsControlerRight(c1, c2)) {
 	        System.out.println("Hit! ");
 	        return lightDamage;
 	    }

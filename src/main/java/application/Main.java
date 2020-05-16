@@ -2,7 +2,6 @@ package application;
 
 import model.Character;
 import model.Floor;
-
 import java.io.FileInputStream;
 import controllers.animations.AnimatedImage;
 import controllers.attack.LightAttack;
@@ -56,19 +55,24 @@ public final class Main extends Application {
         // Istantiate players
         Character player1 = new Character("src/main/resources/characters/player1/walking/Run__000.png", 0, 1280, 0, 800);
         player1.setX(110);
-        player1.setY(200);
+        player1.setY(200); 
         Character player2 = new Character("src/main/resources/characters/player1/walking/Run__000.png", 0, 1280, 0, 800);
         player1.setX(610);
         player1.setY(200);
 
         // Istantiate controllers for Characters and screen updater
 
-        new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K).register(scene);
+        PlayerController ctrl1 = new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K);
+        ctrl1.register(scene);
         animation1 = new AnimatedImage(player1, 1);
-        new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.L).register(scene);
+        PlayerController ctrl2 = new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.L);
+        ctrl2.register(scene);
         animation2 = new AnimatedImage(player2, 1);
+        
         Settings st = new Settings();
-
+        LightAttack la = new LightAttack(player1, player2, st);
+        ctrl1.setLightAttack(la);
+        
         final long startNanoTime = System.nanoTime();
         
         new AnimationTimer() {
@@ -93,8 +97,6 @@ public final class Main extends Application {
                 // we use the settings class to update the sprites coordinates and their representation on screen
                 st.updateCharacterPosition(player1,player2, elapsedSeconds);
                 st.drawPlayer(gc, animation1, t);
-                
-        
                 
                 // we use the settings class to update the sprites coordinates and their representation on screen
                 st.updateCharacterPosition(player2,player1, elapsedSeconds);

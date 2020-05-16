@@ -22,6 +22,7 @@ public class Character {
     private String path;
     private Image sprite_image;
     private ImageView sprite;
+    
 
     /**
      * DIRECTION FLAGS
@@ -99,15 +100,12 @@ public class Character {
     /**
      * A method to update the current frame of this character
      * 
-     * @param nextFrame
-     *                      is the image that will substitute the current frame
+     * @param nextFrame is the image that will substitute the current frame
      */
     public void setImage(Image nextFrame) {
         this.sprite_image = nextFrame;
     }
 
-    
-    
     //CHARACTER POSITION MANAGEMENT [ already moved in CharacterMovement ]
     
     /** set position x of the Character */
