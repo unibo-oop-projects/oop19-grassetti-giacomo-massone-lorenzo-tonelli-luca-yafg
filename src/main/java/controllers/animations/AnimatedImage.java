@@ -1,11 +1,11 @@
 package controllers.animations;
 
-import model.Character;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.util.LinkedList;
 import java.util.List;
 import javafx.scene.image.Image;
+import model.Character;
 
 public class AnimatedImage {
     

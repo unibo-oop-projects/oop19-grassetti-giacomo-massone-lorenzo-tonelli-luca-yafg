@@ -1,9 +1,11 @@
 package application;
 
-import model.Floor;
 import model.Character;
+import model.Floor;
+
 import java.io.FileInputStream;
 import controllers.animations.AnimatedImage;
+import controllers.attack.LightAttack;
 import controllers.player_controller.PlayerController;
 import controllers.update.Settings;
 import javafx.animation.AnimationTimer;

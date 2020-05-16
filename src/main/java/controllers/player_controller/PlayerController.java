@@ -5,10 +5,10 @@
  */
 package controllers.player_controller;
 
-import model.Character;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import model.Character;
 
 public class PlayerController {
 
@@ -49,5 +49,5 @@ public class PlayerController {
             if (e.getCode() == downKey) player.setDown(false);
             if (e.getCode() == attackKey) player.setAttacking(false);
         });
-    }
+    }    
 }
