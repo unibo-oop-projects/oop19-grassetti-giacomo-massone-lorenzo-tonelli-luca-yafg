@@ -13,7 +13,7 @@ import javafx.scene.canvas.GraphicsContext;
 import model.Character;
 
 public class Settings {
-    private final static int COLLISION_BOUNDS=3;
+    private final static int COLLISION_BOUNDS=125;
     
     /**
      * Updates the current position of the character based to the current speed and to the elapsed time.
@@ -35,10 +35,10 @@ public class Settings {
         }
         if(c1.getJumpStatement()) {
             vert-=c1.getJumpSpeed();// Move the player on the y-axis based on the strength of the jump.
-            c1.setJumpSpeed(c1.getJumpSpeed()-0.45);
+            c1.setJumpSpeed(c1.getJumpSpeed()-0.35);
         }
         if(c1.getY() >= 450) {
-            c1.setJumpSpeed(12);
+            c1.setJumpSpeed(6);
             c1.setJumpStatement(false);
             c1.setY(450);
         }

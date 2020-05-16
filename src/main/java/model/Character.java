@@ -47,7 +47,7 @@ public class Character {
     private final double minY ;
     private final double maxY ;
     //gravity    
-    private double speed_jump=13;
+    private double speed_jump=3;
 
     /**
      * Constructor 
