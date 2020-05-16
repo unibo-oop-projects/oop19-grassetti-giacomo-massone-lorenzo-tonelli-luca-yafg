@@ -8,7 +8,7 @@ package controllers.player_controller;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import model.character.Character;
+import model.Character;
 
 public class PlayerController {
 
