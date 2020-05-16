@@ -5,6 +5,6 @@ import javafx.scene.Group;
 public interface GameView {
 
     void update();
-
-    Group getView();
+    
+    Group getRoot();
 }
