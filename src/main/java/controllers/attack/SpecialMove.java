@@ -1,8 +1,8 @@
-package controllers.commands.attack;
+package controllers.attack;
 
 public class SpecialMove extends AttackCommand {
 
-    private int damage = 15;
+    private int specialDamage = 15;
     
     /**
      * Triggers the attack:
@@ -10,7 +10,7 @@ public class SpecialMove extends AttackCommand {
      */
     @Override
     public int hit() {
-        return 0;
+        return specialDamage;
     }
 
 }

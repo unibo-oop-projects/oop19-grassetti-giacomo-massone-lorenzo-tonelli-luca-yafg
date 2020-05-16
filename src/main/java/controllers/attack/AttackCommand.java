@@ -4,17 +4,9 @@
  * @author Lorenzo Massone
  * @version 1.0
  */
-package controllers.commands.attack;
+package controllers.attack;
 
 public abstract class AttackCommand {
-	
-	/**
-	 * the type of attack depends on the move ( light, strong, special)
-	 */
-	public void execute() {
-		// the modus operandi for all "commands"
-		hit();
-	}
 	
 	/**
 	 * the type of move must be implemented differently for every move and character ( theoretically... )

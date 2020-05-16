@@ -1,7 +1,8 @@
 package application;
 
 import model.Floor;
-import model.Character;
+import model.character.Character;
+
 import java.io.FileInputStream;
 import controllers.animations.AnimatedImage;
 import controllers.player_controller.PlayerController;

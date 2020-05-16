@@ -10,7 +10,7 @@ package controllers.update;
 
 import controllers.animations.AnimatedImage;
 import javafx.scene.canvas.GraphicsContext;
-import model.Character;
+import model.character.Character;
 
 public class Settings {
     private final static int COLLISION_BOUNDS=3;

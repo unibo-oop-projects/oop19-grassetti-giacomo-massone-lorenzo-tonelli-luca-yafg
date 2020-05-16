@@ -1,8 +1,8 @@
-package controllers.commands.attack;
+package controllers.attack;
 
-public class StrongAttack extends AttackCommand {
+public class LightAttack extends AttackCommand {
 
-	private int damage = 10;
+	private int lightDamage = 5;
 	
 	/**
      * Triggers the attack:
@@ -10,7 +10,7 @@ public class StrongAttack extends AttackCommand {
      */
 	@Override
 	public int hit() {
-		return damage;
+		return lightDamage;
 	}
 
 }

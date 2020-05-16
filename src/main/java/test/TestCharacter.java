@@ -5,7 +5,7 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
-import model.Character;
+import model.character.Character;
 
 public class TestCharacter extends Application {
     
