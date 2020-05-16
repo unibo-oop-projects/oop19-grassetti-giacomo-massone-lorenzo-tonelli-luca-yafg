@@ -14,7 +14,7 @@ import model.Character;
 
 public class Settings {
     
-    private final static int COLLISION_BOUNDS=3;
+    private final static int COLLISION_BOUNDS=125;
     
     /**
      * Updates the current position of the character based to the current speed and to the elapsed time.

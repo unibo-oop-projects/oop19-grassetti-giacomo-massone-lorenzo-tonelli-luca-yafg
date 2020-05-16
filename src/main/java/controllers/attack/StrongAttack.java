@@ -3,7 +3,7 @@ package controllers.attack;
 import controllers.update.Settings;
 import model.Character;
 
-public class StrongAttack extends AttackCommand {
+public class StrongAttack extends Attack {
 
     private int specialDamage = 15;
     private Character c1;

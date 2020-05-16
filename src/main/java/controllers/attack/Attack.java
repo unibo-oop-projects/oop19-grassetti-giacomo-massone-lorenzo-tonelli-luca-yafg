@@ -6,7 +6,7 @@
  */
 package controllers.attack;
 
-public abstract class AttackCommand {
+public abstract class Attack {
 	
     /**
      * the type of move must be implemented differently for every move and character ( theoretically... )
