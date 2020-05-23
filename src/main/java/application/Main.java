@@ -4,7 +4,6 @@ import model.Character;
 import model.Floor;
 import java.io.FileInputStream;
 import controllers.animations.AnimatedImage;
-import controllers.attack.LightAttack;
 import controllers.player_controller.PlayerController;
 import controllers.update.Settings;
 import javafx.animation.AnimationTimer;
@@ -70,8 +69,6 @@ public final class Main extends Application {
         animation2 = new AnimatedImage(player2, 1);
         
         Settings st = new Settings();
-        LightAttack la = new LightAttack(player1, player2, st);
-        ctrl1.setLightAttack(la);
         
         final long startNanoTime = System.nanoTime();
         

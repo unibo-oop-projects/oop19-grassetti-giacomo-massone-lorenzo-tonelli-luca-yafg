@@ -17,7 +17,7 @@ public class LightAttack extends Attack {
 	}
 	
 	/**
-     * the type of move must be implemented differently for every move and character ( theoretically... )
+     * The way the collision is detected depends on the type of the attack
      * @param s is the Settings class
      * @param c1 is the Character attacking
      * @param c2 is the other Character

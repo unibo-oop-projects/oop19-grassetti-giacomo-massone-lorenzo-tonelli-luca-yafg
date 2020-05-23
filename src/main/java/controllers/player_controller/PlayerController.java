@@ -5,7 +5,6 @@
  */
 package controllers.player_controller;
 
-import controllers.attack.LightAttack;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -19,7 +18,6 @@ public class PlayerController {
     private final KeyCode upKey;
     private final KeyCode downKey;
     private final KeyCode attackKey;
-    private LightAttack la;
     
     //TODO Make all key 
     public PlayerController(Character player, KeyCode leftKey, KeyCode rightKey, KeyCode upKey, KeyCode downKey, KeyCode attackKey) {
@@ -30,11 +28,7 @@ public class PlayerController {
         this.downKey = downKey;
         this.attackKey = attackKey;
     }
-    
-    public void setLightAttack(LightAttack la) {
-        this.la = la;
-    }
-    
+
     /**
      * The method used to register keyboard inputs and to redirect the associated player.
      * Prints used for some low level debug.
@@ -46,10 +40,7 @@ public class PlayerController {
             if (e.getCode() == rightKey) player.setRight(true);
             if (e.getCode() == upKey) player.setUp(true);
             if (e.getCode() == downKey) player.setDown(true);
-            if (e.getCode() == attackKey) {
-                player.setAttacking(true);
-                la.hit();
-            }
+            if (e.getCode() == attackKey) player.setAttacking(true);
         });
         scene.addEventHandler(KeyEvent.KEY_RELEASED, e -> {
             if (e.getCode() == leftKey) player.setLeft(false);
