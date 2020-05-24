@@ -17,8 +17,6 @@ public class Settings {
 
     private final static int COLLISION_BOUNDS=125;
 
-    
-
     /**
      * Updates the current position of the character based to the current speed and to the elapsed time.
      * @param c is the character that has to be moved

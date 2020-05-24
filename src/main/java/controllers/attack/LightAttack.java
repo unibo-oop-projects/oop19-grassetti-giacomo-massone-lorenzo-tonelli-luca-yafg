@@ -25,8 +25,8 @@ public class LightAttack extends Attack {
      */
 	@Override
 	public int hit() {
-	    if (!s.collisionsControlerLeft(c1, c2) || !s.collisionsControlerRight(c1, c2)) {
-	        System.out.println("Hit! ");
+	    if (!s.collisionsControlerRight(c1, c2)) {
+	        System.out.println("5 Damage done to the other player! \n");
 	        return lightDamage;
 	    }
 		return 0;

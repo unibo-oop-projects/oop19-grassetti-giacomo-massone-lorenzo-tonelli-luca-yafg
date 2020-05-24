@@ -4,6 +4,7 @@ import model.Character;
 import model.Floor;
 import java.io.FileInputStream;
 import controllers.animations.AnimatedImage;
+import controllers.attack.AttackController;
 import controllers.player_controller.PlayerController;
 import controllers.update.Settings;
 import javafx.animation.AnimationTimer;
@@ -61,14 +62,16 @@ public final class Main extends Application {
 
         // Istantiate controllers for Characters and screen updater
 
-        PlayerController ctrl1 = new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K);
+        Settings st = new Settings();
+        
+        AttackController atk1 = new AttackController(player1, player2, st);
+        PlayerController ctrl1 = new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K, atk1);
         ctrl1.register(scene);
         animation1 = new AnimatedImage(player1, 1);
-        PlayerController ctrl2 = new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.L);
+        AttackController atk2 = new AttackController(player2, player1, st);
+        PlayerController ctrl2 = new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.L, atk2);
         ctrl2.register(scene);
         animation2 = new AnimatedImage(player2, 1);
-        
-        Settings st = new Settings();
         
         final long startNanoTime = System.nanoTime();
         

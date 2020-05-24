@@ -18,6 +18,12 @@ public class AttackController {
         Light, Strong, Special
     }
     
+    /**
+     * The constructor of the AttackController. There should be an AttackController for each players
+     * @param c1 is the Character who attacks
+     * @param c2 is the Character who receives the attack
+     * @param s is the Settings of the current match
+     */
     public AttackController(Character c1, Character c2, Settings s) {
         this.la = new LightAttack(c1, c2, s);
         this.sa = new StrongAttack(c1, c2, s);
@@ -32,12 +38,11 @@ public class AttackController {
     public int attack(Attack type) {
         switch (type) {
         case Light:
-            this.la.hit();
-            break;
+            return this.la.hit();
         case Strong:
-            this.sa.hit();
+            return this.sa.hit();
         case Special:
-            this.sm.hit();
+            return this.sm.hit();
         default:
             break;
         }
