@@ -1,6 +1,5 @@
 package controllers.attack;
 
-import controllers.update.Settings;
 import model.Character;
 
 public class SpecialMove extends Attack {
@@ -8,12 +7,10 @@ public class SpecialMove extends Attack {
     private int specialDamage = 15;
     private Character c1;
     private Character c2;
-    private Settings s;
     
-    public SpecialMove(Character c1, Character c2, Settings s) {
+    public SpecialMove(Character c1, Character c2) {
         this.c1 = c1;
         this.c2 = c2;
-        this.s = s;
     }
     
     /**
@@ -26,7 +23,7 @@ public class SpecialMove extends Attack {
 
     @Override
     public int hit() {
-        if (s.collisionsControlerLeft(c1, c2) || s.collisionsControlerRight(c1, c2)) {
+        if (AttackController.collisionsControlerLeft(c1, c2) || AttackController.collisionsControlerRight(c1, c2)) {
             System.out.println("Hit! ");
             return specialDamage;
         }

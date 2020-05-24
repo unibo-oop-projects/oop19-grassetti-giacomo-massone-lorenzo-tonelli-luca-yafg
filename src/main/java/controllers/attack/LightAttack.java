@@ -1,6 +1,5 @@
 package controllers.attack;
 
-import controllers.update.Settings;
 import model.Character;
 
 public class LightAttack extends Attack {
@@ -8,12 +7,10 @@ public class LightAttack extends Attack {
 	private int lightDamage = 5;
 	private Character c1;
 	private Character c2;
-	private Settings s;
 	
-	public LightAttack(Character c1, Character c2, Settings s) {
+	public LightAttack(Character c1, Character c2) {
 	    this.c1 = c1;
 	    this.c2 = c2;
-	    this.s = s;
 	}
 	
 	/**
@@ -25,8 +22,8 @@ public class LightAttack extends Attack {
      */
 	@Override
 	public int hit() {
-	    if (!s.collisionsControlerRight(c1, c2)) {
-	        System.out.println("5 Damage done to the other player! \n");
+	    if (!AttackController.collisionsControlerRight(c1, c2) || !AttackController.collisionsControlerLeft(c1, c2)) {
+	        System.out.println("LIGHT ATK \n");
 	        return lightDamage;
 	    }
 		return 0;

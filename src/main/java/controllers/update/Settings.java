@@ -15,7 +15,7 @@ import model.Character;
 public class Settings {
 
 
-    private final static int COLLISION_BOUNDS=125;
+    public final static int COLLISION_BOUNDS=125;
 
     /**
      * Updates the current position of the character based to the current speed and to the elapsed time.
@@ -103,7 +103,7 @@ public class Settings {
         return true;
     }
     
-    private boolean collisionsControlerJump(final Character c1, final Character c2) {
+    public boolean collisionsControlerJump(final Character c1, final Character c2) {
        
             if(c1.getY()-Settings.COLLISION_BOUNDS+c1.getHeight()<c2.getY() && c1.getJumpStatement()) {
                 return false;
@@ -113,7 +113,7 @@ public class Settings {
     
     }
     
-    private boolean collisionsControlerUnder(final Character c1, final Character c2) {
+    public boolean collisionsControlerUnder(final Character c1, final Character c2) {
         
         if(c2.getY()-Settings.COLLISION_BOUNDS+c1.getHeight()<c1.getY() && c2.getJumpStatement()) {
             return false;
@@ -123,7 +123,7 @@ public class Settings {
 
 }
     
-    private boolean determinateFirstCharacterPosition(final double x1, final double x2) {
+    public boolean determinateFirstCharacterPosition(final double x1, final double x2) {
         return (x1>x2)?false:true;
     }
     
