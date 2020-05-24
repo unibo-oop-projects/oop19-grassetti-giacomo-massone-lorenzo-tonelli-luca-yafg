@@ -13,9 +13,12 @@ import javafx.scene.canvas.GraphicsContext;
 import model.Character;
 
 public class Settings {
-    
+
+
     private final static int COLLISION_BOUNDS=125;
+
     
+
     /**
      * Updates the current position of the character based to the current speed and to the elapsed time.
      * @param c is the character that has to be moved
@@ -24,6 +27,13 @@ public class Settings {
     public void updateCharacterPosition (final Character c1, final Character c2, double elapsedSeconds){
         int horiz = 0 ;
         int vert = 0 ;
+        
+        if(c1.getX()==c2.getX() && c1.getY()==c2.getY() && c1.getX()==c1.getMinX()) {
+            c2.setX(c2.getX()+c2.getWidth()-Settings.COLLISION_BOUNDS);
+        }
+        if(c1.getX()==c2.getX() && c1.getY()==c2.getY() && c1.getX()==c1.getMaxX()) {
+            c2.setX(c2.getX()-c2.getWidth()+Settings.COLLISION_BOUNDS);
+        }
                 
         if (c1.isLeft() && this.collisionsControlerLeft(c1, c2)) horiz = horiz - 3 ;
         
@@ -36,10 +46,10 @@ public class Settings {
         }
         if(c1.getJumpStatement()) {
             vert-=c1.getJumpSpeed();// Move the player on the y-axis based on the strength of the jump.
-            c1.setJumpSpeed(c1.getJumpSpeed()-0.45);
+            c1.setJumpSpeed(c1.getJumpSpeed()-0.35);
         }
         if(c1.getY() >= 450) {
-            c1.setJumpSpeed(12);
+            c1.setJumpSpeed(6);
             c1.setJumpStatement(false);
             c1.setY(450);
         }
@@ -77,7 +87,7 @@ public class Settings {
     
     public boolean collisionsControlerRight(final Character c1, final Character c2) {
         if(this.determinateFirstCharacterPosition(c1.getX(), c2.getX())) {
-            if(c1.getX()+c1.getWidth()-Settings.COLLISION_BOUNDS>c2.getX() && c1.isRight() && this.collisionsControlerJump(c1, c2)) {
+            if(c1.getX()+c1.getWidth()-Settings.COLLISION_BOUNDS>c2.getX() && c1.isRight() && this.collisionsControlerJump(c1, c2) && this.collisionsControlerUnder(c1, c2)) {
                 return false;
             }
             return true;
@@ -87,7 +97,7 @@ public class Settings {
     
     public boolean collisionsControlerLeft(final Character c1, final Character c2) {
         if(this.determinateFirstCharacterPosition(c2.getX(), c1.getX())) {
-            if(c1.getX()+Settings.COLLISION_BOUNDS<c2.getX()+c2.getWidth() && c1.isLeft() && this.collisionsControlerJump(c1, c2)) {
+            if(c1.getX()+Settings.COLLISION_BOUNDS<c2.getX()+c2.getWidth() && c1.isLeft() && this.collisionsControlerJump(c1, c2) && this.collisionsControlerUnder(c1, c2)) {
                 return false;
             }
             return true;
@@ -105,9 +115,21 @@ public class Settings {
     
     }
     
+    private boolean collisionsControlerUnder(final Character c1, final Character c2) {
+        
+        if(c2.getY()-Settings.COLLISION_BOUNDS+c1.getHeight()<c1.getY() && c2.getJumpStatement()) {
+            return false;
+            
+        }
+        return true;
+
+}
+    
     private boolean determinateFirstCharacterPosition(final double x1, final double x2) {
         return (x1>x2)?false:true;
     }
+    
+
     
 
     

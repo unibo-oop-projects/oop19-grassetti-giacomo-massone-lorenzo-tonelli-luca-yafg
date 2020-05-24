@@ -39,15 +39,17 @@ public class Character {
      * SIZE SCENE
      * Double type values about the size of the scene where the character can move.
      */
+
     private final double minX;
     private final double maxX;
     private final double minY;
     private final double maxY;
     
+
     /**
      * MOVEMENT CONSTANTS [ already moved ]
      */
-    private double speed_jump = 13;
+    private double speed_jump = 3;
     private static double SPEED = 350; // pixels/second
     
     
