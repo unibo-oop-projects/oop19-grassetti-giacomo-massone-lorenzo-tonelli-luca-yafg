@@ -15,7 +15,7 @@ import model.Character;
 public class Settings {
 
 
-    public final static int COLLISION_BOUNDS=125;
+    private final static int COLLISION_BOUNDS=125;
 
     /**
      * Updates the current position of the character based to the current speed and to the elapsed time.
@@ -68,14 +68,9 @@ public class Settings {
         double y = player.getY();
         
         if (player.isAttacking()) {
-            // a cycle to test the idea of completing the entire attack animation
-            for (int i = 0; i < 9; i++) {
-                gc.drawImage(animation.getAttackFrame(elapsedSeconds+i), x, y);   
-            }
+            gc.drawImage(animation.getLightAttackFrame(elapsedSeconds), x, y);   
         } else if(player.isUp()) {
-            for (int i = 0; i < 9; i++) {
-                gc.drawImage(animation.getJumpFrame(elapsedSeconds+i), x, y);   
-            }
+                gc.drawImage(animation.getJumpFrame(elapsedSeconds), x, y);               
         } else if(player.isRight() && !player.getJumpStatement()) {
             gc.drawImage(animation.getWalkingFrame(elapsedSeconds), x, y);
         } else {

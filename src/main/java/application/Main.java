@@ -43,7 +43,6 @@ public final class Main extends Application {
         AnimatedImage animation1;
         AnimatedImage animation2;
 
-
         // Set the background image
         Image background = new Image(new FileInputStream("src/main/resources/background/background.png"));
 
@@ -55,7 +54,7 @@ public final class Main extends Application {
         // Istantiate players
         Character player1 = new Character("src/main/resources/characters/player1/walking/Run__000.png", 0, 1280, 0, 800);
         player1.setX(110);
-        player1.setY(200); 
+        player1.setY(200);
         Character player2 = new Character("src/main/resources/characters/player1/walking/Run__000.png", 0, 1280, 0, 800);
         player1.setX(610);
         player1.setY(200);
@@ -63,19 +62,24 @@ public final class Main extends Application {
         // Istantiate controllers for Characters and screen updater
 
         Settings st = new Settings();
-        
+
         AttackController atk1 = new AttackController(player1, player2, st);
-        PlayerController ctrl1 = new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K, atk1);
+        PlayerController ctrl1 = new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K, KeyCode.J,
+                atk1);
         ctrl1.register(scene);
         animation1 = new AnimatedImage(player1, 1);
         AttackController atk2 = new AttackController(player2, player1, st);
-        PlayerController ctrl2 = new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.L, atk2);
+        PlayerController ctrl2 = new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.L,
+                KeyCode.O, atk2);
         ctrl2.register(scene);
         animation2 = new AnimatedImage(player2, 1);
-        
+
         final long startNanoTime = System.nanoTime();
+        System.out.println(System.nanoTime());
+        
         
         new AnimationTimer() {
+            
             private long lastUpdate = 0;
 
             public void handle(long currentNanoTime) {
@@ -93,15 +97,16 @@ public final class Main extends Application {
                 // background image clears canvas
                 gc.drawImage(background, 0, 0);
                 gc.drawImage(floor.getImage(), 0, 750);
-                
-                // we use the settings class to update the sprites coordinates and their representation on screen
-                st.updateCharacterPosition(player1,player2, elapsedSeconds);
+
+                // we use the settings class to update the sprites coordinates and their
+                // representation on screen
+                st.updateCharacterPosition(player1, player2, elapsedSeconds);
                 st.drawPlayer(gc, animation1, t);
-                
-                // we use the settings class to update the sprites coordinates and their representation on screen
-                st.updateCharacterPosition(player2,player1, elapsedSeconds);
+
+                // we use the settings class to update the sprites coordinates and their
+                // representation on screen
+                st.updateCharacterPosition(player2, player1, elapsedSeconds);
                 st.drawPlayer(gc, animation2, t);
-                
 
                 lastUpdate = currentNanoTime;
             }
@@ -112,7 +117,8 @@ public final class Main extends Application {
 
     /**
      * 
-     * @param args unused
+     * @param args
+     *                 unused
      */
     public static void main(final String[] args) {
         launch();

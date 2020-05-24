@@ -18,15 +18,13 @@ import javafx.scene.image.ImageView;
 // This class has to be refactored!!!
 public class Character {
 
-    
     private String path;
     private Image sprite_image;
     private ImageView sprite;
-    
 
     /**
-     * DIRECTION FLAGS
-     * Booleans indicative of the direction our character is pointing to.
+     * DIRECTION FLAGS Booleans indicative of the direction our character is
+     * pointing to.
      */
     private boolean up;
     private boolean down;
@@ -34,32 +32,32 @@ public class Character {
     private boolean right;
     private boolean attacking;
     private boolean jump = false;
-    
+
     /**
-     * SIZE SCENE
-     * Double type values about the size of the scene where the character can move.
+     * SIZE SCENE Double type values about the size of the scene where the character
+     * can move.
      */
 
     private final double minX;
     private final double maxX;
     private final double minY;
     private final double maxY;
-    
 
     /**
      * MOVEMENT CONSTANTS [ already moved ]
      */
     private double speed_jump = 3;
     private static double SPEED = 350; // pixels/second
-    
-    
+
     /**
      * Constructor Set position (x,y), height and width.
      * 
      * @param path,
-     *                  @param minX, @param minY, @param maxX, @param maxY
-     * @throws FileNotFoundException
-     *                                   if path is not valid.
+     * @param minX,
+     * @param minY,
+     * @param maxX, 
+     * @param maxY
+     * @throws FileNotFoundException if path is not valid.
      */
     public Character(String path, double minX, double maxX, double minY, double maxY) throws FileNotFoundException {
 
@@ -84,9 +82,8 @@ public class Character {
         sprite.setPreserveRatio(true);
     }
 
-    
-    //CHARACTER VISUALIZATION
-    
+    // CHARACTER VISUALIZATION
+
     /** @return the ImageView related to the path */
     public ImageView getImageView() {
         return this.sprite;
@@ -106,8 +103,8 @@ public class Character {
         this.sprite_image = nextFrame;
     }
 
-    //CHARACTER POSITION MANAGEMENT [ already moved in CharacterMovement ]
-    
+    // CHARACTER POSITION MANAGEMENT [ already moved in CharacterMovement ]
+
     /** set position x of the Character */
     public void setX(double value) {
         this.sprite.setX(value);
@@ -139,7 +136,7 @@ public class Character {
     public double getHeight() {
         return this.sprite.getFitHeight();
     }
-    
+
     /**
      * 
      * @param value
@@ -148,7 +145,7 @@ public class Character {
      *                     is the minimum our value could be
      * @param maxValue
      *                     is the maximum our value could be
-     *                     
+     * 
      * @return value if it is a legal position, otherwise minValue or maxValue based
      *         on context.
      */
@@ -160,7 +157,6 @@ public class Character {
         return value;
     }
 
-    
     /** @return jump speed of the Character */
     public double getJumpSpeed() {
         return this.speed_jump;
@@ -178,14 +174,16 @@ public class Character {
 
     /**
      * A method to set character speed of movement
-     * @param d is the speed that has to be set instead of the current one
+     * 
+     * @param d
+     *              is the speed that has to be set instead of the current one
      */
     public void setSpeed(double d) {
         Character.SPEED = d;
     }
-    
-    //FLAGS MANAGEMENT
-    
+
+    // FLAGS MANAGEMENT
+
     /**
      * A set of methods to get and set the current direction of the character.
      * 

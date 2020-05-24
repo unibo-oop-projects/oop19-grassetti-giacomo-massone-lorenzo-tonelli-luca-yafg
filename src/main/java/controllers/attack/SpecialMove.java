@@ -23,7 +23,7 @@ public class SpecialMove extends Attack {
 
     @Override
     public int hit() {
-        if (AttackController.collisionsControlerLeft(c1, c2) || AttackController.collisionsControlerRight(c1, c2)) {
+        if (!AttackController.collisionsControlerLeft(c1, c2) || !AttackController.collisionsControlerRight(c1, c2)) {
             System.out.println("Hit! ");
             return specialDamage;
         }

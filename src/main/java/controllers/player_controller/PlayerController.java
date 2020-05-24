@@ -15,22 +15,27 @@ import model.Character;
 public class PlayerController {
 
     private final Character player;
+    private final AttackController atk;
     private final KeyCode leftKey;
     private final KeyCode rightKey;
     private final KeyCode upKey;
     private final KeyCode downKey;
     private final KeyCode lightAtk;
-    private final AttackController atk;
+    private final KeyCode strongAtk;
+    private final static double cooldown = 0.5;
+    private long lastUpdate = 0;
+    private double elapsedSeconds = 1.0;
+    private double elapsedNanoSeconds = 0.0;
 
-    // TODO Make all key
-    public PlayerController(Character player, KeyCode leftKey, KeyCode rightKey, KeyCode upKey, KeyCode downKey,
-            KeyCode lightAtk, AttackController atk) {
+    public PlayerController(Character player, KeyCode leftKey, KeyCode rightKey, KeyCode upKey, KeyCode downKey, KeyCode lightAtk,
+            KeyCode strongAtk, AttackController atk) {
         this.player = player;
         this.leftKey = leftKey;
         this.rightKey = rightKey;
         this.upKey = upKey;
         this.downKey = downKey;
         this.lightAtk = lightAtk;
+        this.strongAtk = strongAtk;
         this.atk = atk;
     }
 
@@ -53,8 +58,18 @@ public class PlayerController {
             if (e.getCode() == downKey)
                 player.setDown(true);
             if (e.getCode() == lightAtk) {
+                this.updateTimer();
+                if (canAttack()) {
+                    player.setAttacking(true);
+                    this.atk.attack(Attack.Light);
+                    // the animation continues until the key is released----> work on detecting when
+                    // 9th image comes
+                    this.updateTimer();
+                }
+            }
+            if (e.getCode() == strongAtk) {
                 player.setAttacking(true);
-                this.atk.attack(Attack.Light);
+                this.atk.attack(Attack.Strong);
             }
         });
         scene.addEventHandler(KeyEvent.KEY_RELEASED, e -> {
@@ -68,6 +83,41 @@ public class PlayerController {
                 player.setDown(false);
             if (e.getCode() == lightAtk)
                 player.setAttacking(false);
+            if (e.getCode() == strongAtk)
+                player.setAttacking(false);
         });
     }
+
+    /**
+     * A method that controls if the character can attack
+     * 
+     * @return true if the time elapsed is enough to make to the character unable to
+     *         "spam" attacks, otherwise false.
+     */
+    private boolean canAttack() {
+        if (elapsedSeconds >= cooldown) {
+            System.out.println(elapsedSeconds);
+            return true;
+        }
+        System.out.println(elapsedSeconds);
+
+        return false;
+    }
+
+    /**
+     * A method to update elapsedSeconds, representings the seconds from the last
+     * attack
+     */
+    private void updateTimer() {
+        if (lastUpdate == 0) {
+            lastUpdate = System.nanoTime();
+            return;
+        }
+        elapsedNanoSeconds = (double) System.nanoTime() - lastUpdate;
+        elapsedSeconds = elapsedNanoSeconds / 1_000_000_000.0;
+        if (player.isAttacking()) {
+            lastUpdate = System.nanoTime();
+        }
+    }
+
 }

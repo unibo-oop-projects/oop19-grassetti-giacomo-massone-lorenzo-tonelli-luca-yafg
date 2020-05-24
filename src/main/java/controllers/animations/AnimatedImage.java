@@ -40,6 +40,7 @@ public class AnimatedImage {
      * @return
      */
     public Image getIdleFrame(double time) {
+        
         int index = (int) ((time % (idle.size() * duration)) / duration);
         return idle.get(index);
     }
@@ -49,8 +50,24 @@ public class AnimatedImage {
      * @param time are the elapsed seconds from the first launch of the AnimationTimer
      * @return
      */
-    public Image getAttackFrame(double time) {
+    public Image getLightAttackFrame(double time) {
         int index = (int) ((time % (attack.size() * duration)) / duration);
+        if (index == 9) {
+            this.player.setAttacking(false);
+        }
+        return attack.get(index);
+    }
+    
+    /**
+     * Gets the right attack state frame.
+     * @param time are the elapsed seconds from the first launch of the AnimationTimer
+     * @return
+     */
+    public Image getStrongAttackFrame(double time) {
+        int index = (int) ((time % (attack.size() * duration)) / duration);
+        if (index == 9) {
+            this.player.setAttacking(false);
+        }
         return attack.get(index);
     }
     
