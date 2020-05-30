@@ -1,32 +1,51 @@
 package controllers.attack;
 
 import model.Character;
+import javafx.concurrent.ScheduledService;
+import javafx.concurrent.Service;
+import javafx.concurrent.Task;
 
-public class SpecialMove extends Attack {
 
-    private int specialDamage = 15;
+public class SpecialMove {
+
+    private int specialDamage = 0;
     private Character c1;
     private Character c2;
     
     public SpecialMove(Character c1, Character c2) {
         this.c1 = c1;
         this.c2 = c2;
+        
     }
-    
-    /**
-     * the type of move must be implemented differently for every move and character ( theoretically... )
-     * @param s is the Settings class
-     * @param c1 is the Character attacking
-     * @param c2 is the other Character
-     * @return 0 if the player doesn't manage to attack, else if returns the damage.
-     */
 
-    @Override
-    public int hit() {
-        if (!AttackController.collisionsControlerLeft(c1, c2) || !AttackController.collisionsControlerRight(c1, c2)) {
-            System.out.println("Hit! ");
-            return specialDamage;
+    Service<Void> service=new Service<Void>() {
+        @Override
+        protected Task<Void> createTask() {
+            return new Task<Void>() {
+                protected Void call() throws Exception {
+                    final double speed=c1.getSpeed();
+                    c1.setSpeed(c1.getSpeed()*2);
+                    try {
+                        Thread.sleep(10L*1000L);
+                    } catch (InterruptedException interrupted) {
+                        if (isCancelled()) {
+                            c1.setSpeed(speed);
+                            updateMessage("Cancelled");
+                        }
+                    }
+                c1.setSpeed(speed);
+                return null;
+                
+                    
+                }
+            };
         }
-        return 0;
+    };
+    
+    public Service<Void> getService() {
+        return service;
     }
+
+
+    
 }

@@ -17,7 +17,6 @@ public class AttackController {
     private StrongAttack sa;
     private SpecialMove sm;
     private static Settings s;
-    
     public enum Attack {
         Light, Strong, Special
     }
@@ -47,7 +46,9 @@ public class AttackController {
         case Strong:
             return this.sa.hit();
         case Special:
-            return this.sm.hit();
+            this.sm.getService().cancel();
+            this.sm.getService().restart();
+            
         default:
             break;
         }

@@ -64,12 +64,12 @@ public final class Main extends Application {
         Settings st = new Settings();
 
         AttackController atk1 = new AttackController(player1, player2, st);
-        PlayerController ctrl1 = new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K, KeyCode.J,
+        PlayerController ctrl1 = new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K, KeyCode.J,KeyCode.C,
                 atk1);
         ctrl1.register(scene);
         animation1 = new AnimatedImage(player1, 1);
         AttackController atk2 = new AttackController(player2, player1, st);
-        PlayerController ctrl2 = new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.L,
+        PlayerController ctrl2 = new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.L,KeyCode.Z,
                 KeyCode.O, atk2);
         ctrl2.register(scene);
         animation2 = new AnimatedImage(player2, 1);
