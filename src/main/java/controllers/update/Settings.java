@@ -16,7 +16,7 @@ public class Settings {
 
 
     private final static int COLLISION_BOUNDS=125;
-
+    
     
 
     /**
@@ -71,16 +71,27 @@ public class Settings {
         
         if (player.isAttacking()) {
             // a cycle to test the idea of completing the entire attack animation
+            
             for (int i = 0; i < 9; i++) {
                 gc.drawImage(animation.getAttackFrame(elapsedSeconds+i), x, y);   
+                
             }
+            
+          
         } else if(player.isUp()) {
             for (int i = 0; i < 9; i++) {
                 gc.drawImage(animation.getJumpFrame(elapsedSeconds+i), x, y);   
             }
         } else if(player.isRight() && !player.getJumpStatement()) {
+            
             gc.drawImage(animation.getWalkingFrame(elapsedSeconds), x, y);
+        
+        } else if(player.isLeft() && !player.getJumpStatement()) {
+            
+            gc.drawImage(animation.getWalkingFrame(elapsedSeconds), x+Settings.COLLISION_BOUNDS, y,-(animation.getWalkingFrame(elapsedSeconds).getWidth()),animation.getWalkingFrame(elapsedSeconds).getHeight());
+        
         } else {
+           
             gc.drawImage(animation.getIdleFrame(elapsedSeconds), x, y);
         }
     }
@@ -123,7 +134,7 @@ public class Settings {
         }
         return true;
 
-}
+    }
     
     private boolean determinateFirstCharacterPosition(final double x1, final double x2) {
         return (x1>x2)?false:true;
