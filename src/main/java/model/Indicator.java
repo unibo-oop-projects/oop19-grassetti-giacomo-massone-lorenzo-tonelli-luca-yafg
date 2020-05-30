@@ -1,30 +1,36 @@
 package model;
 
+import javafx.scene.paint.Color;
+import view.IndicatorView;
+
 public class Indicator {
 
     public static final int MAX_CAPACITY = 100;
     public static final int MIN_CAPACITY = 0;
-    private int capacity;
+    
+    private int currentCapacity;
+    private IndicatorView bar;
     
     public Indicator(final int num) {
-        this.capacity=num;
+        this.currentCapacity = num;
+        this.bar = new IndicatorView(200, 30, Color.RED);
     }
     
     public int getCapacity() {
-        return this.capacity;
+        return this.currentCapacity;
     }
     
-    private void setCapacity(int num) {
-        this.capacity = num;
+    public void setCapacity(int num) {
+        this.currentCapacity = num;
     }
     
+    public IndicatorView getBar() {
+        return this.bar;
+    }
     
-    public void update(int num, boolean type) {
-        if(type) {
-            this.setCapacity(num);
-        }else {
-            this.capacity += num;
-        }
+    public void update() {
+        this.currentCapacity -= 20;
+        this.bar.getBarRectangle().setWidth(this.currentCapacity);
     }
 
 }

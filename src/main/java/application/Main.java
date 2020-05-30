@@ -25,11 +25,9 @@ import javafx.stage.Stage;
 public final class Main extends Application {
 
     private static final double W = 1280, H = 800;
-    private IndicatorView indicator;
     
     @Override
     public void start(Stage stage) throws Exception {
-        this.indicator = new IndicatorView(100);
         
         stage.setTitle("YAFG");
 
@@ -40,7 +38,6 @@ public final class Main extends Application {
         // Managing canvas
         Canvas canvas = new Canvas(W, H);
         root.getChildren().add(canvas);
-        root.getChildren().add(indicator.getProgressBar());
         
         // Initiate the classes necessary to animate our entities
         GraphicsContext gc = canvas.getGraphicsContext2D();
@@ -61,6 +58,7 @@ public final class Main extends Application {
         Character player1 = new Character("src/main/resources/characters/player1/walking/Run__000.png", 0, 1280, 0, 800);
         player1.setX(110);
         player1.setY(200);
+        root.getChildren().add(player1.getHealt().getBar().getBarRectangle());
         Character player2 = new Character("src/main/resources/characters/player1/walking/Run__000.png", 0, 1280, 0, 800);
         player1.setX(610);
         player1.setY(200);

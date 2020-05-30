@@ -1,37 +1,18 @@
 package view;
 
-import javafx.event.ActionEvent;
-import javafx.event.Event;
-import javafx.event.EventHandler;
-import javafx.scene.control.ProgressBar;
+import javafx.scene.paint.Paint;
+import javafx.scene.shape.Rectangle;
 
 public class IndicatorView {
     // create a progressbar 
-    private ProgressBar pb;
-    private int capacity;
+    private Rectangle bar;
     
-    public IndicatorView(int num) {
+    public IndicatorView(int widht, int height, Paint color) {
         // TODO Auto-generated constructor stub
-        this.pb = new ProgressBar(); 
-        this.capacity = num;
-    }
-
-    // action event 
-    EventHandler<ActionEvent> event = new EventHandler<ActionEvent>() { 
-        public void handle(ActionEvent e) 
-        { 
-            // set progress to different level of progressbar 
-            capacity += 10; 
-            pb.setProgress(capacity); 
-        } 
-
-    };
-    
-    public EventHandler<ActionEvent> getEvent() {
-        return event;
+       this.bar = new Rectangle(200,50, color);
     }
     
-    public ProgressBar getProgressBar() {
-        return this.pb;
+    public Rectangle getBarRectangle() {
+        return this.bar;
     }
 }

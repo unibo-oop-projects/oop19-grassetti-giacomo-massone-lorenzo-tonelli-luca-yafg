@@ -81,6 +81,7 @@ public class Character {
         sprite.setFitHeight(400);
         sprite.setFitWidth(200);
 
+        this.health = new Indicator(100);
         // Setting the preserve ratio of the image view default
         sprite.setPreserveRatio(true);
     }
@@ -90,6 +91,10 @@ public class Character {
     
     public Indicator getFury() {
         return this.fury;
+    }
+    
+    public Indicator getHealt() {
+        return this.health;
     }
     
     /** @return the ImageView related to the path */
