@@ -42,8 +42,14 @@ public class PlayerController {
      */
     public void register(Scene scene) {
         scene.addEventHandler(KeyEvent.KEY_PRESSED, e -> {
-            if (e.getCode() == leftKey) player.setLeft(true);
-            if (e.getCode() == rightKey) player.setRight(true);
+            if (e.getCode() == leftKey) {
+                player.setLeft(true);
+                player.setOrientation(false);
+            }
+            if (e.getCode() == rightKey) {
+                player.setRight(true);
+                player.setOrientation(true);
+            }
             if (e.getCode() == upKey) player.setUp(true);
             if (e.getCode() == downKey) player.setDown(true);
             if (e.getCode() == attackKey) {

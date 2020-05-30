@@ -34,6 +34,11 @@ public class Character {
     private boolean right;
     private boolean attacking;
     private boolean jump = false;
+    /**
+     * FACE ORIENTATION
+     * 
+     */
+    private boolean orientation = true;
     
     /**
      * SIZE SCENE
@@ -257,5 +262,17 @@ public class Character {
     public final void setJumpStatement(final boolean value) {
         this.jump = value;
     }
+
+
+    public final boolean isOrientation() {
+        return orientation;
+    }
+
+
+    public final void setOrientation(final boolean orientation) {
+        this.orientation = orientation;
+    }
+    
+   
 
 }

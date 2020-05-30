@@ -73,14 +73,22 @@ public class Settings {
             // a cycle to test the idea of completing the entire attack animation
             
             for (int i = 0; i < 9; i++) {
-                gc.drawImage(animation.getAttackFrame(elapsedSeconds+i), x, y);   
+                if(player.isOrientation()) {
+                    gc.drawImage(animation.getAttackFrame(elapsedSeconds+i), x, y);   
+                }else {
+                    gc.drawImage(animation.getAttackFrame(elapsedSeconds+i),x+Settings.COLLISION_BOUNDS, y,-(animation.getAttackFrame(elapsedSeconds).getWidth()),animation.getAttackFrame(elapsedSeconds).getHeight());
+                }
                 
             }
             
           
         } else if(player.isUp()) {
             for (int i = 0; i < 9; i++) {
-                gc.drawImage(animation.getJumpFrame(elapsedSeconds+i), x, y);   
+                if(player.isOrientation()) {
+                    gc.drawImage(animation.getJumpFrame(elapsedSeconds+i), x, y); 
+                }else {
+                    gc.drawImage(animation.getJumpFrame(elapsedSeconds+i), x+Settings.COLLISION_BOUNDS, y,-(animation.getJumpFrame(elapsedSeconds).getWidth()),animation.getJumpFrame(elapsedSeconds).getHeight()); 
+                }
             }
         } else if(player.isRight() && !player.getJumpStatement()) {
             
@@ -91,8 +99,11 @@ public class Settings {
             gc.drawImage(animation.getWalkingFrame(elapsedSeconds), x+Settings.COLLISION_BOUNDS, y,-(animation.getWalkingFrame(elapsedSeconds).getWidth()),animation.getWalkingFrame(elapsedSeconds).getHeight());
         
         } else {
-           
-            gc.drawImage(animation.getIdleFrame(elapsedSeconds), x, y);
+            if(player.isOrientation()) {
+                gc.drawImage(animation.getIdleFrame(elapsedSeconds), x, y);
+            }else {
+                gc.drawImage(animation.getIdleFrame(elapsedSeconds), x+Settings.COLLISION_BOUNDS, y,-(animation.getIdleFrame(elapsedSeconds).getWidth()),animation.getIdleFrame(elapsedSeconds).getHeight());
+            }
         }
     }
     
