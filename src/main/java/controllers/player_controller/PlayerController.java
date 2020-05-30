@@ -22,7 +22,7 @@ public class PlayerController {
     private final KeyCode downKey;
     private final KeyCode lightAtk;
     private final KeyCode strongAtk;
-    private final static double cooldown = 0.5;
+    private final static double cooldown = 1.0;
     private long lastUpdate = 0;
     private double elapsedSeconds = 1.0;
     private double elapsedNanoSeconds = 0.0;
@@ -82,7 +82,7 @@ public class PlayerController {
             if (e.getCode() == downKey)
                 player.setDown(false);
             if (e.getCode() == lightAtk)
-                player.setAttacking(false);
+                //player.setAttacking(false);
             if (e.getCode() == strongAtk)
                 player.setAttacking(false);
         });
@@ -96,11 +96,8 @@ public class PlayerController {
      */
     private boolean canAttack() {
         if (elapsedSeconds >= cooldown) {
-            System.out.println(elapsedSeconds);
             return true;
         }
-        System.out.println(elapsedSeconds);
-
         return false;
     }
 
