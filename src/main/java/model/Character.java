@@ -60,7 +60,13 @@ public class Character {
         
         this.path = path.toString();
         this.sprite_image = new Image(new FileInputStream(this.path));
+<<<<<<< Updated upstream
         this.sprite = new ImageView(this.sprite_image); 
+=======
+        this.sprite = new ImageView(this.sprite_image);
+
+        this.fury = new Indicator(0);
+>>>>>>> Stashed changes
         
         this.minX = minX;
         this.maxX = maxX;
@@ -70,6 +76,7 @@ public class Character {
         //Setting the position of the image default
         sprite.setX(0);
         sprite.setY(475);
+<<<<<<< Updated upstream
         
         //setting the fit height and width of the image view default 
         sprite.setFitHeight(400); 
@@ -77,6 +84,28 @@ public class Character {
         
         //Setting the preserve ratio of the image view  default
         sprite.setPreserveRatio(true);  
+=======
+
+        // setting the fit height and width of the image view default
+        sprite.setFitHeight(400);
+        sprite.setFitWidth(200);
+
+        // Setting the preserve ratio of the image view default
+        sprite.setPreserveRatio(true);
+        
+        this.health = new Indicator(100);
+    }
+
+    
+    //CHARACTER VISUALIZATION
+    
+    public Indicator getHealt() {
+        return this.health;
+    }
+    
+    public Indicator getFury() {
+        return this.fury;
+>>>>>>> Stashed changes
     }
     
     /** @return the ImageView related to the path */

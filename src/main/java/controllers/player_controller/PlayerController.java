@@ -40,7 +40,17 @@ public class PlayerController {
             if (e.getCode() == rightKey) player.setRight(true);
             if (e.getCode() == upKey) player.setUp(true);
             if (e.getCode() == downKey) player.setDown(true);
+<<<<<<< Updated upstream
             if (e.getCode() == attackKey) player.setAttacking(true);
+=======
+            if (e.getCode() == attackKey) {
+                player.getHealt().updateAfterAttack();
+                player.getHealt().refresh();
+                System.out.println("Healt: " + player.getHealt().getCapacity());
+                player.setAttacking(true)
+                
+                ;}
+>>>>>>> Stashed changes
         });
         scene.addEventHandler(KeyEvent.KEY_RELEASED, e -> {
             if (e.getCode() == leftKey) player.setLeft(false);

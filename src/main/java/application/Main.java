@@ -1,7 +1,13 @@
 package application;
 
 import model.Floor;
+<<<<<<< Updated upstream
 import model.Character;
+=======
+import model.Indicator;
+import view.IndicatorView;
+
+>>>>>>> Stashed changes
 import java.io.FileInputStream;
 import controllers.animations.AnimatedImage;
 import controllers.player_controller.PlayerController;
@@ -14,6 +20,10 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
+import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 /**
@@ -22,12 +32,19 @@ import javafx.stage.Stage;
 public final class Main extends Application {
 
     private static final double W = 1280, H = 800;
+<<<<<<< Updated upstream
 
     @Override
     public void start(Stage stage) throws Exception {
 
+=======
+    
+    
+    @Override
+    public void start(Stage stage) throws Exception {       
+>>>>>>> Stashed changes
         stage.setTitle("YAFG");
-
+        
         Group root = new Group();
         Scene scene = new Scene(root);
         stage.setScene(scene);
@@ -35,7 +52,11 @@ public final class Main extends Application {
         // Managing canvas
         Canvas canvas = new Canvas(W, H);
         root.getChildren().add(canvas);
+<<<<<<< Updated upstream
 
+=======
+        
+>>>>>>> Stashed changes
         // Initiate the classes necessary to animate our entities
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
@@ -55,6 +76,7 @@ public final class Main extends Application {
         Character player1 = new Character("src/main/resources/characters/player1/walking/Run__000.png", 0, 1280, 0, 800);
         player1.setX(110);
         player1.setY(200);
+        root.getChildren().add(player1.getHealt().getProgressBar());
         Character player2 = new Character("src/main/resources/characters/player1/walking/Run__000.png", 0, 1280, 0, 800);
         player1.setX(610);
         player1.setY(200);
@@ -65,11 +87,13 @@ public final class Main extends Application {
         animation1 = new AnimatedImage(player1, 1);
         new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.L).register(scene);
         animation2 = new AnimatedImage(player2, 1);
+       
         Settings st = new Settings();
 
         final long startNanoTime = System.nanoTime();
         
         new AnimationTimer() {
+            
             private long lastUpdate = 0;
 
             public void handle(long currentNanoTime) {
@@ -98,7 +122,11 @@ public final class Main extends Application {
                 st.updateCharacterPosition(player2,player1, elapsedSeconds);
                 st.drawPlayer(gc, animation2, t);
                 
+<<<<<<< Updated upstream
 
+=======
+                player1.getHealt().refresh();
+>>>>>>> Stashed changes
                 lastUpdate = currentNanoTime;
             }
         }.start();
