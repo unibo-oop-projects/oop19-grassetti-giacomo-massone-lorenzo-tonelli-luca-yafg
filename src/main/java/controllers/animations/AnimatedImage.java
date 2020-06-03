@@ -1,3 +1,4 @@
+
 package controllers.animations;
 
 import java.io.FileInputStream;
@@ -23,6 +24,7 @@ public class AnimatedImage {
         this.player = player1;
         initImageList(playerID);
     }
+ 
     
     /**
      * Gets the right walking frame.
@@ -40,7 +42,6 @@ public class AnimatedImage {
      * @return
      */
     public Image getIdleFrame(double time) {
-        
         int index = (int) ((time % (idle.size() * duration)) / duration);
         return idle.get(index);
     }
@@ -48,25 +49,27 @@ public class AnimatedImage {
     /**
      * Gets the right attack state frame.
      * @param time are the elapsed seconds from the first launch of the AnimationTimer
-     * @return
+     * @return the right attack frame
      */
-    public Image getLightAttackFrame(double time) {
-        int index = (int) ((time % (attack.size() * duration)) / duration);
+    public Image getLightAttackFrame(int index) {
         if (index == 9) {
             this.player.setAttacking(false);
+        } else {
+            this.player.setAttacking(true);
         }
         return attack.get(index);
     }
-    
+  
     /**
      * Gets the right attack state frame.
      * @param time are the elapsed seconds from the first launch of the AnimationTimer
      * @return
      */
-    public Image getStrongAttackFrame(double time) {
-        int index = (int) ((time % (attack.size() * duration)) / duration);
+    public Image getStrongAttackFrame(int index) {
         if (index == 9) {
             this.player.setAttacking(false);
+        } else {
+            this.player.setAttacking(true);
         }
         return attack.get(index);
     }
@@ -88,7 +91,7 @@ public class AnimatedImage {
     public Character getPlayer() {
         return this.player;
     }
-
+    
     /**
      * A method to initialize the list of images necessary to animate the many actions of the player.
      * @param playerID is the number represting the number of the player which images have to be loaded
@@ -112,3 +115,4 @@ public class AnimatedImage {
             }
     }
 }
+

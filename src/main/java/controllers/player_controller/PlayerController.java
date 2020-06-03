@@ -1,3 +1,4 @@
+
 /**
  * A class representing the controller associated to each player currently present on screen
  * @author Lorenzo Massone
@@ -23,13 +24,13 @@ public class PlayerController {
     private final KeyCode lightAtk;
     private final KeyCode strongAtk;
     private final KeyCode specialMove;
-    private final static double cooldown = 0.5;
+    private final static double cooldown = 1.0;
     private long lastUpdate = 0;
     private double elapsedSeconds = 1.0;
     private double elapsedNanoSeconds = 0.0;
 
     public PlayerController(Character player, KeyCode leftKey, KeyCode rightKey, KeyCode upKey, KeyCode downKey, KeyCode lightAtk,
-            KeyCode strongAtk, KeyCode specialMove, AttackController atk) {
+            KeyCode strongAtk,KeyCode specialMove, AttackController atk) {
         this.player = player;
         this.leftKey = leftKey;
         this.rightKey = rightKey;
@@ -86,7 +87,7 @@ public class PlayerController {
             if (e.getCode() == downKey)
                 player.setDown(false);
             if (e.getCode() == lightAtk)
-                player.setAttacking(false);
+                //player.setAttacking(false);
             if (e.getCode() == strongAtk)
                 player.setAttacking(false);
         });
@@ -100,11 +101,8 @@ public class PlayerController {
      */
     private boolean canAttack() {
         if (elapsedSeconds >= cooldown) {
-            System.out.println(elapsedSeconds);
             return true;
         }
-        System.out.println(elapsedSeconds);
-
         return false;
     }
 
@@ -123,5 +121,6 @@ public class PlayerController {
             lastUpdate = System.nanoTime();
         }
     }
+
 
 }

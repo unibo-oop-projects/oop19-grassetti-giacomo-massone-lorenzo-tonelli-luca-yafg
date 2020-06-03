@@ -1,3 +1,4 @@
+
 /**
  * A class that represents an AttackController to manage the different types of attack
  * and make it simpler to call them
@@ -12,11 +13,13 @@ import model.Character;
 public class AttackController {
     
     private final static int CLOSE_COLLISION=125;
+    // per gli attacchi che colpiscono da una distanza maggiore 
     private final static int FAR_COLLISION=250;
     private LightAttack la;
     private StrongAttack sa;
     private SpecialMove sm;
     private static Settings s;
+    
     public enum Attack {
         Light, Strong, Special
     }
@@ -48,7 +51,6 @@ public class AttackController {
         case Special:
             this.sm.getService().cancel();
             this.sm.getService().restart();
-            
         default:
             break;
         }
@@ -89,3 +91,4 @@ public class AttackController {
     
     
 }
+

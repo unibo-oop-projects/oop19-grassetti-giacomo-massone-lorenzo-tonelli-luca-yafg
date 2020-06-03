@@ -1,3 +1,4 @@
+
 package application;
 
 import model.Character;
@@ -101,11 +102,8 @@ public final class Main extends Application {
                 // we use the settings class to update the sprites coordinates and their
                 // representation on screen
                 st.updateCharacterPosition(player1, player2, elapsedSeconds);
-                st.drawPlayer(gc, animation1, t);
-
-                // we use the settings class to update the sprites coordinates and their
-                // representation on screen
                 st.updateCharacterPosition(player2, player1, elapsedSeconds);
+                st.drawPlayer(gc, animation1, t);
                 st.drawPlayer(gc, animation2, t);
 
                 lastUpdate = currentNanoTime;
@@ -125,3 +123,4 @@ public final class Main extends Application {
     }
 
 }
+
