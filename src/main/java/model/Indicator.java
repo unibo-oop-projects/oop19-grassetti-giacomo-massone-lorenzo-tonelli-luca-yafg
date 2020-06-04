@@ -29,12 +29,12 @@ public class Indicator{
     }
     
     public IndicatorView getBar() {
-        return this.bar;
+        return this.progressBar;
     }
     
     public void update() {
         this.currentCapacity -= 20;
-        this.bar.getBarRectangle().setWidth(this.currentCapacity);
+        this.progressBar.getHealtRectangle().setWidth(this.currentCapacity);
     }
 
 }

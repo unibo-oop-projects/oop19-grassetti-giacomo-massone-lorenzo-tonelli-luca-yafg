@@ -41,8 +41,8 @@ public class PlayerController {
             if (e.getCode() == upKey) player.setUp(true);
             if (e.getCode() == downKey) player.setDown(true);
             if (e.getCode() == attackKey) {
-                player.getHealt().updateAfterAttack();
-                player.getHealt().refresh();
+                player.getHealt().update();
+                //player.getHealt().refresh();
                 System.out.println("Healt: " + player.getHealt().getCapacity());
                 player.setAttacking(true)
                 
