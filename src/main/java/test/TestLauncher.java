@@ -9,6 +9,7 @@ public class TestLauncher {
      */
     public static void main(final String[] args) {
         // puts your test main here
+        TestBar.main(args);
     }
 
 }

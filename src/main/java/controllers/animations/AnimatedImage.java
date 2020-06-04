@@ -1,11 +1,12 @@
+
 package controllers.animations;
 
-import model.Character;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.util.LinkedList;
 import java.util.List;
 import javafx.scene.image.Image;
+import model.Character;
 
 public class AnimatedImage {
     
@@ -17,12 +18,13 @@ public class AnimatedImage {
     private List<Image> attack = new LinkedList<Image>();
     private List<Image> jump = new LinkedList<Image>();
     private Character player;
-    private double duration = 0.050;
+    private double duration = 0.075;
 
     public AnimatedImage(Character player1, int playerID) throws FileNotFoundException{
         this.player = player1;
         initImageList(playerID);
     }
+ 
     
     /**
      * Gets the right walking frame.
@@ -46,11 +48,29 @@ public class AnimatedImage {
     
     /**
      * Gets the right attack state frame.
-     * @param time are the elapsed seconds from the first launch of the AnimationTimer
+     * @param index is the index of the correct frame
+     * @return the right attack frame
+     */
+    public Image getLightAttackFrame(int index) {
+        if (index == 9) {
+            this.player.setAttacking(false);
+        } else {
+            this.player.setAttacking(true);
+        }
+        return attack.get(index);
+    }
+  
+    /**
+     * Gets the right attack state frame.
+     * @param index is the index of the correct frame
      * @return
      */
-    public Image getAttackFrame(double time) {
-        int index = (int) ((time % (attack.size() * duration)) / duration);
+    public Image getStrongAttackFrame(int index) {
+        if (index == 9) {
+            this.player.setAttacking(false);
+        } else {
+            this.player.setAttacking(true);
+        }
         return attack.get(index);
     }
     
@@ -71,7 +91,7 @@ public class AnimatedImage {
     public Character getPlayer() {
         return this.player;
     }
-
+    
     /**
      * A method to initialize the list of images necessary to animate the many actions of the player.
      * @param playerID is the number represting the number of the player which images have to be loaded
@@ -95,3 +115,4 @@ public class AnimatedImage {
             }
     }
 }
+
