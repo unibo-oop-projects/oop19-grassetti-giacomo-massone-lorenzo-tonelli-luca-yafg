@@ -52,7 +52,7 @@ public class Character {
      * MOVEMENT CONSTANTS [ already moved ]
      */
     private double speed_jump = 3;
-    private static double SPEED = 350; // pixels/second
+    private double SPEED = 350; // pixels/second
     
     
     /**
