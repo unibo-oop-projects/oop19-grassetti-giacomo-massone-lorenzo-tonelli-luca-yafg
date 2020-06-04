@@ -11,15 +11,14 @@ package controllers.update;
 
 import controllers.animations.AnimatedImage;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.ProgressBar;
 import model.Character;
 
 public class Settings {
 
-
     private final static int COLLISION_BOUNDS = 125;
     private int atkIndex = 0;
 
-    
     /**
      * Updates the current position of the character based to the current speed and
      * to the elapsed time.
@@ -85,45 +84,40 @@ public class Settings {
         double y = player.getY();
 
         if (player.isAttacking()) {
-
-            // a cycle to test the idea of completing the entire attack animation
-            
-            if(player.isOrientation()) {
-                gc.drawImage(animation.getLightAttackFrame(this.atkIndex), x, y);   
-            }else {
-                gc.drawImage(animation.getLightAttackFrame(this.atkIndex),x+Settings.COLLISION_BOUNDS, y,-(animation.getLightAttackFrame(this.atkIndex).getWidth()),animation.getLightAttackFrame(this.atkIndex).getHeight());
+            if (player.isOrientation()) {
+                gc.drawImage(animation.getLightAttackFrame(this.atkIndex), x, y);
+            } else {
+                gc.drawImage(animation.getLightAttackFrame(this.atkIndex), x + Settings.COLLISION_BOUNDS, y,
+                        -(animation.getLightAttackFrame(this.atkIndex).getWidth()),
+                        animation.getLightAttackFrame(this.atkIndex).getHeight());
             }
             this.atkIndex++;
-            if(this.atkIndex>9)
-                this.atkIndex=0;
-                
-     
-            
-          
-        } else if(player.isUp()) {
-                if(player.isOrientation()) {
-                    gc.drawImage(animation.getJumpFrame(elapsedSeconds), x, y); 
-                }else {
-                    gc.drawImage(animation.getJumpFrame(elapsedSeconds), x+Settings.COLLISION_BOUNDS, y,-(animation.getJumpFrame(elapsedSeconds).getWidth()),animation.getJumpFrame(elapsedSeconds).getHeight()); 
-                }
 
-        } else if(player.isRight() && !player.getJumpStatement()) {
-            
+            if (this.atkIndex > 9) {
+                this.atkIndex = 0;
+            }
+        } else if (player.isUp()) {
+            if (player.isOrientation()) {
+                gc.drawImage(animation.getJumpFrame(elapsedSeconds), x, y);
+            } else {
+                gc.drawImage(animation.getJumpFrame(elapsedSeconds), x + Settings.COLLISION_BOUNDS, y,
+                        -(animation.getJumpFrame(elapsedSeconds).getWidth()), animation.getJumpFrame(elapsedSeconds).getHeight());
+            }
+        } else if (player.isRight() && !player.getJumpStatement()) {
 
             gc.drawImage(animation.getWalkingFrame(elapsedSeconds), x, y);
-        
-        } else if(player.isLeft() && !player.getJumpStatement()) {
-            
-            gc.drawImage(animation.getWalkingFrame(elapsedSeconds), x+Settings.COLLISION_BOUNDS, y,-(animation.getWalkingFrame(elapsedSeconds).getWidth()),animation.getWalkingFrame(elapsedSeconds).getHeight());
-        
+        } else if (player.isLeft() && !player.getJumpStatement()) {
+            gc.drawImage(animation.getWalkingFrame(elapsedSeconds), x + Settings.COLLISION_BOUNDS, y,
+                    -(animation.getWalkingFrame(elapsedSeconds).getWidth()),
+                    animation.getWalkingFrame(elapsedSeconds).getHeight());
         } else {
-            if(player.isOrientation()) {
+            if (player.isOrientation()) {
                 gc.drawImage(animation.getIdleFrame(elapsedSeconds), x, y);
-            }else {
-                gc.drawImage(animation.getIdleFrame(elapsedSeconds), x+Settings.COLLISION_BOUNDS, y,-(animation.getIdleFrame(elapsedSeconds).getWidth()),animation.getIdleFrame(elapsedSeconds).getHeight());
+            } else {
+                gc.drawImage(animation.getIdleFrame(elapsedSeconds), x + Settings.COLLISION_BOUNDS, y,
+                        -(animation.getIdleFrame(elapsedSeconds).getWidth()), animation.getIdleFrame(elapsedSeconds).getHeight());
             }
         }
-
     }
 
     public boolean collisionsControlerRight(final Character c1, final Character c2) {
@@ -156,10 +150,7 @@ public class Settings {
         }
         return true;
 
-
     }
-    
-
 
     public boolean collisionsControlerUnder(final Character c1, final Character c2) {
 
@@ -176,4 +167,3 @@ public class Settings {
     }
 
 }
-

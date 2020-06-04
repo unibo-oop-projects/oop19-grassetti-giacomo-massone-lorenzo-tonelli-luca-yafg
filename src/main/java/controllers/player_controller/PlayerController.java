@@ -52,7 +52,6 @@ public class PlayerController {
      */
     public void register(Scene scene) {
         scene.addEventHandler(KeyEvent.KEY_PRESSED, e -> {
-
             if (e.getCode() == leftKey) {
                 player.setLeft(true);
                 player.setOrientation(false);
@@ -70,8 +69,8 @@ public class PlayerController {
                 if (canAttack()) {
                     player.setAttacking(true);
                     this.atk.attack(Attack.Light);
-                    // the animation continues until the key is released----> work on detecting when
-                    // 9th image comes
+                    player.getHealt().update();
+                    System.out.println("Healt: " + player.getHealt().getCapacity());
                     this.updateTimer();
                 }
             }
@@ -83,6 +82,7 @@ public class PlayerController {
                 this.atk.attack(Attack.Special);
             }
         });
+        
         scene.addEventHandler(KeyEvent.KEY_RELEASED, e -> {
             if (e.getCode() == leftKey)
                 player.setLeft(false);

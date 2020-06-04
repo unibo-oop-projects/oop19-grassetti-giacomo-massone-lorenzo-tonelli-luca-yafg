@@ -1,6 +1,8 @@
 
 package application;
 
+import model.Indicator;
+import view.IndicatorView;
 import model.Character;
 import model.Floor;
 import java.io.FileInputStream;
@@ -14,8 +16,13 @@ import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
+import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 /**
@@ -24,12 +31,15 @@ import javafx.stage.Stage;
 public final class Main extends Application {
 
     private static final double W = 1280, H = 800;
+      
 
+    
     @Override
     public void start(Stage stage) throws Exception {
+        //this.indicator = new IndicatorView(200, 50, Color.RED);
 
         stage.setTitle("YAFG");
-
+        
         Group root = new Group();
         Scene scene = new Scene(root);
         stage.setScene(scene);
@@ -37,6 +47,7 @@ public final class Main extends Application {
         // Managing canvas
         Canvas canvas = new Canvas(W, H);
         root.getChildren().add(canvas);
+
 
         // Initiate the classes necessary to animate our entities
         GraphicsContext gc = canvas.getGraphicsContext2D();
@@ -56,6 +67,7 @@ public final class Main extends Application {
         Character player1 = new Character("src/main/resources/characters/player1/walking/Run__000.png", 0, 1280, 0, 800);
         player1.setX(110);
         player1.setY(200);
+        root.getChildren().add(player1.getHealt().getBar().getHealtRectangle());
         Character player2 = new Character("src/main/resources/characters/player1/walking/Run__000.png", 0, 1280, 0, 800);
         player1.setX(610);
         player1.setY(200);
@@ -84,7 +96,7 @@ public final class Main extends Application {
             private long lastUpdate = 0;
 
             public void handle(long currentNanoTime) {
-
+                
                 // The first iteration our Animation Timer does
                 if (lastUpdate == 0) {
                     lastUpdate = currentNanoTime;
@@ -95,6 +107,7 @@ public final class Main extends Application {
                 double elapsedNanoSeconds = (double) currentNanoTime - lastUpdate;
                 double elapsedSeconds = elapsedNanoSeconds / 1_000_000_000.0;
 
+                
                 // background image clears canvas
                 gc.drawImage(background, 0, 0);
                 gc.drawImage(floor.getImage(), 0, 750);
