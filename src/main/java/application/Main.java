@@ -4,7 +4,7 @@ import model.Floor;
 import model.Character;
 import java.io.FileInputStream;
 import controllers.animations.AnimatedImage;
-import controllers.commands.PlayerController;
+import controllers.player_controller.PlayerController;
 import controllers.update.Settings;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
@@ -38,7 +38,10 @@ public final class Main extends Application {
 
         // Initiate the classes necessary to animate our entities
         GraphicsContext gc = canvas.getGraphicsContext2D();
-        AnimatedImage player1Sprite;
+
+        AnimatedImage animation1;
+        AnimatedImage animation2;
+
 
         // Set the background image
         Image background = new Image(new FileInputStream("src/main/resources/background/background.png"));
@@ -49,15 +52,23 @@ public final class Main extends Application {
         floor.setY(H - floor.getHeight() / 2);
 
         // Istantiate players
-        Character player1 = new Character("src/main/resources/characters/player1/walk_1.png", 0, 1280, 0, 800);
+        Character player1 = new Character("src/main/resources/characters/player1/walking/Run__000.png", 0, 1280, 0, 800);
         player1.setX(110);
-        player1.setY(710);
+        player1.setY(200);
+        Character player2 = new Character("src/main/resources/characters/player1/walking/Run__000.png", 0, 1280, 0, 800);
+        player1.setX(610);
+        player1.setY(200);
 
         // Istantiate controllers for Characters and screen updater
-        new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S).register(scene);
-        player1Sprite = new AnimatedImage();
+
+        new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K).register(scene);
+        animation1 = new AnimatedImage(player1, 1);
+        new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.L).register(scene);
+        animation2 = new AnimatedImage(player2, 1);
         Settings st = new Settings();
 
+        final long startNanoTime = System.nanoTime();
+        
         new AnimationTimer() {
             private long lastUpdate = 0;
 
@@ -69,14 +80,25 @@ public final class Main extends Application {
                     return;
                 }
 
+                double t = (currentNanoTime - startNanoTime) / 1000000000.0;
                 double elapsedNanoSeconds = (double) currentNanoTime - lastUpdate;
                 double elapsedSeconds = elapsedNanoSeconds / 1_000_000_000.0;
 
                 // background image clears canvas
                 gc.drawImage(background, 0, 0);
                 gc.drawImage(floor.getImage(), 0, 750);
-                gc.drawImage(player1Sprite.getNextFrame(), player1.getX(), player1.getY());
-                st.updateCharacters(player1, player1Sprite, elapsedSeconds);
+                
+                // we use the settings class to update the sprites coordinates and their representation on screen
+                st.updateCharacterPosition(player1,player2, elapsedSeconds);
+                st.drawPlayer(gc, animation1, t);
+                
+        
+                
+                // we use the settings class to update the sprites coordinates and their representation on screen
+                st.updateCharacterPosition(player2,player1, elapsedSeconds);
+                st.drawPlayer(gc, animation2, t);
+                
+
                 lastUpdate = currentNanoTime;
             }
         }.start();

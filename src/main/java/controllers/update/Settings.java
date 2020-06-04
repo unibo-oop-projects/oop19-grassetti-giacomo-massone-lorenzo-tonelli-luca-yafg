@@ -1,42 +1,115 @@
+
+/**
+ * A class representing the utility methods necessary to opportunely manage the drawing of sprites
+ * and the update of characters'coordinates.
+ * @author Lorenzo Massone
+ * @author Luca Tonelli
+ * @version 1.1
+ */
 package controllers.update;
 
 import controllers.animations.AnimatedImage;
+import javafx.scene.canvas.GraphicsContext;
 import model.Character;
 
 public class Settings {
-    public void updateCharacters (final Character c, AnimatedImage sprite, double elapsedSeconds){
+    private final static int COLLISION_BOUNDS=3;
+    
+    /**
+     * Updates the current position of the character based to the current speed and to the elapsed time.
+     * @param c is the character that has to be moved
+     * @param elapsedSeconds since the last call of the method
+     */
+    public void updateCharacterPosition (final Character c1, final Character c2, double elapsedSeconds){
         int horiz = 0 ;
         int vert = 0 ;
-        
-        // Test variable
-        int walking_index = 0;
                 
-        if (c.isLeft()) {
-          horiz = horiz - 3 ;
-            sprite.setNextFrame(walking_index++);
-        }
-        if (c.isRight()) {
-            horiz = horiz + 3 ;
-            sprite.setNextFrame(walking_index++);
-        }
+        if (c1.isLeft() && this.collisionsControlerLeft(c1, c2)) horiz = horiz - 3 ;
+        
+        if (c1.isRight() && this.collisionsControlerRight(c1, c2)) horiz = horiz + 3 ;
+        
+        c1.setX(c1.clamp(c1.getX() + horiz * c1.getSpeed() * elapsedSeconds, c1.getMinX(), c1.getMaxX()));
 
-        c.setX(c.clamp(c.getX() + horiz * c.getSpeed() * elapsedSeconds, c.getMinX(), c.getMaxX()));
+        if (c1.isUp() && !c1.getJumpStatement()) {
+            c1.setJumpStatement(true);
+        }
+        if(c1.getJumpStatement()) {
+            vert-=c1.getJumpSpeed();// Move the player on the y-axis based on the strength of the jump.
+            c1.setJumpSpeed(c1.getJumpSpeed()-0.45);
+        }
+        if(c1.getY() >= 450) {
+            c1.setJumpSpeed(12);
+            c1.setJumpStatement(false);
+            c1.setY(450);
+        }
+        if (c1.isDown()) vert = vert + 1 ;
 
-       
-        if (c.isUp() && !c.getJumpStatement()) {
-            c.setJumpStatement(true);
-        }
-        if(c.getJumpStatement()) {
-            vert-=c.getJumpSpeed();// Move the player on the y-axis based on the strength of the jump.
-            c.setJumpSpeed(c.getJumpSpeed()-0.45);
-        }
-        if(c.getY() >= 450) {
-            c.setJumpSpeed(12);
-            c.setJumpStatement(false);
-            c.setY(450);
-        }
-        if (c.isDown()) vert = vert + 1 ;
-
-        c.setY(c.clamp(c.getY() + vert * c.getSpeed() * elapsedSeconds, c.getMinY(), c.getMaxY()));
+        c1.setY(c1.clamp(c1.getY() + vert * c1.getSpeed() * elapsedSeconds, c1.getMinY(), c1.getMaxY()));
     }
+    
+    /**
+     * A method to draw the right frame according to the current action the player is currently doing.
+     * @param gc is the GraphicsContext we are drawing in
+     * @param animation is the AnimatedImage associated with the player we have to move
+     * @param elapsedSeconds are the seconds elapsed since the first launch of the AnimationTimer
+     */
+    public void drawPlayer(GraphicsContext gc, AnimatedImage animation, double elapsedSeconds) {
+        Character player = animation.getPlayer();
+        double x = player.getX();
+        double y = player.getY();
+        
+        if (player.isAttacking()) {
+            // a cycle to test the idea of completing the entire attack animation
+            for (int i = 0; i < 9; i++) {
+                gc.drawImage(animation.getAttackFrame(elapsedSeconds+i), x, y);   
+            }
+        } else if(player.isUp()) {
+            for (int i = 0; i < 9; i++) {
+                gc.drawImage(animation.getJumpFrame(elapsedSeconds+i), x, y);   
+            }
+        } else if(player.isRight() && !player.getJumpStatement()) {
+            gc.drawImage(animation.getWalkingFrame(elapsedSeconds), x, y);
+        } else {
+            gc.drawImage(animation.getIdleFrame(elapsedSeconds), x, y);
+        }
+    }
+    
+    private boolean collisionsControlerRight(final Character c1, final Character c2) {
+        if(this.determinateFirstCharacterPosition(c1.getX(), c2.getX())) {
+            if(c1.getX()+c1.getWidth()-Settings.COLLISION_BOUNDS>c2.getX() && c1.isRight() && this.collisionsControlerJump(c1, c2)) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+    
+    private boolean collisionsControlerLeft(final Character c1, final Character c2) {
+        if(this.determinateFirstCharacterPosition(c2.getX(), c1.getX())) {
+            if(c1.getX()+Settings.COLLISION_BOUNDS<c2.getX()+c2.getWidth() && c1.isLeft() && this.collisionsControlerJump(c1, c2)) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+    
+    private boolean collisionsControlerJump(final Character c1, final Character c2) {
+       
+            if(c1.getY()-Settings.COLLISION_BOUNDS+c1.getHeight()<c2.getY() && c1.getJumpStatement()) {
+                return false;
+                
+            }
+            return true;
+    
+    }
+    
+    private boolean determinateFirstCharacterPosition(final double x1, final double x2) {
+        return (x1>x2)?false:true;
+    }
+    
+
+    
+
 }
+
