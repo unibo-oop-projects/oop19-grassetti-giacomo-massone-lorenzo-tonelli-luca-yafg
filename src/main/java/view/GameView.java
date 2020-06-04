@@ -1,10 +1,8 @@
 package view;
 
-import javafx.scene.Group;
-
-public interface GameView {
+public interface GameView <E>{
 
     void update();
     
-    Group getRoot();
+    E getRoot();
 }

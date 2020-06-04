@@ -3,6 +3,7 @@ package view;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import javafx.scene.Group;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
@@ -13,9 +14,9 @@ import javafx.scene.image.ImageView;
 import javafx.util.Pair;
 import view.AbstractGameView.FxmlLayouts;
 
-public class GameViewFactoryImpl implements GameViewFactory {
+public class GameViewFactoryImpl implements GameViewFactory<Group> {
 
-    public GameView getMainMenu(List<Button> entries) {
+    public GameView<Group> getMainMenu(List<Button> entries) {
         return new AbstractGameView(FxmlLayouts.MAIN_MENU) {
             
             private final GridPane gp = (GridPane) super.getRoot().lookup("game_menu_gridpane");
@@ -28,7 +29,7 @@ public class GameViewFactoryImpl implements GameViewFactory {
         };
     }
 
-    public GameView getGameField(final List<Sprite> sprites) {
+    public GameView<Group> getGameField(final List<Sprite> sprites) {
         return new AbstractGameView(FxmlLayouts.GAME_FIELD) {
             
             private final Canvas canvas = (Canvas) super.getRoot().lookup("game_field_canvas");
@@ -44,7 +45,7 @@ public class GameViewFactoryImpl implements GameViewFactory {
         };
     }
 
-    public GameView getCharacterChooser(final List<Pair<String, Image>> characters, Image choosen) {
+    public GameView<Group> getCharacterChooser(final List<Pair<String, Image>> characters, Image choosen) {
         class CharacterChoser extends AbstractGameView {
 
             private  List<Pair<String, Image>> list;

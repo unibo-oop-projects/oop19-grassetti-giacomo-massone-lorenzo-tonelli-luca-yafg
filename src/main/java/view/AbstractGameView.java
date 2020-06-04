@@ -8,7 +8,7 @@ import java.io.IOException;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Group;
 
-public abstract class AbstractGameView implements GameView {
+public abstract class AbstractGameView implements GameView<Group> {
 
     public enum FxmlLayouts {
         MAIN_MENU,
