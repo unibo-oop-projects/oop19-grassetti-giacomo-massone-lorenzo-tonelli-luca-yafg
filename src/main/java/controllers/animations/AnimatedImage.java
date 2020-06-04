@@ -18,7 +18,7 @@ public class AnimatedImage {
     private List<Image> attack = new LinkedList<Image>();
     private List<Image> jump = new LinkedList<Image>();
     private Character player;
-    private double duration = 0.050;
+    private double duration = 0.075;
 
     public AnimatedImage(Character player1, int playerID) throws FileNotFoundException{
         this.player = player1;
@@ -48,7 +48,7 @@ public class AnimatedImage {
     
     /**
      * Gets the right attack state frame.
-     * @param time are the elapsed seconds from the first launch of the AnimationTimer
+     * @param index is the index of the correct frame
      * @return the right attack frame
      */
     public Image getLightAttackFrame(int index) {
@@ -62,7 +62,7 @@ public class AnimatedImage {
   
     /**
      * Gets the right attack state frame.
-     * @param time are the elapsed seconds from the first launch of the AnimationTimer
+     * @param index is the index of the correct frame
      * @return
      */
     public Image getStrongAttackFrame(int index) {
