@@ -12,7 +12,7 @@ import model.Character;
 
 public class AttackController {
     
-    private final static int CLOSE_COLLISION=125;
+    private final static int CLOSE_COLLISION=100;
     // per gli attacchi che colpiscono da una distanza maggiore 
     private final static int FAR_COLLISION=250;
     private LightAttack la;
