@@ -1,3 +1,4 @@
+
 /**
  * A class that represents an AttackController to manage the different types of attack
  * and make it simpler to call them
@@ -48,7 +49,8 @@ public class AttackController {
         case Strong:
             return this.sa.hit();
         case Special:
-            return this.sm.hit();
+            this.sm.getService().cancel();
+            this.sm.getService().restart();
         default:
             break;
         }
@@ -89,3 +91,4 @@ public class AttackController {
     
     
 }
+

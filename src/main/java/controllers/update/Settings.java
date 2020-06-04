@@ -1,4 +1,5 @@
 
+
 /**
  * A class representing the utility methods necessary to opportunely manage the drawing of sprites
  * and the update of characters'coordinates.
@@ -144,3 +145,4 @@ public class Settings {
     }
 
 }
+

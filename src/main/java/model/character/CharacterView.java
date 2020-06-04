@@ -1,3 +1,4 @@
+
 package model.character;
 
 import controllers.animations.AnimatedImage;
@@ -37,3 +38,4 @@ public class CharacterView {
         this.spriteImage = nextFrame;
     }
 }
+

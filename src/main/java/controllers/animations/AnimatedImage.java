@@ -1,3 +1,4 @@
+
 package controllers.animations;
 
 import java.io.FileInputStream;
@@ -114,3 +115,4 @@ public class AnimatedImage {
             }
     }
 }
+

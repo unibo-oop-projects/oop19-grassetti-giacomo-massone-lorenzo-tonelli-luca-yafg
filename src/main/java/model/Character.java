@@ -32,7 +32,9 @@ public class Character {
     private boolean right;
     private boolean attacking;
     private boolean jump = false;
-
+    //test
+    private boolean specialAttack=false;
+    private boolean furyFull=true;
     /**
      * SIZE SCENE Double type values about the size of the scene where the character
      * can move.
@@ -47,7 +49,7 @@ public class Character {
      * MOVEMENT CONSTANTS [ already moved ]
      */
     private double speed_jump = 3;
-    private static double SPEED = 350; // pixels/second
+    private double SPEED = 350; // pixels/second
 
     /**
      * Constructor Set position (x,y), height and width.
@@ -168,8 +170,8 @@ public class Character {
     }
 
     /** @return the speed of the Character */
-    public double getSpeed() {
-        return Character.SPEED;
+    public synchronized double getSpeed() {
+        return this.SPEED;
     }
 
     /**
@@ -178,8 +180,8 @@ public class Character {
      * @param d
      *              is the speed that has to be set instead of the current one
      */
-    public void setSpeed(double d) {
-        Character.SPEED = d;
+    public synchronized void  setSpeed(double d) {
+        this.SPEED = d;
     }
 
     // FLAGS MANAGEMENT
@@ -254,6 +256,22 @@ public class Character {
 
     public final void setJumpStatement(final boolean value) {
         this.jump = value;
+    }
+
+    public boolean isSpecialAttack() {
+        return specialAttack;
+    }
+
+    public void setSpecialAttack(boolean specialAttack) {
+        this.specialAttack = specialAttack;
+    }
+
+    public boolean isFuryFull() {
+        return furyFull;
+    }
+
+    public void setFuryFull(boolean furyFull) {
+        this.furyFull = furyFull;
     }
 
 }

@@ -1,3 +1,4 @@
+
 /**
  * A class representing the controller associated to each player currently present on screen
  * @author Lorenzo Massone
@@ -22,13 +23,14 @@ public class PlayerController {
     private final KeyCode downKey;
     private final KeyCode lightAtk;
     private final KeyCode strongAtk;
+    private final KeyCode specialMove;
     private final static double cooldown = 1.0;
     private long lastUpdate = 0;
     private double elapsedSeconds = 1.0;
     private double elapsedNanoSeconds = 0.0;
 
     public PlayerController(Character player, KeyCode leftKey, KeyCode rightKey, KeyCode upKey, KeyCode downKey, KeyCode lightAtk,
-            KeyCode strongAtk, AttackController atk) {
+            KeyCode strongAtk,KeyCode specialMove, AttackController atk) {
         this.player = player;
         this.leftKey = leftKey;
         this.rightKey = rightKey;
@@ -36,6 +38,7 @@ public class PlayerController {
         this.downKey = downKey;
         this.lightAtk = lightAtk;
         this.strongAtk = strongAtk;
+        this.specialMove=specialMove;
         this.atk = atk;
     }
 
@@ -70,6 +73,8 @@ public class PlayerController {
             if (e.getCode() == strongAtk) {
                 player.setAttacking(true);
                 this.atk.attack(Attack.Strong);
+            }if (e.getCode() == this.specialMove) {
+                this.atk.attack(Attack.Special);
             }
         });
         scene.addEventHandler(KeyEvent.KEY_RELEASED, e -> {
@@ -112,5 +117,6 @@ public class PlayerController {
             lastUpdate = System.nanoTime();
         }
     }
+
 
 }
