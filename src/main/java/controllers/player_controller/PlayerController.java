@@ -81,10 +81,6 @@ public class PlayerController {
                 player.setUp(false);
             if (e.getCode() == downKey)
                 player.setDown(false);
-            if (e.getCode() == lightAtk)
-                //player.setAttacking(false);
-            if (e.getCode() == strongAtk)
-                player.setAttacking(false);
         });
     }
 
