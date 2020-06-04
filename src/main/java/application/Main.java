@@ -1,8 +1,6 @@
 
 package application;
 
-import model.Indicator;
-import view.IndicatorView;
 import model.Character;
 import model.Floor;
 import java.io.FileInputStream;
@@ -16,13 +14,8 @@ import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
-import javafx.scene.layout.Pane;
-import javafx.scene.paint.Color;
-import javafx.scene.paint.Paint;
-import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 /**

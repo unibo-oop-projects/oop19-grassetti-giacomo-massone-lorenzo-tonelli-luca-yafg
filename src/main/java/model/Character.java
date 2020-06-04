@@ -14,6 +14,7 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+
 public class Character {
 
     private Indicator health;
@@ -22,10 +23,9 @@ public class Character {
     private Image sprite_image;
     private ImageView sprite;
 
-
     /**
-     * DIRECTION FLAGS
-     * Booleans indicative of the direction our character is pointing to.
+     * DIRECTION FLAGS Booleans indicative of the direction our character is
+     * pointing to.
      */
     private boolean up;
     private boolean down;
@@ -33,42 +33,40 @@ public class Character {
     private boolean right;
     private boolean attacking;
     private boolean jump = false;
-    
-    private boolean specialAttack=false;
-    private boolean furyFull=true;
-    
+
+    private boolean specialAttack = false;
+    private boolean furyFull = true;
+
     /**
-     * SIZE SCENE
-     * Double type values about the size of the scene where the character can move.
+     * SIZE SCENE Double type values about the size of the scene where the character
+     * can move.
      */
 
     private final double minX;
     private final double maxX;
     private final double minY;
     private final double maxY;
-    
 
     /**
      * MOVEMENT CONSTANTS [ already moved ]
      */
     private double speed_jump = 3;
-    private static double SPEED = 350; // pixels/second
-    
-    
+    private double SPEED = 350; // pixels/second
+
     /**
      * Constructor Set position (x,y), height and width.
      * 
      * @param path,
-     *                  @param minX, @param minY, @param maxX, @param maxY
+     * @param minX,
+     *                  @param minY, @param maxX, @param maxY
      * @throws FileNotFoundException
      *                                   if path is not valid.
      */
     public Character(String path, double minX, double maxX, double minY, double maxY) throws FileNotFoundException {
         this.path = path.toString();
         this.sprite_image = new Image(new FileInputStream(this.path));
-        this.sprite = new ImageView(this.sprite_image); 
+        this.sprite = new ImageView(this.sprite_image);
 
-        
         this.minX = minX;
         this.maxX = maxX;
         this.minY = minY;
@@ -78,13 +76,12 @@ public class Character {
         sprite.setX(0);
         sprite.setY(475);
 
-        
-        //setting the fit height and width of the image view default 
-        sprite.setFitHeight(400); 
-        sprite.setFitWidth(200); 
-        
-        //Setting the preserve ratio of the image view  default
-        sprite.setPreserveRatio(true);  
+        // setting the fit height and width of the image view default
+        sprite.setFitHeight(400);
+        sprite.setFitWidth(200);
+
+        // Setting the preserve ratio of the image view default
+        sprite.setPreserveRatio(true);
 
         // setting the fit height and width of the image view default
         sprite.setFitHeight(400);
@@ -92,21 +89,20 @@ public class Character {
 
         // Setting the preserve ratio of the image view default
         sprite.setPreserveRatio(true);
-        
+
         this.health = new Indicator(100);
     }
 
-    
-    //CHARACTER VISUALIZATION
-    
+    // CHARACTER VISUALIZATION
+
     public Indicator getHealt() {
         return this.health;
     }
-    
+
     public Indicator getFury() {
         return this.fury;
     }
-    
+
     /** @return the ImageView related to the path */
     public ImageView getImageView() {
         return this.sprite;
@@ -127,10 +123,8 @@ public class Character {
         this.sprite_image = nextFrame;
     }
 
-    
-    
-    //CHARACTER POSITION MANAGEMENT [ already moved in CharacterMovement ]
-    
+    // CHARACTER POSITION MANAGEMENT [ already moved in CharacterMovement ]
+
     /** set position x of the Character */
     public void setX(double value) {
         this.sprite.setX(value);
@@ -305,11 +299,10 @@ public class Character {
     public void setFuryFull(boolean furyFull) {
         this.furyFull = furyFull;
     }
-    
+
     public final boolean isOrientation() {
         return orientation;
     }
-
 
     public final void setOrientation(final boolean orientation) {
         this.orientation = orientation;
