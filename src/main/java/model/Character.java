@@ -47,7 +47,7 @@ public class Character {
     private final double minY;
     private final double maxY;
     
-
+    private final boolean player1;
     /**
      * MOVEMENT CONSTANTS [ already moved ]
      */
@@ -63,11 +63,11 @@ public class Character {
      * @throws FileNotFoundException
      *                                   if path is not valid.
      */
-    public Character(String path, double minX, double maxX, double minY, double maxY) throws FileNotFoundException {
+    public Character(String path, double minX, double maxX, double minY, double maxY, boolean player1) throws FileNotFoundException {
         this.path = path.toString();
         this.sprite_image = new Image(new FileInputStream(this.path));
         this.sprite = new ImageView(this.sprite_image); 
-
+        this.player1 = player1;
         
         this.minX = minX;
         this.maxX = maxX;
@@ -93,7 +93,8 @@ public class Character {
         // Setting the preserve ratio of the image view default
         sprite.setPreserveRatio(true);
         
-        this.health = new Indicator(100);
+        // Setting the health bar Indicator
+        this.health = new Indicator(100, player1);
     }
 
     

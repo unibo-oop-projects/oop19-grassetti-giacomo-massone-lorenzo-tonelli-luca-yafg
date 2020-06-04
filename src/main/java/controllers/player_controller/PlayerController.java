@@ -69,13 +69,12 @@ public class PlayerController {
                 if (canAttack()) {
                     player.setAttacking(true);
                     this.atk.attack(Attack.Light);
-                    player.getHealt().update();
+                    //player.getHealt().update(damage);
                     System.out.println("Healt: " + player.getHealt().getCapacity());
                     this.updateTimer();
                 }
             }
             if (e.getCode() == strongAtk) {
-
                 player.setAttacking(true);
                 this.atk.attack(Attack.Strong);
             }if (e.getCode() == this.specialMove) {

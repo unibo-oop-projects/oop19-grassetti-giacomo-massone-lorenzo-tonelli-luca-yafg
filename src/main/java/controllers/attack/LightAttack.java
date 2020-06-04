@@ -24,6 +24,7 @@ public class LightAttack extends Attack {
 	public int hit() {
 	    if (!AttackController.collisionsControlerRight(c1, c2) || !AttackController.collisionsControlerLeft(c1, c2)) {
 	        System.out.println("LIGHT ATK \n");
+	        c2.getHealt().update(this.lightDamage);
 	        return lightDamage;
 	    }
 		return 0;

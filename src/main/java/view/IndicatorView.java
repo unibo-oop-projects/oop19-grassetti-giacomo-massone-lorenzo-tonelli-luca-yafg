@@ -1,5 +1,7 @@
 package view;
 
+import application.Main;
+import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
 
@@ -7,10 +9,13 @@ import javafx.scene.shape.Rectangle;
 public class IndicatorView {
     // create a progressbar 
     private Rectangle healtbar;
-    private int capacity=100;
     
-    public IndicatorView(int width, int heigh, Paint color) {
-        this.healtbar = new Rectangle(100,30, color);
+    public IndicatorView(double width, double heigh, Paint color, boolean player1) {
+        if(player1)
+            this.healtbar = new Rectangle(width, heigh, color);
+        else
+            this.healtbar = new Rectangle(application.Main.W-width, 0 ,width, heigh);
+            this.healtbar.setFill(Color.RED);
     }
    
     public Rectangle getHealtRectangle() {

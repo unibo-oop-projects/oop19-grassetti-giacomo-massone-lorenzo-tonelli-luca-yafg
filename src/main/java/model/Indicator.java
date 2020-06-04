@@ -15,9 +15,9 @@ public class Indicator{
     public IndicatorView progressBar;
     private int currentCapacity;
     
-    public Indicator(final int num) {
+    public Indicator(final int num, boolean player1) {
         this.currentCapacity=num;
-        this.progressBar = new IndicatorView(200,30, Color.RED);
+        this.progressBar = new IndicatorView(100,30, Color.RED, player1);
     }
     
     public int getCapacity() {
@@ -32,8 +32,8 @@ public class Indicator{
         return this.progressBar;
     }
     
-    public void update() {
-        this.currentCapacity -= 20;
+    public void update(int damage) {
+        this.currentCapacity -= damage;
         this.progressBar.getHealtRectangle().setWidth(this.currentCapacity);
     }
 
