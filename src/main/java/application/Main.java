@@ -1,13 +1,9 @@
 package application;
 
 import model.Floor;
-<<<<<<< Updated upstream
 import model.Character;
-=======
 import model.Indicator;
 import view.IndicatorView;
-
->>>>>>> Stashed changes
 import java.io.FileInputStream;
 import controllers.animations.AnimatedImage;
 import controllers.player_controller.PlayerController;
@@ -32,17 +28,11 @@ import javafx.stage.Stage;
 public final class Main extends Application {
 
     private static final double W = 1280, H = 800;
-<<<<<<< Updated upstream
+
 
     @Override
     public void start(Stage stage) throws Exception {
 
-=======
-    
-    
-    @Override
-    public void start(Stage stage) throws Exception {       
->>>>>>> Stashed changes
         stage.setTitle("YAFG");
         
         Group root = new Group();
@@ -52,11 +42,7 @@ public final class Main extends Application {
         // Managing canvas
         Canvas canvas = new Canvas(W, H);
         root.getChildren().add(canvas);
-<<<<<<< Updated upstream
 
-=======
-        
->>>>>>> Stashed changes
         // Initiate the classes necessary to animate our entities
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
@@ -121,12 +107,7 @@ public final class Main extends Application {
                 // we use the settings class to update the sprites coordinates and their representation on screen
                 st.updateCharacterPosition(player2,player1, elapsedSeconds);
                 st.drawPlayer(gc, animation2, t);
-                
-<<<<<<< Updated upstream
-
-=======
                 player1.getHealt().refresh();
->>>>>>> Stashed changes
                 lastUpdate = currentNanoTime;
             }
         }.start();
