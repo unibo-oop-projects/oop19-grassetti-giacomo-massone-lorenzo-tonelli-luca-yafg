@@ -12,9 +12,8 @@ import model.Character;
 
 public class AttackController {
     
-    private final static int CLOSE_COLLISION=100;
     // per gli attacchi che colpiscono da una distanza maggiore 
-    private final static int FAR_COLLISION=250;
+    private final static int SWORD_COLLISION=13;
     private LightAttack la;
     private StrongAttack sa;
     private SpecialMove sm;
@@ -65,7 +64,7 @@ public class AttackController {
      */
     public static boolean collisionsControlerRight(final Character c1, final Character c2) {
         if(s.determinateFirstCharacterPosition(c1.getX(), c2.getX())) {
-            if(c1.getX()+c1.getWidth()-CLOSE_COLLISION>c2.getX() && s.collisionsControlerJump(c1, c2) && s.collisionsControlerUnder(c1, c2)) {
+            if((c1.getX()+c1.getWidth()-SWORD_COLLISION>c2.getX() && s.collisionsControlerJump(c1, c2) && s.collisionsControlerUnder(c1, c2)) && c1.isOrientation()) {
                 return false;
             }
             return true;
@@ -81,7 +80,7 @@ public class AttackController {
      */
     public static boolean collisionsControlerLeft(final Character c1, final Character c2) {
         if(s.determinateFirstCharacterPosition(c2.getX(), c1.getX())) {
-            if(c1.getX()+CLOSE_COLLISION<c2.getX()+c2.getWidth() && s.collisionsControlerJump(c1, c2) && s.collisionsControlerUnder(c1, c2)) {
+            if((c1.getX()+SWORD_COLLISION<c2.getX()+c2.getWidth() && s.collisionsControlerJump(c1, c2) && s.collisionsControlerUnder(c1, c2)) && !c1.isOrientation()) {
                 return false;
             }
             return true;
