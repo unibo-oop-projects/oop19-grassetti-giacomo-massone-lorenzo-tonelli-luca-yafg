@@ -24,48 +24,17 @@ public class Indicator{
         return this.currentCapacity;
     }
     
-    public Rectangle getProgressBar() {
-        return this.progressBar.getHealtRectangle();
-    }
-    
-    private void setCapacity(int num) {
+    public void setCapacity(int num) {
         this.currentCapacity = num;
     }
     
-    public void updateAfterAttack(){
+    public IndicatorView getBar() {
+        return this.bar;
+    }
+    
+    public void update() {
         this.currentCapacity -= 20;
+        this.bar.getBarRectangle().setWidth(this.currentCapacity);
     }
-    
-    public void update(int num, boolean type){
-        if(type){
-            this.setCapacity(num);
-        }else {
-            int temp = this.currentCapacity+num;
-            if(temp>100)
-                return;
-            else
-                this.currentCapacity += num;
-               // this.progressBar.setProgress(0.1);
-        }
-    }
-    /*
-    // action event 
-    EventHandler<ActionEvent> event = new EventHandler<ActionEvent>() { 
-        public void handle(ActionEvent e) 
-        { 
-            // set progress to different level of progressbar 
-            System.out.print("sakjdbhaosnda");
-            currentCapacity += 10;
-            progressBar.setProgress(currentCapacity/100); 
-        } 
-    };
-    
-    public EventHandler<ActionEvent> getEvent() {
-        return event;
-    }*/
-    
-    
-    public void refresh() {
-        progressBar.getHealtRectangle().setWidth(currentCapacity);
-    }
+
 }

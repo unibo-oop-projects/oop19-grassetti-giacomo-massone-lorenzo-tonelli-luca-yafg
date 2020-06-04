@@ -5,7 +5,7 @@ package application;
  */
 public final class Launcher {
 
-    private Launcher() { }
+    private Launcher() {}
 
     /**
      * @param args unused

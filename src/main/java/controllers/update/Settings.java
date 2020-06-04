@@ -14,7 +14,9 @@ import javafx.scene.control.ProgressBar;
 import model.Character;
 
 public class Settings {
-    private final static int COLLISION_BOUNDS=3;
+
+    private final static int COLLISION_BOUNDS=125;
+
     
     /**
      * Updates the current position of the character based to the current speed and to the elapsed time.
@@ -36,10 +38,10 @@ public class Settings {
         }
         if(c1.getJumpStatement()) {
             vert-=c1.getJumpSpeed();// Move the player on the y-axis based on the strength of the jump.
-            c1.setJumpSpeed(c1.getJumpSpeed()-0.45);
+            c1.setJumpSpeed(c1.getJumpSpeed()-0.35);
         }
         if(c1.getY() >= 450) {
-            c1.setJumpSpeed(12);
+            c1.setJumpSpeed(6);
             c1.setJumpStatement(false);
             c1.setY(450);
         }
@@ -62,7 +64,7 @@ public class Settings {
         if (player.isAttacking()) {
             // a cycle to test the idea of completing the entire attack animation
             for (int i = 0; i < 9; i++) {
-                gc.drawImage(animation.getAttackFrame(elapsedSeconds+i), x, y);   
+                gc.drawImage(animation.getAttackFrame(elapsedSeconds+i), x, y);
             }
         } else if(player.isUp()) {
             for (int i = 0; i < 9; i++) {
@@ -75,8 +77,6 @@ public class Settings {
         }
     }
     
-
-    
     public boolean collisionsControlerRight(final Character c1, final Character c2) {
         if(this.determinateFirstCharacterPosition(c1.getX(), c2.getX())) {
             if(c1.getX()+c1.getWidth()-Settings.COLLISION_BOUNDS>c2.getX() && c1.isRight() && this.collisionsControlerJump(c1, c2)) {
@@ -87,7 +87,7 @@ public class Settings {
         return true;
     }
     
-    private boolean collisionsControlerLeft(final Character c1, final Character c2) {
+    public boolean collisionsControlerLeft(final Character c1, final Character c2) {
         if(this.determinateFirstCharacterPosition(c2.getX(), c1.getX())) {
             if(c1.getX()+Settings.COLLISION_BOUNDS<c2.getX()+c2.getWidth() && c1.isLeft() && this.collisionsControlerJump(c1, c2)) {
                 return false;
