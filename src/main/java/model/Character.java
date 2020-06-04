@@ -1,3 +1,4 @@
+
 /**
  * This class represents a personage consisting of an image,
  * a position (x,y), height and width.
@@ -35,6 +36,13 @@ public class Character {
     //test
     private boolean specialAttack=false;
     private boolean furyFull=true;
+    
+    /**
+     * FACE ORIENTATION
+     * 
+     */
+    private boolean orientation = true;
+    
     /**
      * SIZE SCENE Double type values about the size of the scene where the character
      * can move.
@@ -272,6 +280,15 @@ public class Character {
 
     public void setFuryFull(boolean furyFull) {
         this.furyFull = furyFull;
+    }
+    
+    public final boolean isOrientation() {
+        return orientation;
+    }
+
+
+    public final void setOrientation(final boolean orientation) {
+        this.orientation = orientation;
     }
 
 }
