@@ -5,7 +5,7 @@ package application;
  */
 public final class Launcher {
 
-    private Launcher() { }
+    private Launcher() {}
 
     /**
      * @param args unused
@@ -13,4 +13,5 @@ public final class Launcher {
     public static void main(final String[] args) {
         Main.main(args);
     }
+    
 }

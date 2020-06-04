@@ -9,6 +9,7 @@ package controllers.update;
 
 import controllers.animations.AnimatedImage;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.ProgressBar;
 import model.Character;
 
 public class Settings {
