@@ -1,3 +1,5 @@
+
+
 /**
  * A class representing the utility methods necessary to opportunely manage the drawing of sprites
  * and the update of characters'coordinates.
@@ -99,13 +101,12 @@ public class Settings {
             
           
         } else if(player.isUp()) {
-            for (int i = 0; i < 9; i++) {
                 if(player.isOrientation()) {
-                    gc.drawImage(animation.getJumpFrame(elapsedSeconds+i), x, y); 
+                    gc.drawImage(animation.getJumpFrame(elapsedSeconds), x, y); 
                 }else {
-                    gc.drawImage(animation.getJumpFrame(elapsedSeconds+i), x+Settings.COLLISION_BOUNDS, y,-(animation.getJumpFrame(elapsedSeconds).getWidth()),animation.getJumpFrame(elapsedSeconds).getHeight()); 
+                    gc.drawImage(animation.getJumpFrame(elapsedSeconds), x+Settings.COLLISION_BOUNDS, y,-(animation.getJumpFrame(elapsedSeconds).getWidth()),animation.getJumpFrame(elapsedSeconds).getHeight()); 
                 }
-            }
+
         } else if(player.isRight() && !player.getJumpStatement()) {
             
 
