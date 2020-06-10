@@ -8,6 +8,9 @@
 package controllers.update;
 
 import controllers.animations.AnimatedImage;
+import controllers.attack.PersonalizedAttack;
+import javafx.concurrent.Service;
+import javafx.concurrent.Task;
 import javafx.scene.canvas.GraphicsContext;
 import model.Character;
 
@@ -16,6 +19,30 @@ public class Settings {
     private final static int COLLISION_BOUNDS = 125;
     private int lightAtkIndex = 0;
     private int strongAtkIndex = 0;
+    private boolean change=true;
+    Service <Void> attendTime=new Service<Void>() {
+        @Override
+        protected Task<Void> createTask() {
+            return new Task<Void>() {
+                protected Void call() throws Exception {
+                  change=false;     
+                  try {
+                      Thread.sleep(40);
+                  } catch (InterruptedException interrupted) {
+                      if (isCancelled()) {
+                          change=true;     
+                          updateMessage("Cancelled");
+                      }
+                  }
+                  change=true;     
+                
+                return null;
+                
+                    
+                }
+            };
+        }
+    };
 
     /**
      * Updates the current position of the character based to the current speed and
@@ -81,7 +108,7 @@ public class Settings {
         double x = player.getX();
         double y = player.getY();
         
-        if (player.isLightAttacking()) {
+        if (player.isLightAttacking() ) {
             if (player.isOrientation()) {
                 gc.drawImage(animation.getLightAttackFrame(this.lightAtkIndex), x, y);
             } else {
@@ -89,8 +116,11 @@ public class Settings {
                         -(animation.getLightAttackFrame(this.lightAtkIndex).getWidth()),
                         animation.getLightAttackFrame(this.lightAtkIndex).getHeight());
             }
-            this.lightAtkIndex++;
-            if (this.lightAtkIndex >= animation.getLightAtkSize()) {
+            if(this.change) {
+                this.lightAtkIndex++;
+                this.attendTime.restart();
+            }
+            if (this.lightAtkIndex >= animation.getLightAtkSize() ) {
                 this.lightAtkIndex = 0;
                 player.setLightAttacking(false);
             }

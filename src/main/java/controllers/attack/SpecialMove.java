@@ -69,8 +69,8 @@ public class SpecialMove {
                         return new Task<Void>() {
                             protected Void call() throws Exception {
                                 
-                            int actual=c1.getHealt().getCapacity();
-                            c1.getHealt().setCapacity((int) (actual*1.7));
+                            int actual=c1.getBar().getHealthCapacity();
+                            c1.getBar().setHealthCapacity((int) (actual*1.7));
                             return null;
                             
                                 
