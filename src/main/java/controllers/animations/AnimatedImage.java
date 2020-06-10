@@ -87,7 +87,6 @@ public class AnimatedImage {
             return strongAtk.get(index);
         } catch (IndexOutOfBoundsException e) {}
         return null;
-
     }
     
     /**
