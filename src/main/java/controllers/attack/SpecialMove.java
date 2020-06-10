@@ -85,8 +85,20 @@ public class SpecialMove {
                     protected Task<Void> createTask() {
                         return new Task<Void>() {
                             protected Void call() throws Exception {
-                                
-                            
+                            PersonalizedAttack robotHit = new PersonalizedAttack(c1,c2,3);
+                            long t= System.currentTimeMillis();
+                            long end = t+15000;
+                            while(System.currentTimeMillis() < end) {
+                              robotHit.hit();
+                              try {
+                                  Thread.sleep(100);
+                              } catch (InterruptedException interrupted) {
+                                  if (isCancelled()) {
+                                    
+                                      updateMessage("Cancelled");
+                                  }
+                              }
+                            }
                             return null;
                             
                                 

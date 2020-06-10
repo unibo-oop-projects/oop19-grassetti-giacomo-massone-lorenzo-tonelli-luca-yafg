@@ -90,6 +90,11 @@ public class Settings {
                         -(animation.getLightAttackFrame(this.atkIndex).getWidth()),
                         animation.getLightAttackFrame(this.atkIndex).getHeight());
             }
+            long t= System.currentTimeMillis();
+            long end = t+50;
+            while(System.currentTimeMillis() < end) {
+            
+            }
             this.atkIndex++;
 
             if (this.atkIndex > 9) {
