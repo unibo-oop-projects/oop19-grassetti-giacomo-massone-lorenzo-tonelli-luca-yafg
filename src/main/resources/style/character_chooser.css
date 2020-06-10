@@ -1,0 +1,6 @@
+.button {
+	-fx-font-size: 15.0;
+	-fx-max-width: infinity;
+	-fx-max-height: infinity;
+	-fx-vgrow-policy: always;
+}
