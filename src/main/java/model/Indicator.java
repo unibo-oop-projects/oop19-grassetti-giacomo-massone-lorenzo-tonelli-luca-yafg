@@ -1,10 +1,6 @@
 package model;
 
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
-import javafx.scene.control.ProgressBar;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
 import view.IndicatorView;
 
 public class Indicator{
@@ -13,28 +9,47 @@ public class Indicator{
     public static final int MIN_CAPACITY = 0;
     
     public IndicatorView progressBar;
-    private int currentCapacity;
+    private int currentHealthCapacity;
+    private int currentFuryCapacity;
     
-    public Indicator(final int num) {
-        this.currentCapacity=num;
-        this.progressBar = new IndicatorView(200,30, Color.RED);
+    public Indicator(final int num, boolean player1) {
+        this.currentHealthCapacity=num;
+        this.progressBar = new IndicatorView(100,30, Color.RED, player1);
     }
     
-    public int getCapacity() {
-        return this.currentCapacity;
+    public int getHealthCapacity() {
+        return this.currentHealthCapacity;
     }
     
-    public void setCapacity(int num) {
-        this.currentCapacity = num;
+    public int getFuryCapacity() {
+        return this.currentFuryCapacity;
+    }
+    
+    public void setHealthCapacity(int num) {
+        this.currentHealthCapacity = num;
+    }
+    
+    public void setFuryCapacity(int num) {
+        this.currentFuryCapacity += num;
     }
     
     public IndicatorView getBar() {
         return this.progressBar;
     }
     
-    public void update() {
-        this.currentCapacity -= 20;
-        this.progressBar.getHealtRectangle().setWidth(this.currentCapacity);
+    public boolean updateHealt(int damage) {
+        if(this.currentHealthCapacity <= 0)
+            return true;
+        this.currentHealthCapacity -= damage;
+        this.progressBar.getHealtRectangle().setWidth(this.currentHealthCapacity);
+        return false;
+    }
+    
+    public void updateFury(int num) {
+        if(this.currentFuryCapacity!= 100) {
+            this.currentFuryCapacity += num;
+            this.progressBar.getFuryRectangle().setWidth(this.currentFuryCapacity);
+        }
     }
 
 }

@@ -17,8 +17,7 @@ import javafx.scene.image.ImageView;
 
 public class Character {
 
-    private Indicator health;
-    private Indicator fury;
+    private Indicator bar;
     private String path;
     private Image sprite_image;
     private ImageView sprite;
@@ -63,7 +62,7 @@ public class Character {
      * @throws FileNotFoundException
      *                                   if path is not valid.
      */
-    public Character(String path, double minX, double maxX, double minY, double maxY) throws FileNotFoundException {
+    public Character(String path, double minX, double maxX, double minY, double maxY, boolean player1) throws FileNotFoundException {
         this.path = path.toString();
         this.sprite_image = new Image(new FileInputStream(this.path));
         this.sprite = new ImageView(this.sprite_image);
@@ -91,18 +90,18 @@ public class Character {
         // Setting the preserve ratio of the image view default
         sprite.setPreserveRatio(true);
 
-        this.health = new Indicator(100);
+        this.bar = new Indicator(100,player1);
     }
 
     // CHARACTER VISUALIZATION
 
-    public Indicator getHealt() {
-        return this.health;
+    public Indicator getBar() {
+        return this.bar;
     }
 
-    public Indicator getFury() {
+    /*public Indicator getFury() {
         return this.fury;
-    }
+    /*
 
     /** @return the ImageView related to the path */
     public ImageView getImageView() {

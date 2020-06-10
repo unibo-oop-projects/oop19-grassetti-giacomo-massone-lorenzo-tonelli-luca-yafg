@@ -23,11 +23,10 @@ import javafx.stage.Stage;
  */
 public final class Main extends Application {
 
-    private static final double W = 1280, H = 800;
+    public static final double W = 1280, H = 800;
       
     @Override
     public void start(Stage stage) throws Exception {
-        //this.indicator = new IndicatorView(200, 50, Color.RED);
 
         stage.setTitle("YAFG");
         
@@ -55,14 +54,16 @@ public final class Main extends Application {
         floor.setY(H - floor.getHeight() / 2);
 
         // Istantiate players
-        Character player1 = new Character("src/main/resources/characters/player1/walk/Walk_000.png", 0, 1280, 0, 800);
+        Character player1 = new Character("src/main/resources/characters/player1/walk/Walk_000.png", 0, 1280, 0, 800, true);
         player1.setX(110);
         player1.setY(200);
-        root.getChildren().add(player1.getHealt().getBar().getHealtRectangle());
-        Character player2 = new Character("src/main/resources/characters/player1/walk/Walk_000.png", 0, 1280, 0, 800);
-        player1.setX(610);
-        player1.setY(200);
-
+        root.getChildren().add(player1.getBar().getBar().getHealtRectangle());
+        root.getChildren().add(player1.getBar().getBar().getFuryRectangle());
+        Character player2 = new Character("src/main/resources/characters/player1/walk/Walk_000.png", 0, 1280, 0, 800, false);
+        player2.setX(610);
+        player2.setY(200);
+        root.getChildren().add(player2.getBar().getBar().getHealtRectangle());
+        root.getChildren().add(player2.getBar().getBar().getFuryRectangle());
         // Istantiate controllers for Characters and screen updater
 
         Settings st = new Settings();
