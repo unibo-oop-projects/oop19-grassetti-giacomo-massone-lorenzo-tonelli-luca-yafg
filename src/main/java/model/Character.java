@@ -62,7 +62,7 @@ public class Character {
      * @throws FileNotFoundException
      *                                   if path is not valid.
      */
-    public Character(String path, double minX, double maxX, double minY, double maxY) throws FileNotFoundException {
+    public Character(String path, double minX, double maxX, double minY, double maxY, boolean player1) throws FileNotFoundException {
         this.path = path.toString();
         this.sprite_image = new Image(new FileInputStream(this.path));
         this.sprite = new ImageView(this.sprite_image);
@@ -90,7 +90,7 @@ public class Character {
         // Setting the preserve ratio of the image view default
         sprite.setPreserveRatio(true);
 
-        this.health = new Indicator(100);
+        this.health = new Indicator(100,player1);
     }
 
     // CHARACTER VISUALIZATION
