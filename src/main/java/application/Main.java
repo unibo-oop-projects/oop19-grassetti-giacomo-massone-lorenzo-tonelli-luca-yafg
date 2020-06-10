@@ -57,11 +57,11 @@ public final class Main extends Application {
         floor.setY(H - floor.getHeight() / 2);
 
         // Istantiate players
-        Character player1 = new Character("src/main/resources/characters/player1/walking/Run__000.png", 0, 1280, 0, 800);
+        Character player1 = new Character("src/main/resources/characters/player0/walking/Run_000.png", 0, 1280, 0, 800);
         player1.setX(110);
         player1.setY(200);
         root.getChildren().add(player1.getHealt().getBar().getHealtRectangle());
-        Character player2 = new Character("src/main/resources/characters/player1/walking/Run__000.png", 0, 1280, 0, 800);
+        Character player2 = new Character("src/main/resources/characters/player2/walking/Run_000.png", 0, 1280, 0, 800);
         player1.setX(610);
         player1.setY(200);
 
@@ -73,12 +73,12 @@ public final class Main extends Application {
         PlayerController ctrl1 = new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K, KeyCode.J,KeyCode.C,
                 atk1);
         ctrl1.register(scene);
-        animation1 = new AnimatedImage(player1, 1);
+        animation1 = new AnimatedImage(player1, 0);
         AttackController atk2 = new AttackController(player2, player1, st);
         PlayerController ctrl2 = new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.L,KeyCode.Z,
                 KeyCode.O, atk2);
         ctrl2.register(scene);
-        animation2 = new AnimatedImage(player2, 1);
+        animation2 = new AnimatedImage(player2, 2);
 
         final long startNanoTime = System.nanoTime();
         System.out.println(System.nanoTime());

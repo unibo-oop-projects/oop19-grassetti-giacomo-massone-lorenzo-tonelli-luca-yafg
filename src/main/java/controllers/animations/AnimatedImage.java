@@ -100,10 +100,10 @@ public class AnimatedImage {
     public void initImageList(int playerID) throws FileNotFoundException {
         for (int i = 0; i < 10; i++) {
                 // A better management could be get by using Streams
-                String idlePath = String.format("src/main/resources/characters/player%d/idle/Idle__00%d.png", playerID, i);
-                String walkPath = String.format("src/main/resources/characters/player%d/walking/Run__00%d.png", playerID, i);
-                String attackPath = String.format("src/main/resources/characters/player%d/attack/Attack__00%d.png", playerID, i);
-                String jumpPath = String.format("src/main/resources/characters/player%d/jump/Jump__00%d.png", playerID, i);
+                String idlePath = String.format("src/main/resources/characters/player%d/idle/Idle_00%d.png", playerID, i);
+                String walkPath = String.format("src/main/resources/characters/player%d/walking/Run_00%d.png", playerID, i);
+                String attackPath = String.format("src/main/resources/characters/player%d/attack/Attack_00%d.png", playerID, i);
+                String jumpPath = String.format("src/main/resources/characters/player%d/jump/Jump_00%d.png", playerID, i);
                 Image idleFrame = new Image(new FileInputStream(idlePath));
                 Image walkFrame = new Image(new FileInputStream(walkPath));
                 Image attackFrame = new Image(new FileInputStream(attackPath));

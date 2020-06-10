@@ -18,32 +18,86 @@ public class SpecialMove {
         
     }
 
-    Service<Void> service=new Service<Void>() {
-        @Override
-        protected Task<Void> createTask() {
-            return new Task<Void>() {
-                protected Void call() throws Exception {
-                    final double speed=c1.getSpeed();
-                    c1.setSpeed(c1.getSpeed()*2);
-                    try {
-                        Thread.sleep(10L*1000L);
-                    } catch (InterruptedException interrupted) {
-                        if (isCancelled()) {
-                            c1.setSpeed(speed);
-                            updateMessage("Cancelled");
-                        }
-                    }
-                c1.setSpeed(speed);
-                return null;
-                
-                    
-                }
-            };
-        }
-    };
     
-    public Service<Void> getService() {
-        return service;
+    
+    public Service<Void> getService(int id) {
+        switch(id) {
+            case 0: 
+                return new Service<Void>() {
+                    @Override
+                    protected Task<Void> createTask() {
+                        return new Task<Void>() {
+                            protected Void call() throws Exception {
+                                final double speed=c1.getSpeed();
+                                c1.setSpeed(c1.getSpeed()*2);
+                                try {
+                                    Thread.sleep(10L*1000L);
+                                } catch (InterruptedException interrupted) {
+                                    if (isCancelled()) {
+                                        c1.setSpeed(speed);
+                                        updateMessage("Cancelled");
+                                    }
+                                }
+                            c1.setSpeed(speed);
+                            return null;
+                            
+                                
+                            }
+                        };
+                    }
+                };
+            case 1:
+                return new Service<Void>() {
+                    @Override
+                    protected Task<Void> createTask() {
+                        return new Task<Void>() {
+                            protected Void call() throws Exception {
+                                
+                            c1.setY(c2.getY());
+                            c1.setJumpStatement(true);
+                            
+                            return null;
+                            
+                                
+                            }
+                        };
+                    }
+                };
+            case 2:
+                return new Service<Void>() {
+                    @Override
+                    protected Task<Void> createTask() {
+                        return new Task<Void>() {
+                            protected Void call() throws Exception {
+                                
+                            int actual=c1.getHealt().getCapacity();
+                            c1.getHealt().setCapacity((int) (actual*1.7));
+                            return null;
+                            
+                                
+                            }
+                        };
+                    }
+                };
+            case 4:
+                return new Service<Void>() {
+                    @Override
+                    protected Task<Void> createTask() {
+                        return new Task<Void>() {
+                            protected Void call() throws Exception {
+                                
+                            
+                            return null;
+                            
+                                
+                            }
+                        };
+                    }
+                };
+        }
+        return null;
+            
+            
     }
 
 
