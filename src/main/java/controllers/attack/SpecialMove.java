@@ -1,7 +1,6 @@
 package controllers.attack;
 
 import model.Character;
-import javafx.concurrent.ScheduledService;
 import javafx.concurrent.Service;
 import javafx.concurrent.Task;
 

@@ -80,7 +80,7 @@ public class Settings {
         Character player = animation.getPlayer();
         double x = player.getX();
         double y = player.getY();
-
+        
         if (player.isLightAttacking()) {
             if (player.isOrientation()) {
                 gc.drawImage(animation.getLightAttackFrame(this.lightAtkIndex), x, y);
