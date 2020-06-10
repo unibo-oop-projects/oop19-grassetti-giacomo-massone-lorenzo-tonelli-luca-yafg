@@ -1,6 +1,7 @@
 
 package controllers.animations;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.util.LinkedList;
@@ -15,7 +16,8 @@ public class AnimatedImage {
      */
     private List<Image> idle = new LinkedList<Image>();
     private List<Image> walk = new LinkedList<Image>();
-    private List<Image> attack = new LinkedList<Image>();
+    private List<Image> lightAtk = new LinkedList<Image>();
+    private List<Image> strongAtk = new LinkedList<Image>();
     private List<Image> jump = new LinkedList<Image>();
     private Character player;
     private double duration = 0.075;
@@ -57,7 +59,7 @@ public class AnimatedImage {
         } else {
             this.player.setAttacking(true);
         }
-        return attack.get(index);
+        return lightAtk.get(index);
     }
   
     /**
@@ -71,7 +73,7 @@ public class AnimatedImage {
         } else {
             this.player.setAttacking(true);
         }
-        return attack.get(index);
+        return strongAtk.get(index);
     }
     
     /**
@@ -94,25 +96,70 @@ public class AnimatedImage {
     
     /**
      * A method to initialize the list of images necessary to animate the many actions of the player.
-     * @param playerID is the number represting the number of the player which images have to be loaded
+     * @param playerID is the number representing the player that we want to use
      * @throws FileNotFoundException
      */
     public void initImageList(int playerID) throws FileNotFoundException {
+        // Idle
+        int size = new File(String.format("src/main/resources/characters/player%d/idle/", playerID)).list().length;
+        for (int i = 0; i < size; i++) {
+            String idlePath = String.format("src/main/resources/characters/player%d/idle/Idle_00%d.png", playerID, i);
+            Image idleFrame = new Image(new FileInputStream(idlePath));
+            this.idle.add(idleFrame);
+        }
+        // Walk
+        size = new File(String.format("src/main/resources/characters/player%d/walk/", playerID)).list().length;
+        for (int i = 0; i < size; i++) {
+            String walkPath = String.format("src/main/resources/characters/player%d/walk/Walk_00%d.png", playerID, i);
+            Image walkFrame = new Image(new FileInputStream(walkPath));
+            this.walk.add(walkFrame);
+        }
+        // Light Attack
+        size = new File(String.format("src/main/resources/characters/player%d/attack/", playerID)).list().length;
+        for (int i = 0; i < size; i++) {
+            String lightAtkPath = String.format("src/main/resources/characters/player%d/attack/Attack_00%d.png", playerID, i);
+            Image lightAtkFrame = new Image(new FileInputStream(lightAtkPath));
+            this.lightAtk.add(lightAtkFrame);
+        }
+        // Strong Attack 
+        size = new File(String.format("src/main/resources/characters/player%d/strong_attack/", playerID)).list().length;
+        for (int i = 0; i < size; i++) {
+            String strongAtkPath = String.format("src/main/resources/characters/player%d/strong_attack/Strong_Attack_00%d.png", playerID, i);
+            Image strongAtkFrame = new Image(new FileInputStream(strongAtkPath));
+            this.strongAtk.add(strongAtkFrame);
+        }
+        // Jump
+        size = new File(String.format("src/main/resources/characters/player%d/jump/", playerID)).list().length;
+        for (int i = 0; i < size; i++) {
+            String jumpPath = String.format("src/main/resources/characters/player%d/jump/Jump_00%d.png", playerID, i);
+            Image jumpFrame = new Image(new FileInputStream(jumpPath));
+            this.jump.add(jumpFrame);
+        }
+    }
+    
+    
+    
+    
+    
+/*public void initImageList(int playerID) throws FileNotFoundException {
         for (int i = 0; i < 10; i++) {
                 // A better management could be get by using Streams
-                String idlePath = String.format("src/main/resources/characters/player%d/idle/Idle__00%d.png", playerID, i);
-                String walkPath = String.format("src/main/resources/characters/player%d/walking/Run__00%d.png", playerID, i);
-                String attackPath = String.format("src/main/resources/characters/player%d/attack/Attack__00%d.png", playerID, i);
-                String jumpPath = String.format("src/main/resources/characters/player%d/jump/Jump__00%d.png", playerID, i);
+                String idlePath = String.format("src/main/resources/characters/player%d/idle/Idle_00%d.png", playerID, i);
+                String walkPath = String.format("src/main/resources/characters/player%d/walk/_00%d.png", playerID, i);
+                String lightAtkPath = String.format("src/main/resources/characters/player%d/attack/Attack_00%d.png", playerID, i);
+                String strongAtkPath = String.format("src/main/resources/characters/player%d/strong_attack/Strong_Attack_00%d.png", playerID, i);
+                String jumpPath = String.format("src/main/resources/characters/player%d/jump/Jump_00%d.png", playerID, i);
                 Image idleFrame = new Image(new FileInputStream(idlePath));
                 Image walkFrame = new Image(new FileInputStream(walkPath));
-                Image attackFrame = new Image(new FileInputStream(attackPath));
+                Image lightAtkFrame = new Image(new FileInputStream(lightAtkPath));
+                Image strongAtkFrame = new Image(new FileInputStream(strongAtkPath));
                 Image jumpFrame = new Image(new FileInputStream(jumpPath));
                 this.idle.add(idleFrame);
                 this.walk.add(walkFrame);
-                this.attack.add(attackFrame);
+                this.lightAtk.add(lightAtkFrame);
+                this.strongAtk.add(strongAtkFrame);
                 this.jump.add(jumpFrame);
             }
-    }
+    }*/
 }
 

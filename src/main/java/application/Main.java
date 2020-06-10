@@ -56,15 +56,14 @@ public final class Main extends Application {
         floor.setY(H - floor.getHeight() / 2);
 
         // Istantiate players
-        Character player1 = new Character("src/main/resources/characters/player1/walking/Run__000.png", 0, 1280, 0, 800, true);
+        Character player1 = new Character("src/main/resources/characters/player1/walk/Walk_000.png", 0, 1280, 0, 800, true);
         player1.setX(110);
         player1.setY(200);
         root.getChildren().add(player1.getHealt().getBar().getHealtRectangle());
-        Character player2 = new Character("src/main/resources/characters/player1/walking/Run__000.png", 0, 1280, 0, 800, false);
-        player2.setX(610);
-        player2.setY(200);
-        root.getChildren().add(player2.getHealt().getBar().getHealtRectangle());
-        
+        Character player2 = new Character("src/main/resources/characters/player1/walk/Walk_000.png", 0, 1280, 0, 800, false);
+        player1.setX(610);
+        player1.setY(200);
+
         // Istantiate controllers for Characters and screen updater
 
         Settings st = new Settings();
@@ -73,7 +72,7 @@ public final class Main extends Application {
         PlayerController ctrl1 = new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K, KeyCode.J,KeyCode.C,
                 atk1);
         ctrl1.register(scene);
-        animation1 = new AnimatedImage(player1, 1);
+        animation1 = new AnimatedImage(player1, 0);
         AttackController atk2 = new AttackController(player2, player1, st);
         PlayerController ctrl2 = new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.L,KeyCode.Z,
                 KeyCode.O, atk2);
