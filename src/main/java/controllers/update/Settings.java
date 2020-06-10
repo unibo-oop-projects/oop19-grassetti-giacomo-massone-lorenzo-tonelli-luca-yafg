@@ -14,7 +14,8 @@ import model.Character;
 public class Settings {
 
     private final static int COLLISION_BOUNDS = 125;
-    private int atkIndex = 0;
+    private int lightAtkIndex = 0;
+    private int strongAtkIndex = 0;
 
     /**
      * Updates the current position of the character based to the current speed and
@@ -80,18 +81,32 @@ public class Settings {
         double x = player.getX();
         double y = player.getY();
 
-        if (player.isAttacking()) {
+        if (player.isLightAttacking()) {
             if (player.isOrientation()) {
-                gc.drawImage(animation.getLightAttackFrame(this.atkIndex), x, y);
+                gc.drawImage(animation.getLightAttackFrame(this.lightAtkIndex), x, y);
             } else {
-                gc.drawImage(animation.getLightAttackFrame(this.atkIndex), x + Settings.COLLISION_BOUNDS, y,
-                        -(animation.getLightAttackFrame(this.atkIndex).getWidth()),
-                        animation.getLightAttackFrame(this.atkIndex).getHeight());
+                gc.drawImage(animation.getLightAttackFrame(this.lightAtkIndex), x + Settings.COLLISION_BOUNDS, y,
+                        -(animation.getLightAttackFrame(this.lightAtkIndex).getWidth()),
+                        animation.getLightAttackFrame(this.lightAtkIndex).getHeight());
             }
-            this.atkIndex++;
-            if (this.atkIndex > 9) {
-                this.atkIndex = 0;
+            this.lightAtkIndex++;
+            if (this.lightAtkIndex >= animation.getLightAtkSize()) {
+                this.lightAtkIndex = 0;
+                player.setLightAttacking(false);
             }
+        } else if (player.isStrongAttacking()) {
+            if (player.isOrientation()) {
+                gc.drawImage(animation.getStrongAttackFrame(this.strongAtkIndex), x, y);
+            } else {
+                gc.drawImage(animation.getStrongAttackFrame(this.strongAtkIndex), x + Settings.COLLISION_BOUNDS, y,
+                        -(animation.getStrongAttackFrame(this.strongAtkIndex).getWidth()),
+                        animation.getStrongAttackFrame(this.strongAtkIndex).getHeight());
+            }
+            this.strongAtkIndex++;
+            if (this.strongAtkIndex >= animation.getStrongAtkSize()) {
+                this.strongAtkIndex = 0;
+                player.setStrongAttacking(false);
+            } 
         } else if (player.isUp()) {
             if (player.isOrientation()) {
                 gc.drawImage(animation.getJumpFrame(elapsedSeconds), x, y);

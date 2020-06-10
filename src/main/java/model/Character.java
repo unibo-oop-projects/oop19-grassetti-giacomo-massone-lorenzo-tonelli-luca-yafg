@@ -31,7 +31,8 @@ public class Character {
     private boolean down;
     private boolean left;
     private boolean right;
-    private boolean attacking;
+    private boolean lightAttacking;
+    private boolean strongAttacking;
     private boolean jump = false;
 
     private boolean specialAttack = false;
@@ -248,14 +249,22 @@ public class Character {
         this.right = right;
     }
 
-    public final boolean isAttacking() {
-        return attacking;
+    public final boolean isLightAttacking() {
+        return lightAttacking;
     }
 
-    public final void setAttacking(boolean attack) {
-        this.attacking = attack;
+    public final void setLightAttacking(boolean attack) {
+        this.lightAttacking = attack;
+    }
+    
+    public final boolean isStrongAttacking() {
+        return strongAttacking;
     }
 
+    public final void setStrongAttacking(boolean attack) {
+        this.strongAttacking = attack;
+    }
+    
     public final void setJumping(boolean up) {
         this.up = up;
     }

@@ -25,8 +25,6 @@ public final class Main extends Application {
 
     private static final double W = 1280, H = 800;
       
-
-    
     @Override
     public void start(Stage stage) throws Exception {
         //this.indicator = new IndicatorView(200, 50, Color.RED);
