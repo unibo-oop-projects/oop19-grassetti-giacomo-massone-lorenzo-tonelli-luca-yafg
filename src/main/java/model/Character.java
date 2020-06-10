@@ -17,8 +17,7 @@ import javafx.scene.image.ImageView;
 
 public class Character {
 
-    private Indicator health;
-    private Indicator fury;
+    private Indicator bar;
     private String path;
     private Image sprite_image;
     private ImageView sprite;
@@ -90,18 +89,18 @@ public class Character {
         // Setting the preserve ratio of the image view default
         sprite.setPreserveRatio(true);
 
-        this.health = new Indicator(100,player1);
+        this.bar = new Indicator(100,player1);
     }
 
     // CHARACTER VISUALIZATION
 
-    public Indicator getHealt() {
-        return this.health;
+    public Indicator getBar() {
+        return this.bar;
     }
 
-    public Indicator getFury() {
+    /*public Indicator getFury() {
         return this.fury;
-    }
+    /*
 
     /** @return the ImageView related to the path */
     public ImageView getImageView() {

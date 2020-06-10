@@ -59,11 +59,13 @@ public final class Main extends Application {
         Character player1 = new Character("src/main/resources/characters/player1/walk/Walk_000.png", 0, 1280, 0, 800, true);
         player1.setX(110);
         player1.setY(200);
-        root.getChildren().add(player1.getHealt().getBar().getHealtRectangle());
+        root.getChildren().add(player1.getBar().getBar().getHealtRectangle());
+        root.getChildren().add(player1.getBar().getBar().getFuryRectangle());
         Character player2 = new Character("src/main/resources/characters/player1/walk/Walk_000.png", 0, 1280, 0, 800, false);
-        player1.setX(610);
-        player1.setY(200);
-
+        player2.setX(610);
+        player2.setY(200);
+        root.getChildren().add(player2.getBar().getBar().getHealtRectangle());
+        root.getChildren().add(player2.getBar().getBar().getFuryRectangle());
         // Istantiate controllers for Characters and screen updater
 
         Settings st = new Settings();

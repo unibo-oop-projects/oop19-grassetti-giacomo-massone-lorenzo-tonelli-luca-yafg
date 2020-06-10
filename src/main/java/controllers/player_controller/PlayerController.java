@@ -69,8 +69,8 @@ public class PlayerController {
                 if (canAttack()) {
                     player.setAttacking(true);
                     this.atk.attack(Attack.Light);
-                    //player.getHealt().update(damage);
-                    System.out.println("Healt: " + player.getHealt().getCapacity());
+                    System.out.println("Healt: " + player.getBar().getHealthCapacity());
+                    System.out.println("Fury: " + player.getBar().getFuryCapacity());
                     this.updateTimer();
                 }
             }

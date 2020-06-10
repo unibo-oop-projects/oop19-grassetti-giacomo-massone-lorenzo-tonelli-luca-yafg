@@ -116,6 +116,7 @@ public class AnimatedImage {
         }
         // Light Attack
         size = new File(String.format("src/main/resources/characters/player%d/attack/", playerID)).list().length;
+        System.out.println(size);
         for (int i = 0; i < size; i++) {
             String lightAtkPath = String.format("src/main/resources/characters/player%d/attack/Attack_00%d.png", playerID, i);
             Image lightAtkFrame = new Image(new FileInputStream(lightAtkPath));
