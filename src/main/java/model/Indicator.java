@@ -37,7 +37,7 @@ public class Indicator{
         return this.progressBar;
     }
     
-    public boolean updateHealt(int damage) {
+    public boolean updateHealth(int damage) {
         if(this.currentHealthCapacity <= 0)
             return true;
         this.currentHealthCapacity -= damage;
