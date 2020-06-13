@@ -54,26 +54,27 @@ public final class Main extends Application {
         floor.setY(H - floor.getHeight() / 2);
 
         // Istantiate players
-        Character player1 = new Character("src/main/resources/characters/player1/walk/Walk_000.png", 0, 1280, 0, 800, true);
+        Character player1 = new Character("src/main/resources/characters/player1/walk/Walk_000.png", 0, 1280, 0, 800, true,0);
         player1.setX(110);
         player1.setY(200);
         root.getChildren().add(player1.getBar().getBar().getHealtRectangle());
         root.getChildren().add(player1.getBar().getBar().getFuryRectangle());
-        Character player2 = new Character("src/main/resources/characters/player1/walk/Walk_000.png", 0, 1280, 0, 800, false);
+        Character player2 = new Character("src/main/resources/characters/player1/walk/Walk_000.png", 0, 1280, 0, 800, false,1);
         player2.setX(610);
         player2.setY(200);
         root.getChildren().add(player2.getBar().getBar().getHealtRectangle());
         root.getChildren().add(player2.getBar().getBar().getFuryRectangle());
         // Istantiate controllers for Characters and screen updater
 
-        Settings st = new Settings();
+        Settings st1 = new Settings();
+        Settings st2 = new Settings();
 
-        AttackController atk1 = new AttackController(player1, player2, st);
+        AttackController atk1 = new AttackController(player1, player2, st1);
         PlayerController ctrl1 = new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K, KeyCode.J,KeyCode.C,
                 atk1);
         ctrl1.register(scene);
         animation1 = new AnimatedImage(player1, 0);
-        AttackController atk2 = new AttackController(player2, player1, st);
+        AttackController atk2 = new AttackController(player2, player1, st2);
         PlayerController ctrl2 = new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.L,KeyCode.Z,
                 KeyCode.O, atk2);
         ctrl2.register(scene);
@@ -106,10 +107,10 @@ public final class Main extends Application {
 
                 // we use the settings class to update the sprites coordinates and their
                 // representation on screen
-                st.updateCharacterPosition(player1, player2, elapsedSeconds);
-                st.updateCharacterPosition(player2, player1, elapsedSeconds);
-                st.drawPlayer(gc, animation1, t);
-                st.drawPlayer(gc, animation2, t);
+                st1.updateCharacterPosition(player1, player2, elapsedSeconds);
+                st2.updateCharacterPosition(player2, player1, elapsedSeconds);
+                st1.drawPlayer(gc, animation1, t);
+                st2.drawPlayer(gc, animation2, t);
 
                 lastUpdate = currentNanoTime;
             }

@@ -17,17 +17,18 @@ import model.Character;
 public class Settings {
 
     private final static int COLLISION_BOUNDS = 125;
+
     private int lightAtkIndex = 0;
     private int strongAtkIndex = 0;
     private boolean change=true;
-    Service <Void> attendTime=new Service<Void>() {
+    Service <Void> attendTime1=new Service<Void>() {
         @Override
         protected Task<Void> createTask() {
             return new Task<Void>() {
                 protected Void call() throws Exception {
                   change=false;     
                   try {
-                      Thread.sleep(40);
+                      Thread.sleep(38);
                   } catch (InterruptedException interrupted) {
                       if (isCancelled()) {
                           change=true;     
@@ -43,7 +44,8 @@ public class Settings {
             };
         }
     };
-
+    
+   
     /**
      * Updates the current position of the character based to the current speed and
      * to the elapsed time.
@@ -118,7 +120,7 @@ public class Settings {
             }
             if(this.change) {
                 this.lightAtkIndex++;
-                this.attendTime.restart();
+                this.attendTime1.restart();
             }
             if (this.lightAtkIndex >= animation.getLightAtkSize() ) {
                 this.lightAtkIndex = 0;
