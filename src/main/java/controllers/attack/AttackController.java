@@ -18,6 +18,7 @@ public class AttackController {
     private StrongAttack sa;
     private SpecialMove sm;
     private static Settings s;
+    private Character c1;
     
     public enum Attack {
         Light, Strong, Special
@@ -30,6 +31,7 @@ public class AttackController {
      * @param s is the Settings of the current match
      */
     public AttackController(Character c1, Character c2, Settings s) {
+        this.c1 = c1;
         this.la = new LightAttack(c1, c2);
         this.sa = new StrongAttack(c1, c2);
         this.sm = new SpecialMove(c1, c2);
@@ -48,8 +50,10 @@ public class AttackController {
         case Strong:
             return this.sa.hit();
         case Special:
-            this.sm.getService(1).cancel();
-            this.sm.getService(1).restart();
+            if(this.c1.getBar().getFuryCapacity() == 100) {
+                this.sm.getService(1).cancel();
+                this.sm.getService(1).restart();
+            }
         default:
             break;
         }
