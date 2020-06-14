@@ -81,10 +81,10 @@ public class Settings {
             vert -= c1.getJumpSpeed();// Move the player on the y-axis based on the strength of the jump.
             c1.setJumpSpeed(c1.getJumpSpeed() - 0.35);
         }
-        if (c1.getY() >= 450) {
+        if (c1.getY() >= model.Floor.FLOOR_LINE) {
             c1.setJumpSpeed(6);
             c1.setJumpStatement(false);
-            c1.setY(450);
+            c1.setY(model.Floor.FLOOR_LINE);
         }
         if (c1.isDown())
             vert = vert + 1;

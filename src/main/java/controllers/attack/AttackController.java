@@ -51,8 +51,8 @@ public class AttackController {
             return this.sa.hit();
         case Special:
             if(this.c1.getBar().getFuryCapacity() == 100) {
-                this.sm.getService(1).cancel();
-                this.sm.getService(1).restart();
+                this.sm.getService(c1.getId()).cancel();
+                this.sm.getService(c1.getId()).restart();
             }
         default:
             break;

@@ -9,6 +9,7 @@ import javafx.scene.media.MediaPlayer;
 import java.io.File;
 */
 
+import java.awt.Toolkit;
 import java.io.FileInputStream;
 
 import controllers.animations.AnimatedImage;
@@ -29,9 +30,9 @@ import javafx.stage.Stage;
  * This class represent the Main class of the JavaFX-based application.
  */
 public final class Main extends Application {
-
+    
     public static final double W = 1280, H = 800;
-      
+    public static final double SPAWN_DISTANCE=50;  
     @Override
     public void start(Stage stage) throws Exception {
 
@@ -56,22 +57,23 @@ public final class Main extends Application {
         AnimatedImage animation2;
 
         // Set the background image
-        Image background = new Image(new FileInputStream("src/main/resources/background/background.png"));
-
+        Image background = new Image(new FileInputStream("src/main/resources/background/desert/background.png"));
+        
         // Management of the floor dimensions
-        Floor floor = new Floor("src/main/resources/floor/test.png");
+        Floor floor = new Floor("src/main/resources/background/desert/floor.png");
         floor.setWidth(W);
-        floor.setY(H - floor.getHeight() / 2);
+        floor.setHeight(floor.getImage().getHeight());
+        floor.setY(H-floor.getImage().getHeight());
 
         // Istantiate players
-        Character player1 = new Character("src/main/resources/characters/player1/walk/Walk_000.png", 0, 1280, 0, 800, true,0);
-        player1.setX(110);
-        player1.setY(200);
+        Character player1 = new Character("src/main/resources/characters/player1/walk/Walk_000.png", 0, W, 0,model.Floor.FLOOR_LINE, true,3);
+        player1.setX(SPAWN_DISTANCE);
+        player1.setY(model.Floor.FLOOR_LINE);
         root.getChildren().add(player1.getBar().getBar().getHealtRectangle());
         root.getChildren().add(player1.getBar().getBar().getFuryRectangle());
-        Character player2 = new Character("src/main/resources/characters/player1/walk/Walk_000.png", 0, 1280, 0, 800, false,1);
-        player2.setX(610);
-        player2.setY(200);
+        Character player2 = new Character("src/main/resources/characters/player1/walk/Walk_000.png", 0, W, 0, model.Floor.FLOOR_LINE, false,2);
+        player2.setX(W-SPAWN_DISTANCE);
+        player2.setY(model.Floor.FLOOR_LINE);
         root.getChildren().add(player2.getBar().getBar().getHealtRectangle());
         root.getChildren().add(player2.getBar().getBar().getFuryRectangle());
         // Istantiate controllers for Characters and screen updater
@@ -112,8 +114,8 @@ public final class Main extends Application {
 
                 
                 // background image clears canvas
-                gc.drawImage(background, 0, 0);
-                gc.drawImage(floor.getImage(), 0, 750);
+                gc.drawImage(background, 0, 0,W,H);
+                gc.drawImage(floor.getImage(), 0, floor.getY(),floor.getWidth(),floor.getHeight());
 
                 // we use the settings class to update the sprites coordinates and their
                 // representation on screen

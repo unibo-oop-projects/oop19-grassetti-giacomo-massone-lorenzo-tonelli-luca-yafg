@@ -52,7 +52,7 @@ public class Character {
      */
     private double speed_jump = 3;
     private double SPEED = 350; // pixels/second
-    
+    private final double def_speed = 350;
     private final int id;
     /**
      * Constructor Set position (x,y), height and width.
@@ -94,6 +94,9 @@ public class Character {
         sprite.setPreserveRatio(true);
 
         this.bar = new Indicator(100,player1);
+        
+        if(!player1)
+            this.orientation=false;
     }
 
     // CHARACTER VISUALIZATION
@@ -201,6 +204,10 @@ public class Character {
     /** @return the speed of the Character */
     public synchronized double getSpeed() {
         return this.SPEED;
+    }
+    
+    public synchronized double getDefaultSpeed() {
+        return this.def_speed;
     }
 
     /**

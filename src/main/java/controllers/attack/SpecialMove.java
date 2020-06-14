@@ -33,11 +33,11 @@ public class SpecialMove {
                                     Thread.sleep(10L*1000L);
                                 } catch (InterruptedException interrupted) {
                                     if (isCancelled()) {
-                                        c1.setSpeed(speed);
+                                        c1.setSpeed(c1.getDefaultSpeed());
                                         updateMessage("Cancelled");
                                     }
                                 }
-                            c1.setSpeed(speed);
+                            c1.setSpeed(c1.getDefaultSpeed());
                             return null;
                             
                                 
@@ -58,11 +58,11 @@ public class SpecialMove {
                                     Thread.sleep(5000);
                                 } catch (InterruptedException interrupted) {
                                     if (isCancelled()) {
-                                        c2.setSpeed(speed);
+                                        c2.setSpeed(c2.getDefaultSpeed());
                                         updateMessage("Cancelled");
                                     }
                                 }
-                            c2.setSpeed(speed);
+                            c2.setSpeed(c2.getDefaultSpeed());
                             return null;
                             
                                 
@@ -78,7 +78,7 @@ public class SpecialMove {
                             protected Void call() throws Exception {
                                 
                             int actual=c1.getBar().getHealthCapacity();
-                            c1.getBar().setHealthCapacity((int) (actual*1.7));
+                            c1.getBar().updateHealth((int) (-actual*1.7));
                             return null;
                             
                                 
@@ -92,11 +92,11 @@ public class SpecialMove {
                     protected Task<Void> createTask() {
                         return new Task<Void>() {
                             protected Void call() throws Exception {
-                            PersonalizedAttack robotHit = new PersonalizedAttack(c1,c2,3);
+                            PersonalizedAttack robotHit = new PersonalizedAttack(c1,c2,2);
                             long t= System.currentTimeMillis();
                             long end = t+15000;
                             while(System.currentTimeMillis() < end) {
-                              robotHit.hit();
+                              c2.getBar().updateHealth(robotHit.hit());
                               try {
                                   Thread.sleep(100);
                               } catch (InterruptedException interrupted) {
