@@ -36,7 +36,7 @@ public class Character {
 
     private boolean specialAttack = false;
     private boolean furyFull = true;
-
+    private boolean player1;
     /**
      * SIZE SCENE Double type values about the size of the scene where the character
      * can move.
@@ -52,7 +52,8 @@ public class Character {
      */
     private double speed_jump = 3;
     private double SPEED = 350; // pixels/second
-
+    
+    private final int id;
     /**
      * Constructor Set position (x,y), height and width.
      * 
@@ -62,13 +63,13 @@ public class Character {
      * @throws FileNotFoundException
      *                                   if path is not valid.
      */
-    public Character(String path, double minX, double maxX, double minY, double maxY, boolean player1) throws FileNotFoundException {
+    public Character(String path, double minX, double maxX, double minY, double maxY, boolean player1,int id) throws FileNotFoundException {
         this.path = path.toString();
         this.sprite_image = new Image(new FileInputStream(this.path));
         this.sprite = new ImageView(this.sprite_image);
-
-        this.minX = minX;
-        this.maxX = maxX;
+        this.id=id;
+        
+        this.player1=player1;
         this.minY = minY;
         this.maxY = maxY;
 
@@ -79,7 +80,9 @@ public class Character {
         // setting the fit height and width of the image view default
         sprite.setFitHeight(400);
         sprite.setFitWidth(200);
-
+        
+        this.minX = minX;
+        this.maxX = maxX-(this.getWidth()/1.5);
         // Setting the preserve ratio of the image view default
         sprite.setPreserveRatio(true);
 
@@ -316,4 +319,11 @@ public class Character {
         this.orientation = orientation;
     }
 
+    public int getId() {
+        return this.id;
+    }
+
+    public boolean isPlayer1() {
+        return player1;
+    }
 }
