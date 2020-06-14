@@ -48,8 +48,8 @@ public class AttackController {
         case Strong:
             return this.sa.hit();
         case Special:
-            this.sm.getService().cancel();
-            this.sm.getService().restart();
+            this.sm.getService(1).cancel();
+            this.sm.getService(1).restart();
         default:
             break;
         }

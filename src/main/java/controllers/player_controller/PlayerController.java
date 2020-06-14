@@ -67,16 +67,22 @@ public class PlayerController {
             if (e.getCode() == lightAtk) {
                 this.updateTimer();
                 if (canAttack()) {
-                    player.setAttacking(true);
+                    player.setLightAttacking(true);
                     this.atk.attack(Attack.Light);
+                    
                     System.out.println("Healt: " + player.getBar().getHealthCapacity());
-                    System.out.println("Fury: " + player.getBar().getFuryCapacity());
                     this.updateTimer();
                 }
             }
             if (e.getCode() == strongAtk) {
-                player.setAttacking(true);
-                this.atk.attack(Attack.Strong);
+                this.updateTimer();
+                if (canAttack()) {
+                    player.setStrongAttacking(true);
+                    this.atk.attack(Attack.Strong);
+                   
+                    System.out.println("Healt: " + player.getBar().getHealthCapacity());
+                    this.updateTimer();
+                }
             }if (e.getCode() == this.specialMove) {
                 this.atk.attack(Attack.Special);
             }
@@ -118,7 +124,7 @@ public class PlayerController {
         }
         elapsedNanoSeconds = (double) System.nanoTime() - lastUpdate;
         elapsedSeconds = elapsedNanoSeconds / 1_000_000_000.0;
-        if (player.isAttacking()) {
+        if (player.isLightAttacking()) {
             lastUpdate = System.nanoTime();
         }
     }
