@@ -1,9 +1,9 @@
-
 /**
  * A class representing the controller associated to each player currently present on screen
  * @author Lorenzo Massone
  * @version 1.0
  */
+
 package controllers.player_controller;
 
 import controllers.attack.AttackController;
@@ -114,8 +114,7 @@ public class PlayerController {
     }
 
     /**
-     * A method to update elapsedSeconds, representings the seconds from the last
-     * attack
+     * A method to update elapsedSeconds, representings the seconds from the last attack
      */
     private void updateTimer() {
         if (lastUpdate == 0) {

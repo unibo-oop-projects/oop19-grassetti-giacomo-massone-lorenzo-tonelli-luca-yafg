@@ -9,7 +9,7 @@ import model.Character;
 
 public class CharacterView {
     /*
-     * This class must later be moved in the view package accordingly to the needs of the MVC pattern
+     * This class must be deleted. Already been replaced by Sprite and FixedSprite.
      */
     private ImageView sprite;
     private Image spriteImage;
