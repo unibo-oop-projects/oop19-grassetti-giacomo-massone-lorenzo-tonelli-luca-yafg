@@ -14,17 +14,24 @@ public class Sprite {
         this.image = image;
     }
 
+    public void setX(double x) {
+        this.x = x;
+    }
+
+    public void setY(double y) {
+        this.y = y;
+    }
+
     public void setImage(Image image) {
         this.image = image;
     }
     
-    public void setCoordinates(double x, double y) {
-        this.x = x;
-        this.y = y;
+    public double getX() {
+        return x;
     }
-    
-    public Pair<Double, Double> getCoordinates() {
-        return new Pair<Double, Double>(this.x, this.y);
+
+    public double getY() {
+        return y;
     }
 
     public Image getImage() {
