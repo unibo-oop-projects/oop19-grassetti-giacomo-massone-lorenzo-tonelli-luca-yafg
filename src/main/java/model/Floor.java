@@ -15,7 +15,7 @@ public class Floor{
     private String path;
     private Image floor_image;
     private ImageView floor;
-    public final static int FLOOR_LINE=(int) application.Main.H-410; 
+    public final static int FLOOR_LINE=(int) application.Main.H-185; 
     /**
      * Constructor 
      * Set position (x,y), height and width.

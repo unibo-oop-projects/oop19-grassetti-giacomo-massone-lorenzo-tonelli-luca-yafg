@@ -70,12 +70,10 @@ public class Character {
         this.id=id;
         
         this.player1=player1;
-        this.minY = minY;
-        this.maxY = maxY;
+        
 
-        // Setting the position of the image default
-        sprite.setX(0);
-        sprite.setY(475);
+        
+
 
         // setting the fit height and width of the image view default
         sprite.setFitHeight(400);
@@ -83,6 +81,8 @@ public class Character {
         
         this.minX = minX;
         this.maxX = maxX-(this.getWidth()/1.5);
+        this.minY = minY;
+        this.maxY = maxY-this.sprite_image.getHeight();
         // Setting the preserve ratio of the image view default
         sprite.setPreserveRatio(true);
 

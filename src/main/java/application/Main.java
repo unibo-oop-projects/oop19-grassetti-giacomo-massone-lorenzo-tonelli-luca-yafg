@@ -66,14 +66,14 @@ public final class Main extends Application {
         floor.setY(H-floor.getImage().getHeight());
 
         // Istantiate players
-        Character player1 = new Character("src/main/resources/characters/player1/walk/Walk_000.png", 0, W, 0,model.Floor.FLOOR_LINE, true,3);
+        Character player1 = new Character("src/main/resources/characters/player0/idle/Idle_000.png", 0, W, 0,model.Floor.FLOOR_LINE, true,3);
         player1.setX(SPAWN_DISTANCE);
-        player1.setY(model.Floor.FLOOR_LINE);
+        player1.setY(player1.getMaxY());
         root.getChildren().add(player1.getBar().getBar().getHealtRectangle());
         root.getChildren().add(player1.getBar().getBar().getFuryRectangle());
-        Character player2 = new Character("src/main/resources/characters/player1/walk/Walk_000.png", 0, W, 0, model.Floor.FLOOR_LINE, false,2);
+        Character player2 = new Character("src/main/resources/characters/player1/idle/Idle_000.png", 0, W, 0, model.Floor.FLOOR_LINE, false,2);
         player2.setX(W-SPAWN_DISTANCE);
-        player2.setY(model.Floor.FLOOR_LINE);
+        player2.setY(player2.getMaxY());
         root.getChildren().add(player2.getBar().getBar().getHealtRectangle());
         root.getChildren().add(player2.getBar().getBar().getFuryRectangle());
         // Istantiate controllers for Characters and screen updater
