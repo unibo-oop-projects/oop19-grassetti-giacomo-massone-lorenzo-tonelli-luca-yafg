@@ -1,3 +1,7 @@
+/**
+ * An implementation of {@link GameViewFactory} using JavaFX
+ */
+
 package view;
 
 import java.util.List;

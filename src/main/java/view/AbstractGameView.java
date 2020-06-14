@@ -1,5 +1,5 @@
 /**
- * This abstract GameView uses JavaFX Group as the root.
+ * This abstract {@link GameView} uses JavaFX Group as the root.
  * The update method needs to be implemented differently for every view.
  */
 package view;

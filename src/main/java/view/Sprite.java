@@ -1,3 +1,7 @@
+/**
+ * Represents an image intended to be drawn on a screen in a specific position.
+ */
+
 package view;
 
 import javafx.scene.image.Image;
