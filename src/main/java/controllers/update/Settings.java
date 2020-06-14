@@ -8,7 +8,6 @@
 package controllers.update;
 
 import controllers.animations.AnimatedImage;
-import controllers.attack.PersonalizedAttack;
 import javafx.concurrent.Service;
 import javafx.concurrent.Task;
 import javafx.scene.canvas.GraphicsContext;
@@ -20,26 +19,48 @@ public class Settings {
 
     private int lightAtkIndex = 0;
     private int strongAtkIndex = 0;
-    private boolean change=true;
-    Service <Void> attendTime1=new Service<Void>() {
+    private boolean stopLightAtk=true;
+    private boolean stopStrongAtk=true;
+    Service <Void> waitLightAtkTime=new Service<Void>() {
         @Override
         protected Task<Void> createTask() {
             return new Task<Void>() {
                 protected Void call() throws Exception {
-                  change=false;     
+                  stopLightAtk=false;     
                   try {
-                      Thread.sleep(38);
+                      // la sleep va dentro il try
+                      Thread.sleep(40);
                   } catch (InterruptedException interrupted) {
                       if (isCancelled()) {
-                          change=true;     
+                          // per permettere che questo Thread venga rilanciato eventualmente
+                          stopLightAtk=true;     
                           updateMessage("Cancelled");
                       }
                   }
-                  change=true;     
-                
+                  stopLightAtk=true;     
                 return null;
-                
-                    
+                }
+            };
+        }
+    };
+    Service <Void> waitStrongAtkTime=new Service<Void>() {
+        @Override
+        protected Task<Void> createTask() {
+            return new Task<Void>() {
+                protected Void call() throws Exception {
+                  stopStrongAtk=false;     
+                  try {
+                      // la sleep va dentro il try
+                      Thread.sleep(40);
+                  } catch (InterruptedException interrupted) {
+                      if (isCancelled()) {
+                          // per permettere che questo Thread venga rilanciato eventualmente
+                          stopStrongAtk=true;     
+                          updateMessage("Cancelled");
+                      }
+                  }
+                  stopStrongAtk=true;     
+                return null;
                 }
             };
         }
@@ -118,9 +139,9 @@ public class Settings {
                         -(animation.getLightAttackFrame(this.lightAtkIndex).getWidth()),
                         animation.getLightAttackFrame(this.lightAtkIndex).getHeight());
             }
-            if(this.change) {
+            if(this.stopLightAtk) {
                 this.lightAtkIndex++;
-                this.attendTime1.restart();
+                this.waitLightAtkTime.restart();
             }
             if (this.lightAtkIndex >= animation.getLightAtkSize() ) {
                 this.lightAtkIndex = 0;
@@ -134,7 +155,10 @@ public class Settings {
                         -(animation.getStrongAttackFrame(this.strongAtkIndex).getWidth()),
                         animation.getStrongAttackFrame(this.strongAtkIndex).getHeight());
             }
-            this.strongAtkIndex++;
+            if(this.stopStrongAtk) {
+                this.strongAtkIndex++;
+                this.waitStrongAtkTime.restart();
+            }
             if (this.strongAtkIndex >= animation.getStrongAtkSize()) {
                 this.strongAtkIndex = 0;
                 player.setStrongAttacking(false);

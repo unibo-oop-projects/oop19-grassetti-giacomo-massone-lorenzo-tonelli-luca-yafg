@@ -48,7 +48,6 @@ public final class Main extends Application {
         Canvas canvas = new Canvas(W, H);
         root.getChildren().add(canvas);
 
-
         // Initiate the classes necessary to animate our entities
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
@@ -74,8 +73,8 @@ public final class Main extends Application {
         player2.setY(200);
         root.getChildren().add(player2.getBar().getBar().getHealtRectangle());
         root.getChildren().add(player2.getBar().getBar().getFuryRectangle());
+        
         // Istantiate controllers for Characters and screen updater
-
         Settings st1 = new Settings();
         Settings st2 = new Settings();
 
