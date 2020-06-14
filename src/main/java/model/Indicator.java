@@ -33,6 +33,10 @@ public class Indicator{
         this.currentFuryCapacity += num;
     }
     
+    public void resetFury() {
+        this.currentFuryCapacity = 0;
+    }
+    
     public IndicatorView getBar() {
         return this.progressBar;
     }
@@ -46,7 +50,7 @@ public class Indicator{
     }
     
     public void updateFury(int num) {
-        if(this.currentFuryCapacity!= 100) {
+        if(this.currentFuryCapacity < 100) {
             this.currentFuryCapacity += num;
             this.progressBar.getFuryRectangle().setWidth(this.currentFuryCapacity);
         }
