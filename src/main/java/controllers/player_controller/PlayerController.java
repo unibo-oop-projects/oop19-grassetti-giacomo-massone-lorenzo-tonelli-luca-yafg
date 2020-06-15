@@ -24,7 +24,7 @@ public class PlayerController {
     private final KeyCode lightAtk;
     private final KeyCode strongAtk;
     private final KeyCode specialMove;
-    private final static double lightAtkCooldown = 0.5;
+    private final static double lightAtkCooldown = 0.7;
     private final static double strongAtkCooldown = 1.0;
     private long lastUpdateLight = 0;
     private long lastUpdateStrong = 0;
