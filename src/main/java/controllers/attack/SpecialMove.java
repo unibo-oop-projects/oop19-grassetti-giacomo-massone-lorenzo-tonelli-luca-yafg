@@ -22,6 +22,7 @@ public class SpecialMove {
     public Service<Void> getService(int id) {
         switch(id) {
             case 0: 
+                System.out.println("WOOOOOO");
                 return new Service<Void>() {
                     @Override
                     protected Task<Void> createTask() {
@@ -78,7 +79,7 @@ public class SpecialMove {
                             protected Void call() throws Exception {
                                 
                             int actual=c1.getBar().getHealthCapacity();
-                            c1.getBar().updateHealth((int) (-actual*1.7));
+                            c1.getBar().increaseHealth((int) (actual*1.7));
                             return null;
                             
                                 

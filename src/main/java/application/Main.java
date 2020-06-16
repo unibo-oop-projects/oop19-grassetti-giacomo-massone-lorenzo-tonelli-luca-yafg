@@ -3,15 +3,9 @@ package application;
 
 import model.Character;
 import model.Floor;
-/*
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
-import java.io.File;
-*/
 
 import java.awt.Toolkit;
 import java.io.FileInputStream;
-
 import controllers.animations.AnimatedImage;
 import controllers.attack.AttackController;
 import controllers.player_controller.PlayerController;
@@ -37,10 +31,11 @@ public final class Main extends Application {
     public void start(Stage stage) throws Exception {
 
         stage.setTitle("YAFG");
-        /*Media sound = new Media(new File("C:\\Users\\giaco\\Desktop\\music.mp3").toURI().toString());
+        /*
+        Media sound = new Media(new File("C:\\Users\\giaco\\Desktop\\music.mp3").toURI().toString());
         MediaPlayer mediaPlayer = new MediaPlayer(sound);
-        mediaPlayer.play();*/
-        
+        mediaPlayer.play();
+        */
         Group root = new Group();
         Scene scene = new Scene(root);
         stage.setScene(scene);
@@ -48,6 +43,7 @@ public final class Main extends Application {
         // Managing canvas
         Canvas canvas = new Canvas(W, H);
         root.getChildren().add(canvas);
+
 
         // Initiate the classes necessary to animate our entities
         GraphicsContext gc = canvas.getGraphicsContext2D();
@@ -68,26 +64,28 @@ public final class Main extends Application {
         Character player1 = new Character("src/main/resources/characters/player0/idle/Idle_000.png", 0, W, 0,model.Floor.FLOOR_LINE, true,0);
         player1.setX(SPAWN_DISTANCE);
         player1.setY(player1.getMaxY());
-        root.getChildren().add(player1.getBar().getBar().getHealtRectangle());
+        root.getChildren().add(player1.getBar().getBar().getHealthRectangle());
         root.getChildren().add(player1.getBar().getBar().getFuryRectangle());
+        player1.getBar().updateFury(0);
         Character player2 = new Character("src/main/resources/characters/player1/idle/Idle_000.png", 0, W, 0, model.Floor.FLOOR_LINE, false,1);
         player2.setX(W-SPAWN_DISTANCE);
         player2.setY(player2.getMaxY());
-        root.getChildren().add(player2.getBar().getBar().getHealtRectangle());
+        root.getChildren().add(player2.getBar().getBar().getHealthRectangle());
         root.getChildren().add(player2.getBar().getBar().getFuryRectangle());
+        player2.getBar().updateHealth(0);
+        player2.getBar().updateFury(0);
         
         // Istantiate controllers for Characters and screen updater
+
         Settings st1 = new Settings();
         Settings st2 = new Settings();
 
         AttackController atk1 = new AttackController(player1, player2, st1);
-        PlayerController ctrl1 = new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K, KeyCode.J,KeyCode.C,
-                atk1);
+        PlayerController ctrl1 = new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K, KeyCode.J,KeyCode.C, atk1);
         ctrl1.register(scene);
         animation1 = new AnimatedImage(player1, 0);
         AttackController atk2 = new AttackController(player2, player1, st2);
-        PlayerController ctrl2 = new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.L,KeyCode.Z,
-                KeyCode.O, atk2);
+        PlayerController ctrl2 = new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.L,KeyCode.Z, KeyCode.O, atk2);
         ctrl2.register(scene);
         animation2 = new AnimatedImage(player2, 1);
 

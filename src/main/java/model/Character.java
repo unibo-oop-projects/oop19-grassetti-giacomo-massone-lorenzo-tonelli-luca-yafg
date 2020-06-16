@@ -68,13 +68,8 @@ public class Character {
         this.sprite_image = new Image(new FileInputStream(this.path));
         this.sprite = new ImageView(this.sprite_image);
         this.id=id;
-        
         this.player1=player1;
         
-
-        
-
-
         // setting the fit height and width of the image view default
         sprite.setFitHeight(400);
         sprite.setFitWidth(200);
