@@ -43,7 +43,6 @@ public final class Main extends Application {
         Canvas canvas = new Canvas(W, H);
         root.getChildren().add(canvas);
 
-
         // Initiate the classes necessary to animate our entities
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
