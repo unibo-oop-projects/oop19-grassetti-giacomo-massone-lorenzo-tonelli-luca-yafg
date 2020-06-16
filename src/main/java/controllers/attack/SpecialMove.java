@@ -4,19 +4,25 @@ import model.Character;
 import javafx.concurrent.Service;
 import javafx.concurrent.Task;
 
+
 public class SpecialMove {
 
+  
     private Character c1;
     private Character c2;
-
+    
     public SpecialMove(Character c1, Character c2) {
         this.c1 = c1;
         this.c2 = c2;
+        
     }
 
+    
+    
     public Service<Void> getService(int id) {
         switch(id) {
             case 0: 
+                System.out.println("WOOOOOO");
                 return new Service<Void>() {
                     @Override
                     protected Task<Void> createTask() {
@@ -34,63 +40,23 @@ public class SpecialMove {
                                 }
                             c1.setSpeed(c1.getDefaultSpeed());
                             return null;
-
-                        }
-                    };
-                }
-            };
-        case 1:
-            return new Service<Void>() {
-                @Override
-                protected Task<Void> createTask() {
-                    return new Task<Void>() {
-                        protected Void call() throws Exception {
-
-                            final double speed = c2.getSpeed();
-                            c2.setSpeed(speed / 3);
-                            try {
-                                Thread.sleep(5000);
-                            } catch (InterruptedException interrupted) {
-                                if (isCancelled()) {
-                                    c2.setSpeed(speed);
-                                    updateMessage("Cancelled");
-                                }
+                            
+                                
                             }
-                            c2.setSpeed(speed);
-                            return null;
-
-                        }
-                    };
-                }
-            };
-        case 2:
-            return new Service<Void>() {
-                @Override
-                protected Task<Void> createTask() {
-                    return new Task<Void>() {
-                        protected Void call() throws Exception {
-
-                            int actual = c1.getBar().getHealthCapacity();
-                            c1.getBar().setHealthCapacity((int) (actual * 1.7));
-                            return null;
-
-                        }
-                    };
-                }
-            };
-        case 3:
-            return new Service<Void>() {
-                @Override
-                protected Task<Void> createTask() {
-                    return new Task<Void>() {
-                        protected Void call() throws Exception {
-                            PersonalizedAttack robotHit = new PersonalizedAttack(c1, c2, 3);
-                            long t = System.currentTimeMillis();
-                            long end = t + 15000;
-                            while (System.currentTimeMillis() < end) {
-                                robotHit.hit();
+                        };
+                    }
+                };
+            case 1:
+                return new Service<Void>() {
+                    @Override
+                    protected Task<Void> createTask() {
+                        return new Task<Void>() {
+                            protected Void call() throws Exception {
+                                
+                                final double speed=c2.getSpeed();
+                                c2.setSpeed(speed/3);
                                 try {
-                                    Thread.sleep(100);
+                                    Thread.sleep(5000);
                                 } catch (InterruptedException interrupted) {
                                     if (isCancelled()) {
                                         c2.setSpeed(c2.getDefaultSpeed());
@@ -113,7 +79,7 @@ public class SpecialMove {
                             protected Void call() throws Exception {
                                 
                             int actual=c1.getBar().getHealthCapacity();
-                            c1.getBar().updateHealth((int) (-actual*1.7));
+                            c1.getBar().increaseHealth((int) (actual*1.7));
                             return null;
                             
                                 
@@ -150,7 +116,10 @@ public class SpecialMove {
                 };
         }
         return null;
-
+            
+            
     }
 
+
+    
 }

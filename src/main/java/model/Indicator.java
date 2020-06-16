@@ -30,6 +30,14 @@ public class Indicator{
         this.currentHealthCapacity = num;
     }
     
+    public void increaseHealth(int num) {
+        if(this.currentHealthCapacity + num >= 100) {
+            this.currentHealthCapacity = 100;
+            return;
+        }
+        this.currentHealthCapacity += num; 
+    }
+    
     public void setFuryCapacity(int num) {
         this.currentFuryCapacity += num;
     }

@@ -61,18 +61,20 @@ public final class Main extends Application {
         floor.setY(H-floor.getImage().getHeight());
 
         // Istantiate players
-        Character player1 = new Character("src/main/resources/characters/player0/idle/Idle_000.png", 0, W, 0,model.Floor.FLOOR_LINE, true,3);
+        Character player1 = new Character("src/main/resources/characters/player0/idle/Idle_000.png", 0, W, 0,model.Floor.FLOOR_LINE, true,0);
         player1.setX(SPAWN_DISTANCE);
         player1.setY(player1.getMaxY());
-        root.getChildren().add(player1.getBar().getBar().getHealtRectangle());
+        root.getChildren().add(player1.getBar().getBar().getHealthRectangle());
         root.getChildren().add(player1.getBar().getBar().getFuryRectangle());
-        Character player2 = new Character("src/main/resources/characters/player1/idle/Idle_000.png", 0, W, 0, model.Floor.FLOOR_LINE, false,2);
+        player1.getBar().updateFury(0);
+        Character player2 = new Character("src/main/resources/characters/player1/idle/Idle_000.png", 0, W, 0, model.Floor.FLOOR_LINE, false,1);
         player2.setX(W-SPAWN_DISTANCE);
         player2.setY(player2.getMaxY());
-        root.getChildren().add(player2.getBar().getBar().getHealtRectangle());
+        root.getChildren().add(player2.getBar().getBar().getHealthRectangle());
         root.getChildren().add(player2.getBar().getBar().getFuryRectangle());
         player2.getBar().updateHealth(0);
         player2.getBar().updateFury(0);
+        
         // Istantiate controllers for Characters and screen updater
 
         Settings st1 = new Settings();
