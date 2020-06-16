@@ -65,12 +65,12 @@ public final class Main extends Application {
         floor.setY(H-floor.getImage().getHeight());
 
         // Istantiate players
-        Character player1 = new Character("src/main/resources/characters/player1/idle/Idle_000.png", 0, W, 0,model.Floor.FLOOR_LINE, true,1);
+        Character player1 = new Character("src/main/resources/characters/player0/idle/Idle_000.png", 0, W, 0,model.Floor.FLOOR_LINE, true,0);
         player1.setX(SPAWN_DISTANCE);
         player1.setY(player1.getMaxY());
         root.getChildren().add(player1.getBar().getBar().getHealtRectangle());
         root.getChildren().add(player1.getBar().getBar().getFuryRectangle());
-        Character player2 = new Character("src/main/resources/characters/player3/idle/Idle_000.png", 0, W, 0, model.Floor.FLOOR_LINE, false,3);
+        Character player2 = new Character("src/main/resources/characters/player1/idle/Idle_000.png", 0, W, 0, model.Floor.FLOOR_LINE, false,1);
         player2.setX(W-SPAWN_DISTANCE);
         player2.setY(player2.getMaxY());
         root.getChildren().add(player2.getBar().getBar().getHealtRectangle());
@@ -84,12 +84,12 @@ public final class Main extends Application {
         PlayerController ctrl1 = new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K, KeyCode.J,KeyCode.C,
                 atk1);
         ctrl1.register(scene);
-        animation1 = new AnimatedImage(player1, 1);
+        animation1 = new AnimatedImage(player1, 0);
         AttackController atk2 = new AttackController(player2, player1, st2);
         PlayerController ctrl2 = new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.L,KeyCode.Z,
                 KeyCode.O, atk2);
         ctrl2.register(scene);
-        animation2 = new AnimatedImage(player2, 3);
+        animation2 = new AnimatedImage(player2, 1);
 
         final long startNanoTime = System.nanoTime();
         System.out.println(System.nanoTime());
