@@ -65,7 +65,7 @@ public final class Main extends Application {
         floor.setY(H-floor.getImage().getHeight());
 
         // Istantiate players
-        Character player1 = new Character("src/main/resources/characters/player2/idle/Idle_000.png", 0, W, 0,model.Floor.FLOOR_LINE, true,2);
+        Character player1 = new Character("src/main/resources/characters/player1/idle/Idle_000.png", 0, W, 0,model.Floor.FLOOR_LINE, true,1);
         player1.setX(SPAWN_DISTANCE);
         player1.setY(player1.getMaxY());
         root.getChildren().add(player1.getBar().getBar().getHealtRectangle());
@@ -84,7 +84,7 @@ public final class Main extends Application {
         PlayerController ctrl1 = new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K, KeyCode.J,KeyCode.C,
                 atk1);
         ctrl1.register(scene);
-        animation1 = new AnimatedImage(player1, 2);
+        animation1 = new AnimatedImage(player1, 1);
         AttackController atk2 = new AttackController(player2, player1, st2);
         PlayerController ctrl2 = new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.L,KeyCode.Z,
                 KeyCode.O, atk2);
