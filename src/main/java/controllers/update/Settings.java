@@ -1,6 +1,6 @@
 /**
- * A class representing the utility methods necessary to opportunely manage the drawing of sprites
- * and the update of characters'coordinates.
+ * A class representing the utility methods necessary to opportunely manage the drawing of sprites and the update of
+ * characters'coordinates.
  * @author Lorenzo Massone
  * @author Luca Tonelli
  * @version 1.1

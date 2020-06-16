@@ -1,5 +1,6 @@
 /**
- * 
+ * This abstract {@link GameView} uses JavaFX Group as the root.
+ * The update method needs to be implemented differently for every view.
  */
 package view;
 
@@ -10,6 +11,9 @@ import javafx.scene.Group;
 
 public abstract class AbstractGameView implements GameView<Group> {
 
+    /**
+     * all the layouts needed for the game
+     */
     public enum FxmlLayouts {
         MAIN_MENU,
         GAME_FIELD,

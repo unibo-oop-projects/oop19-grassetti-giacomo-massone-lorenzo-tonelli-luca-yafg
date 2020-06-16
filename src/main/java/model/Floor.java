@@ -1,7 +1,6 @@
 /** 
- * This class represents the the playground floor consisting of an image,
- * a position (x,y), height and width.
- * Getter and Setter included
+ * This class represents the the playground floor consisting of an image, a position (x,y), height and width.
+ * Getter and Setter included.
  * @author Luca Tonelli
  * @version 1.1 
  */
