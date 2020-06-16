@@ -54,6 +54,7 @@ public class Character {
     private double SPEED = 350; // pixels/second
     private final double def_speed = 350;
     private final int id;
+    
     /**
      * Constructor Set position (x,y), height and width.
      * 
