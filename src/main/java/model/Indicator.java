@@ -13,7 +13,8 @@ public class Indicator{
     private int currentFuryCapacity;
     
     public Indicator(final int num, boolean player1) {
-        this.currentHealthCapacity=num;
+        this.currentHealthCapacity = 100;
+        this.currentFuryCapacity = 0;
         this.progressBar = new IndicatorView(100,30, Color.RED, player1);
     }
     
@@ -45,7 +46,7 @@ public class Indicator{
         if(this.currentHealthCapacity <= 0)
             return true;
         this.currentHealthCapacity -= damage;
-        this.progressBar.getHealtRectangle().setWidth(this.currentHealthCapacity);
+        this.progressBar.getHealthRectangle().setWidth(this.currentHealthCapacity);
         return false;
     }
     
