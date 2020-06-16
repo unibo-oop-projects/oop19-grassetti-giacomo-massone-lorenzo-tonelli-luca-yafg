@@ -53,11 +53,11 @@ public class AttackController {
             return this.sa.hit();
         case Special:
             if(this.c1.getBar().getFuryCapacity() == 100) {
+                System.out.println("SPECIAL MOVE");
                 this.sm.getService(1).cancel();
                 this.sm.getService(1).restart();
                 this.c1.getBar().resetFury();
                 this.c1.getBar().updateFury(0);
-                
             }
         default:
             break;
