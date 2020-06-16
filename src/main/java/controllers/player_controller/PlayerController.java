@@ -24,13 +24,17 @@ public class PlayerController {
     private final KeyCode lightAtk;
     private final KeyCode strongAtk;
     private final KeyCode specialMove;
-    private final static double cooldown = 1.0;
-    private long lastUpdate = 0;
-    private double elapsedSeconds = 1.0;
-    private double elapsedNanoSeconds = 0.0;
+    private final static double lightAtkCooldown = 0.7;
+    private final static double strongAtkCooldown = 1.0;
+    private long lastUpdateLight = 0;
+    private long lastUpdateStrong = 0;
+    private double elapsedSecondsLight = 1.0;
+    private double elapsedSecondsStrong = 1.0;
+    private double elapsedNanoSecondsLight = 0.0;
+    private double elapsedNanoSecondsStrong = 0.0;
 
     public PlayerController(Character player, KeyCode leftKey, KeyCode rightKey, KeyCode upKey, KeyCode downKey, KeyCode lightAtk,
-            KeyCode strongAtk,KeyCode specialMove, AttackController atk) {
+            KeyCode strongAtk, KeyCode specialMove, AttackController atk) {
         this.player = player;
         this.leftKey = leftKey;
         this.rightKey = rightKey;
@@ -38,7 +42,7 @@ public class PlayerController {
         this.downKey = downKey;
         this.lightAtk = lightAtk;
         this.strongAtk = strongAtk;
-        this.specialMove=specialMove;
+        this.specialMove = specialMove;
         this.atk = atk;
     }
 
@@ -65,29 +69,28 @@ public class PlayerController {
             if (e.getCode() == downKey)
                 player.setDown(true);
             if (e.getCode() == lightAtk) {
-                this.updateTimer();
-                if (canAttack()) {
+                this.updateLightAtkTimer();
+                if (canLightAtk()) {
                     player.setLightAttacking(true);
                     this.atk.attack(Attack.Light);
-                    
-                    System.out.println("Healt: " + player.getBar().getHealthCapacity());
-                    this.updateTimer();
+                    System.out.println("Health: " + player.getBar().getHealthCapacity());
+                    this.updateLightAtkTimer();
                 }
             }
             if (e.getCode() == strongAtk) {
-                this.updateTimer();
-                if (canAttack()) {
+                this.updateStrongAtkTimer();
+                if (canStrongAtk()) {
                     player.setStrongAttacking(true);
                     this.atk.attack(Attack.Strong);
-                   
-                    System.out.println("Healt: " + player.getBar().getHealthCapacity());
-                    this.updateTimer();
+                    System.out.println("Health: " + player.getBar().getHealthCapacity());
+                    this.updateStrongAtkTimer();
                 }
-            }if (e.getCode() == this.specialMove) {
+            }
+            if (e.getCode() == this.specialMove) {
                 this.atk.attack(Attack.Special);
             }
         });
-        
+
         scene.addEventHandler(KeyEvent.KEY_RELEASED, e -> {
             if (e.getCode() == leftKey)
                 player.setLeft(false);
@@ -101,13 +104,26 @@ public class PlayerController {
     }
 
     /**
-     * A method that controls if the character can attack
+     * A method that controls if the character can do a light attack
      * 
      * @return true if the time elapsed is enough to make to the character unable to
      *         "spam" attacks, otherwise false.
      */
-    private boolean canAttack() {
-        if (elapsedSeconds >= cooldown) {
+    private boolean canLightAtk() {
+        if (elapsedSecondsLight >= lightAtkCooldown) {
+            return true;
+        }
+        return false;
+    }
+    
+    /**
+     * A method that controls if the character can do a strong attack
+     * 
+     * @return true if the time elapsed is enough to make to the character unable to
+     *         "spam" attacks, otherwise false.
+     */
+    private boolean canStrongAtk() {
+        if (elapsedSecondsStrong >= strongAtkCooldown) {
             return true;
         }
         return false;
@@ -116,17 +132,27 @@ public class PlayerController {
     /**
      * A method to update elapsedSeconds, representings the seconds from the last attack
      */
-    private void updateTimer() {
-        if (lastUpdate == 0) {
-            lastUpdate = System.nanoTime();
+    private void updateLightAtkTimer() {
+        if (lastUpdateLight == 0) {
+            lastUpdateLight = System.nanoTime();
             return;
         }
-        elapsedNanoSeconds = (double) System.nanoTime() - lastUpdate;
-        elapsedSeconds = elapsedNanoSeconds / 1_000_000_000.0;
+        elapsedNanoSecondsLight = (double) System.nanoTime() - lastUpdateLight;
+        elapsedSecondsLight = elapsedNanoSecondsLight / 1_000_000_000.0;
         if (player.isLightAttacking()) {
-            lastUpdate = System.nanoTime();
+            lastUpdateLight = System.nanoTime();
         }
     }
-
-
+    
+    private void updateStrongAtkTimer() {
+        if (lastUpdateStrong == 0) {
+            lastUpdateStrong = System.nanoTime();
+            return;
+        }
+        elapsedNanoSecondsStrong = (double) System.nanoTime() - lastUpdateStrong;
+        elapsedSecondsStrong = elapsedNanoSecondsStrong / 1_000_000_000.0;
+        if (player.isStrongAttacking()) {
+            lastUpdateStrong = System.nanoTime();
+        }
+    }
 }
