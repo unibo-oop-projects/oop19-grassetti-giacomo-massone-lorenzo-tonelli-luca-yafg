@@ -52,7 +52,7 @@ public class Character {
      */
     private double speed_jump = 3;
     private double SPEED = 350; // pixels/second
-    
+    private final double def_speed = 350;
     private final int id;
     /**
      * Constructor Set position (x,y), height and width.
@@ -70,12 +70,10 @@ public class Character {
         this.id=id;
         
         this.player1=player1;
-        this.minY = minY;
-        this.maxY = maxY;
+        
 
-        // Setting the position of the image default
-        sprite.setX(0);
-        sprite.setY(475);
+        
+
 
         // setting the fit height and width of the image view default
         sprite.setFitHeight(400);
@@ -83,6 +81,8 @@ public class Character {
         
         this.minX = minX;
         this.maxX = maxX-(this.getWidth()/1.5);
+        this.minY = minY;
+        this.maxY = maxY-this.sprite_image.getHeight();
         // Setting the preserve ratio of the image view default
         sprite.setPreserveRatio(true);
 
@@ -94,6 +94,9 @@ public class Character {
         sprite.setPreserveRatio(true);
 
         this.bar = new Indicator(100,player1);
+        
+        if(!player1)
+            this.orientation=false;
     }
 
     // CHARACTER VISUALIZATION
@@ -201,6 +204,10 @@ public class Character {
     /** @return the speed of the Character */
     public synchronized double getSpeed() {
         return this.SPEED;
+    }
+    
+    public synchronized double getDefaultSpeed() {
+        return this.def_speed;
     }
 
     /**

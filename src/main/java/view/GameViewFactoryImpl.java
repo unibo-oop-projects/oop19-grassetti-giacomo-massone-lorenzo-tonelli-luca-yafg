@@ -29,7 +29,8 @@ public class GameViewFactoryImpl implements GameViewFactory<Group> {
         };
     }
 
-    public GameView<Group> getGameField(final List<Sprite> sprites) {
+    @Override
+    public GameView<Group> getGameField(Sprite character1, Sprite character2, List<Sprite> backgroundSprites) {
         return new AbstractGameView(FxmlLayouts.GAME_FIELD) {
             
             private final Canvas canvas = (Canvas) super.getRoot().lookup("game_field_canvas");
@@ -37,10 +38,11 @@ public class GameViewFactoryImpl implements GameViewFactory<Group> {
 
             @Override
             public void update() {
-                sprites.forEach(s -> {
-                    Pair<Double, Double> p = s.getCoordinates();
-                    context.drawImage(s.getImage(), p.getKey(), p.getValue());
+                backgroundSprites.forEach(s -> {
+                    context.drawImage(s.getImage(), s.getX(), s.getY());
                 });
+                context.drawImage(character1.getImage(), character1.getX(), character1.getY());
+                context.drawImage(character2.getImage(), character2.getX(), character2.getY());
             }
         };
     }
@@ -50,14 +52,16 @@ public class GameViewFactoryImpl implements GameViewFactory<Group> {
 
             private  List<Pair<String, Image>> list;
             private Image choiche;
-            private final GraphicsContext context = ((Canvas) super.getRoot().lookup("character_chooser_canvas")).getGraphicsContext2D();
+            private final GraphicsContext context = ((Canvas) super.getRoot().lookup("character_chooser_canvas")).
+                    getGraphicsContext2D();
             private final VBox box = (VBox) super.getRoot().lookup("character_chooser_vbox");
 
             public CharacterChoser() {
                 super(FxmlLayouts.CHARACTER_CHOOSER);
                 this.list = characters;
                 this.choiche = choosen;
-                box.getChildren().addAll(this.list.stream().map(i -> new Button(i.getKey(), new ImageView(i.getValue()))).collect(Collectors.toList()));
+                box.getChildren().addAll(this.list.stream().map(i -> new Button(i.getKey(), new ImageView(i.
+                        getValue()))).collect(Collectors.toList()));
             }
 
             @Override

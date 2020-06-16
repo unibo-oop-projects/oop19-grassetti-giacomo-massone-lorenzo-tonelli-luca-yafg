@@ -1,6 +1,6 @@
 /**
- * A class representing the utility methods necessary to opportunely manage the drawing of sprites
- * and the update of characters'coordinates.
+ * A class representing the utility methods necessary to opportunely manage the drawing of sprites and the update of
+ * characters'coordinates.
  * @author Lorenzo Massone
  * @author Luca Tonelli
  * @version 1.1
@@ -102,10 +102,10 @@ public class Settings {
             vert -= c1.getJumpSpeed();// Move the player on the y-axis based on the strength of the jump.
             c1.setJumpSpeed(c1.getJumpSpeed() - 0.35);
         }
-        if (c1.getY() >= 450) {
+        if (c1.getY() >= c1.getMaxY()) {
             c1.setJumpSpeed(6);
             c1.setJumpStatement(false);
-            c1.setY(450);
+            c1.setY(c1.getMaxY());
         }
         if (c1.isDown())
             vert = vert + 1;
@@ -210,7 +210,7 @@ public class Settings {
 
     public boolean collisionsControlerJump(final Character c1, final Character c2) {
 
-        if (c1.getY() - Settings.COLLISION_BOUNDS + c1.getHeight() < c2.getY() && c1.getJumpStatement()) {
+        if (c1.getY() - Settings.COLLISION_BOUNDS -50 + c1.getHeight() < c2.getY() && c1.getJumpStatement()) {
             return false;
 
         }
