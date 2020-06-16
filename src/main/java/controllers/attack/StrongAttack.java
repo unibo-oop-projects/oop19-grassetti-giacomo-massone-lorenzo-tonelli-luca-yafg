@@ -25,6 +25,7 @@ public class StrongAttack extends Attack {
 	public int hit() {
 	    if (!AttackController.collisionsControlerLeft(c1, c2) || !AttackController.collisionsControlerRight(c1, c2)) {
             System.out.println("Hit Strong! ");
+            System.out.println("Fury: " + this.c1.getBar().getFuryCapacity());
             c2.getBar().updateHealth(this.specialDamage);
             c1.getBar().updateFury(5);
             c2.getBar().updateFury(10);

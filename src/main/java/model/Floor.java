@@ -15,7 +15,7 @@ public class Floor{
     private String path;
     private Image floor_image;
     private ImageView floor;
-    
+    public final static int FLOOR_LINE=(int) application.Main.H-185; 
     /**
      * Constructor 
      * Set position (x,y), height and width.
@@ -26,6 +26,8 @@ public class Floor{
      this.path = path.toString();
      this.floor_image = new Image(new FileInputStream(this.path));
      this.floor = new ImageView(this.floor_image);
+     
+     
      
      //Setting the position of the image 
      //floor.setX(0);
@@ -85,4 +87,6 @@ public class Floor{
     public void setWidth(double value) {
         this.floor.setFitWidth(value);
     }
+
+    
 }
