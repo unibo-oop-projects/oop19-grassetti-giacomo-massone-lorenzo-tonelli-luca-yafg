@@ -1,10 +1,7 @@
-
 package application;
 
 import model.Character;
 import model.Floor;
-
-import java.awt.Toolkit;
 import java.io.FileInputStream;
 import controllers.animations.AnimatedImage;
 import controllers.attack.AttackController;
