@@ -4,8 +4,9 @@ package application;
 import model.Character;
 import model.Floor;
 
-import java.awt.Toolkit;
+import java.io.File;
 import java.io.FileInputStream;
+
 import controllers.animations.AnimatedImage;
 import controllers.attack.AttackController;
 import controllers.player_controller.PlayerController;
@@ -18,6 +19,8 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
 import javafx.stage.Stage;
 
 /**
@@ -31,9 +34,11 @@ public final class Main extends Application {
     public void start(Stage stage) throws Exception {
 
         stage.setTitle("YAFG");
+
         /*
-        Media sound = new Media(new File("C:\\Users\\giaco\\Desktop\\music.mp3").toURI().toString());
+        Media sound = new Media(new File("src/main/resources/music/musicFight.mp3").toURI().toString());
         MediaPlayer mediaPlayer = new MediaPlayer(sound);
+        mediaPlayer.setVolume(0.5);
         mediaPlayer.play();
         */
         Group root = new Group();
@@ -64,14 +69,14 @@ public final class Main extends Application {
         Character player1 = new Character("src/main/resources/characters/player2/idle/Idle_000.png", 0, W, 0,model.Floor.FLOOR_LINE, true,2);
         player1.setX(SPAWN_DISTANCE);
         player1.setY(player1.getMaxY());
-        root.getChildren().add(player1.getBar().getBar().getHealthRectangle());
-        root.getChildren().add(player1.getBar().getBar().getFuryRectangle());
+        root.getChildren().add(player1.getBar().getProgressBar().getHealthRectangle());
+        root.getChildren().add(player1.getBar().getProgressBar().getFuryRectangle());
         player1.getBar().updateFury(0);
         Character player2 = new Character("src/main/resources/characters/player3/idle/Idle_000.png", 0, W, 0, model.Floor.FLOOR_LINE, false,3);
         player2.setX(W-SPAWN_DISTANCE);
         player2.setY(player2.getMaxY());
-        root.getChildren().add(player2.getBar().getBar().getHealthRectangle());
-        root.getChildren().add(player2.getBar().getBar().getFuryRectangle());
+        root.getChildren().add(player2.getBar().getProgressBar().getHealthRectangle());
+        root.getChildren().add(player2.getBar().getProgressBar().getFuryRectangle());
         player2.getBar().updateHealth(0);
         player2.getBar().updateFury(0);
         

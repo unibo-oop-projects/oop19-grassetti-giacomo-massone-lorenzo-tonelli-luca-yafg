@@ -1,5 +1,6 @@
 package controllers.attack;
 
+import javafx.scene.paint.Color;
 import model.Character;
 
 public class LightAttack extends Attack {
@@ -27,6 +28,11 @@ public class LightAttack extends Attack {
 	        c2.getBar().updateHealth(this.lightDamage);
 	        c1.getBar().updateFury(5);
 	        c2.getBar().updateFury(10);
+	        if(c1.getBar().getFuryCapacity() >= 100) {
+	            c1.getBar().getProgressBar().getFuryRectangle().setFill(Color.DARKORANGE);
+	        }else if(c2.getBar().getFuryCapacity() >= 100) {
+                c2.getBar().getProgressBar().getFuryRectangle().setFill(Color.DARKORANGE);
+            }
 	        return lightDamage;
 	    }
 		return 0;
