@@ -1,13 +1,15 @@
 /**
  * This interface represent a factory which provides all the views needed for the game.
  */
-package view;
+package view.factory;
 
 import java.util.List;
 
-import javafx.scene.control.Button;
+import javafx.event.*;
 import javafx.scene.image.Image;
 import javafx.util.Pair;
+import view.gamefield.Sprite;
+import view.gameview.GameView;
 
 public interface GameViewFactory<E> {
 
@@ -16,7 +18,7 @@ public interface GameViewFactory<E> {
      * @param entries   the entries of the menu. 
      * @return a GameView containing the game main menu
      */
-    public GameView<E> getMainMenu(List<Button> entries);
+    public GameView<E> getMainMenu(List<Pair<EventHandler<ActionEvent>, String>> entries);
 
     /**
      * This view represents the game battlefield. To see the game progress update the GameView.

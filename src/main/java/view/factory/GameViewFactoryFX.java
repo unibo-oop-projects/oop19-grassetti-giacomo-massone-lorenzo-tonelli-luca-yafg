@@ -2,7 +2,7 @@
  * An implementation of {@link GameViewFactory} using JavaFX
  */
 
-package view;
+package view.factory;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -16,26 +16,44 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.image.ImageView;
 import javafx.util.Pair;
-import view.AbstractGameView.FxmlLayouts;
+import javafx.event.*;
 
-public class GameViewFactoryImpl implements GameViewFactory<Group> {
+import view.gamefield.Sprite;
+import view.gameview.AbstractGameViewFX;
+import view.gameview.GameView;
+import view.gameview.AbstractGameViewFX.FxmlLayouts;
 
-    public GameView<Group> getMainMenu(List<Button> entries) {
-        return new AbstractGameView(FxmlLayouts.MAIN_MENU) {
-            
-            private final GridPane gp = (GridPane) super.getRoot().lookup("game_menu_gridpane");
+public class GameViewFactoryFX implements GameViewFactory<Group> {
+
+    @Override
+    public GameView<Group> getMainMenu(List<Pair<EventHandler<ActionEvent>, String>> entries) {
+        class MainMenu extends AbstractGameViewFX {
+
+            private final GridPane gp;
+
+            public MainMenu() {
+                super(FxmlLayouts.MAIN_MENU);
+                this.gp = (GridPane) super.getRoot().lookup("game_menu_gridpane");
+                this.update();
+            }
 
             @Override
             public void update() {
                 gp.getChildren().clear();
-                entries.forEach(b -> gp.addRow(0, b));
+                entries.forEach(e -> {
+                    Button b = new Button(e.getValue());
+                    b.setOnAction(e.getKey());
+                    gp.addRow(0, b);
+                });
             }
-        };
+            
+        }
+        return new MainMenu();
     }
 
     @Override
     public GameView<Group> getGameField(Sprite character1, Sprite character2, List<Sprite> backgroundSprites) {
-        return new AbstractGameView(FxmlLayouts.GAME_FIELD) {
+        return new AbstractGameViewFX(FxmlLayouts.GAME_FIELD) {
             
             private final Canvas canvas = (Canvas) super.getRoot().lookup("game_field_canvas");
             private final GraphicsContext context = canvas.getGraphicsContext2D();
@@ -52,7 +70,7 @@ public class GameViewFactoryImpl implements GameViewFactory<Group> {
     }
 
     public GameView<Group> getCharacterChooser(final List<Pair<String, Image>> characters, Image choosen) {
-        class CharacterChoser extends AbstractGameView {
+        class CharacterChoser extends AbstractGameViewFX {
 
             private  List<Pair<String, Image>> list;
             private Image choiche;

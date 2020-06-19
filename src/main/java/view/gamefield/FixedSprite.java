@@ -3,7 +3,7 @@
  * background, the floor or the health indicator.
  */
 
-package view;
+package view.gamefield;
 
 import javafx.scene.image.Image;
 

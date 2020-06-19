@@ -2,7 +2,7 @@
  * Represents an image intended to be drawn on a screen in a specific position.
  */
 
-package view;
+package view.gamefield;
 
 import javafx.scene.image.Image;
 import javafx.util.Pair;

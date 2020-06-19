@@ -2,14 +2,14 @@
  * This abstract {@link GameView} uses JavaFX Group as the root.
  * The update method needs to be implemented differently for every view.
  */
-package view;
+package view.gameview;
 
 import java.io.IOException;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Group;
 
-public abstract class AbstractGameView implements GameView<Group> {
+public abstract class AbstractGameViewFX implements GameView<Group> {
 
     /**
      * all the layouts needed for the game
@@ -36,7 +36,7 @@ public abstract class AbstractGameView implements GameView<Group> {
 
     private final Group root;
 
-    public AbstractGameView(FxmlLayouts layout) {
+    public AbstractGameViewFX(FxmlLayouts layout) {
         this.root = layout.getRoot();
     }
 

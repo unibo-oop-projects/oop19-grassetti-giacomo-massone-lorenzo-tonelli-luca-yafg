@@ -1,7 +1,7 @@
 /**
  * This interface represents the base view of the game. 
  */
-package view;
+package view.gameview;
 
 public interface GameView<E> {
 
