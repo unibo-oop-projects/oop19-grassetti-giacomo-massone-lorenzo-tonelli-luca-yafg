@@ -3,10 +3,18 @@ package application;
 import model.Character;
 import model.Floor;
 import java.io.FileInputStream;
+<<<<<<< HEAD
 
+||||||| merged common ancestors
+=======
+
+
+
+>>>>>>> origin/refactor
 import controllers.animations.AnimatedImage;
 import controllers.attack.AttackController;
 import controllers.player_controller.PlayerController;
+import controllers.update.CharacterView;
 import controllers.update.Settings;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
@@ -17,6 +25,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
+
 
 /**
  * This class represent the Main class of the JavaFX-based application.
@@ -50,43 +59,48 @@ public final class Main extends Application {
         AnimatedImage animation2;
 
         // Set the background image
-        Image background = new Image(new FileInputStream("src/main/resources/background/desert/background.png"));
+        Image background = new Image(new FileInputStream("src/main/resources/background/forest/background.png"));
         
         // Management of the floor dimensions
-        Floor floor = new Floor("src/main/resources/background/desert/floor.png");
+        Floor floor = new Floor("src/main/resources/background/forest/floor.png");
         floor.setWidth(W);
         floor.setHeight(floor.getImage().getHeight());
         floor.setY(H-floor.getImage().getHeight());
 
         // Istantiate players
-        Character player1 = new Character("src/main/resources/characters/player0/idle/Idle_000.png", 0, W, 0,model.Floor.FLOOR_LINE, true,0);
+        Character player1 = new Character("src/main/resources/characters/player2/idle/Idle_000.png", 0, W, 0,model.Floor.FLOOR_LINE, true,2);
         player1.setX(SPAWN_DISTANCE);
         player1.setY(player1.getMaxY());
-        root.getChildren().add(player1.getBar().getBar().getHealthRectangle());
-        root.getChildren().add(player1.getBar().getBar().getFuryRectangle());
+        root.getChildren().add(player1.getBar().getProgressBar().getHealthRectangle());
+        root.getChildren().add(player1.getBar().getProgressBar().getFuryRectangle());
         player1.getBar().updateFury(0);
-        Character player2 = new Character("src/main/resources/characters/player1/idle/Idle_000.png", 0, W, 0, model.Floor.FLOOR_LINE, false,1);
+        Character player2 = new Character("src/main/resources/characters/player3/idle/Idle_000.png", 0, W, 0, model.Floor.FLOOR_LINE, false,3);
         player2.setX(W-SPAWN_DISTANCE);
         player2.setY(player2.getMaxY());
-        root.getChildren().add(player2.getBar().getBar().getHealthRectangle());
-        root.getChildren().add(player2.getBar().getBar().getFuryRectangle());
+        root.getChildren().add(player2.getBar().getProgressBar().getHealthRectangle());
+        root.getChildren().add(player2.getBar().getProgressBar().getFuryRectangle());
         player2.getBar().updateHealth(0);
         player2.getBar().updateFury(0);
         
+        animation1 = new AnimatedImage(player1, 2);
+        animation2 = new AnimatedImage(player2, 3);
         // Istantiate controllers for Characters and screen updater
-
-        Settings st1 = new Settings();
-        Settings st2 = new Settings();
-
+        
+        CharacterView cv1= new CharacterView(gc,animation1);
+        CharacterView cv2= new CharacterView(gc,animation2);
+        
+        Settings st1 = new Settings(cv1);
+        Settings st2 = new Settings(cv2);
+        
         AttackController atk1 = new AttackController(player1, player2, st1);
         PlayerController ctrl1 = new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K, KeyCode.J,KeyCode.C, atk1);
         ctrl1.register(scene);
-        animation1 = new AnimatedImage(player1, 0);
+        
         AttackController atk2 = new AttackController(player2, player1, st2);
         PlayerController ctrl2 = new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.L,KeyCode.Z, KeyCode.O, atk2);
         ctrl2.register(scene);
-        animation2 = new AnimatedImage(player2, 1);
-
+        
+       
         final long startNanoTime = System.nanoTime();
         System.out.println(System.nanoTime());
         
@@ -116,8 +130,8 @@ public final class Main extends Application {
                 // representation on screen
                 st1.updateCharacterPosition(player1, player2, elapsedSeconds);
                 st2.updateCharacterPosition(player2, player1, elapsedSeconds);
-                st1.drawPlayer(gc, animation1, t);
-                st2.drawPlayer(gc, animation2, t);
+                st1.drawPlayer(t,player1);
+                st2.drawPlayer(t,player2);
 
                 lastUpdate = currentNanoTime;
             }

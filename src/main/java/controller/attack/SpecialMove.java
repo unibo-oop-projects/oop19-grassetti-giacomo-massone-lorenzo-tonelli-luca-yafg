@@ -22,7 +22,6 @@ public class SpecialMove {
     public Service<Void> getService(int id) {
         switch(id) {
             case 0: 
-                System.out.println("WOOOOOO");
                 return new Service<Void>() {
                     @Override
                     protected Task<Void> createTask() {

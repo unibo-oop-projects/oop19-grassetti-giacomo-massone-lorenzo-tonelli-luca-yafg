@@ -4,6 +4,8 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
+
 import javafx.scene.image.Image;
 import model.Character;
 
@@ -48,17 +50,17 @@ public class AnimatedImage {
     
     /**
      * Gets the right attack state frame.
-     * @param index is the index of the correct frame
+     * @param index.get() is the index of the correct frame
      * @return the right attack frame
      */
-    public Image getLightAttackFrame(int index) {
+    public Image getLightAttackFrame(int id) {
         try {
-            if (index >= getLightAtkSize()) {
+            if (id >= getLightAtkSize()) {
                 this.player.setLightAttacking(false);
             } else {
                 this.player.setLightAttacking(true);
             }
-            return lightAtk.get(index);
+            return lightAtk.get(id);
         } catch (IndexOutOfBoundsException e) {}
         return null;
     }
