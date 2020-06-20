@@ -37,20 +37,16 @@ public class Character {
     private boolean specialAttack = false;
     private boolean furyFull = true;
     private boolean player1;
-    /**
-     * SIZE SCENE Double type values about the size of the scene where the character
-     * can move.
-     */
+    private final double imageWidth;
+    private final double imageHeight; 
 
-    private final double minX;
-    private final double maxX;
-    private final double minY;
-    private final double maxY;
+
 
     /**
      * MOVEMENT CONSTANTS [ already moved ]
      */
-    private double speed_jump = 3;
+    private double speed_jump = 6;
+    private final double def_speed_jump = 6;
     private double SPEED = 350; // pixels/second
     private final double def_speed = 350;
     private final int id;
@@ -64,21 +60,18 @@ public class Character {
      * @throws FileNotFoundException
      *                                   if path is not valid.
      */
-    public Character(String path, double minX, double maxX, double minY, double maxY, boolean player1,int id) throws FileNotFoundException {
+    public Character(String path, boolean player1,int id) throws FileNotFoundException {
         this.path = path.toString();
         this.sprite_image = new Image(new FileInputStream(this.path));
         this.sprite = new ImageView(this.sprite_image);
         this.id=id;
         this.player1=player1;
+        this.imageWidth=this.sprite_image.getWidth();
+        this.imageHeight=this.sprite_image.getHeight();
         
         // setting the fit height and width of the image view default
-        sprite.setFitHeight(400);
-        sprite.setFitWidth(200);
+
         
-        this.minX = minX;
-        this.maxX = maxX-(this.getWidth()/1.5);
-        this.minY = minY;
-        this.maxY = maxY-this.sprite_image.getHeight();
         // Setting the preserve ratio of the image view default
         sprite.setPreserveRatio(true);
 
@@ -179,13 +172,7 @@ public class Character {
      * @return value if it is a legal position, otherwise minValue or maxValue based
      *         on context.
      */
-    public double clamp(double value, double minValue, double maxValue) {
-        if (value < minValue)
-            return minValue;
-        if (value > maxValue)
-            return maxValue;
-        return value;
-    }
+   
 
     /** @return jump speed of the Character */
     public double getJumpSpeed() {
@@ -274,21 +261,7 @@ public class Character {
         this.up = up;
     }
 
-    public double getMinX() {
-        return this.minX;
-    }
 
-    public double getMaxX() {
-        return this.maxX;
-    }
-
-    public double getMinY() {
-        return this.minY;
-    }
-
-    public double getMaxY() {
-        return this.maxY;
-    }
 
     public final boolean getJumpStatement() {
         return this.jump;
@@ -328,5 +301,17 @@ public class Character {
 
     public boolean isPlayer1() {
         return player1;
+    }
+
+    public double getImageWidth() {
+        return imageWidth;
+    }
+
+    public double getImageHeight() {
+        return imageHeight;
+    }
+
+    public double getDef_speed_jump() {
+        return def_speed_jump;
     }
 }

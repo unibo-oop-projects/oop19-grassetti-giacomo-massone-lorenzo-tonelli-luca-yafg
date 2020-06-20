@@ -1,13 +1,12 @@
-
 /**
  * A class that represents an AttackController to manage the different types of attack
  * and make it simpler to call them
  * @author Lorenzo Massone
  * @author Luca Tonelli
  */
-package controllers.attack;
+package controller.attack;
 
-import controllers.update.Settings;
+import controller.Settings;
 import javafx.scene.paint.Color;
 import model.Character;
 
@@ -21,7 +20,7 @@ public class AttackController {
     private static Settings s;
     private Character c1;
     
-    public enum Attack {
+    public enum Type {
         Light, Strong, Special
     }
     
@@ -44,7 +43,7 @@ public class AttackController {
      * @param type is the type of attack that has to be called
      * @return the damage of the attack
      */
-    public int attack(Attack type) {
+    public int attack(Type type) {
         switch (type) {
         case Light:
             return this.la.hit();
@@ -53,7 +52,7 @@ public class AttackController {
         case Special:
             System.out.println("Fury: " + this.c1.getBar().getFuryCapacity());
             if(this.c1.getBar().getFuryCapacity() >= 100) {
-                System.out.println("SPECIAL MOVE");
+                System.out.println("Special: "+this.c1.getId());
                 this.sm.getService(c1.getId()).cancel();
                 this.sm.getService(c1.getId()).restart();
                 this.c1.getBar().resetFury();

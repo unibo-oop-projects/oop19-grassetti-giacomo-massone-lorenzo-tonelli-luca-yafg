@@ -1,21 +1,14 @@
+
 package application;
 
 import model.Character;
 import model.Floor;
 import java.io.FileInputStream;
-<<<<<<< HEAD
-
-||||||| merged common ancestors
-=======
-
-
-
->>>>>>> origin/refactor
-import controllers.animations.AnimatedImage;
-import controllers.attack.AttackController;
-import controllers.player_controller.PlayerController;
-import controllers.update.CharacterView;
-import controllers.update.Settings;
+import controller.animations.AnimatedImage;
+import controller.attack.AttackController;
+import controller.player_controller.PlayerController;
+import controller.CharacterView;
+import controller.Settings;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.scene.Group;
@@ -68,15 +61,15 @@ public final class Main extends Application {
         floor.setY(H-floor.getImage().getHeight());
 
         // Istantiate players
-        Character player1 = new Character("src/main/resources/characters/player2/idle/Idle_000.png", 0, W, 0,model.Floor.FLOOR_LINE, true,2);
+        Character player1 = new Character("src/main/resources/characters/player2/idle/Idle_000.png" ,true,2);
         player1.setX(SPAWN_DISTANCE);
-        player1.setY(player1.getMaxY());
+        player1.setY(Floor.FLOOR_LINE-player1.getImage().getHeight());
         root.getChildren().add(player1.getBar().getProgressBar().getHealthRectangle());
         root.getChildren().add(player1.getBar().getProgressBar().getFuryRectangle());
         player1.getBar().updateFury(0);
-        Character player2 = new Character("src/main/resources/characters/player3/idle/Idle_000.png", 0, W, 0, model.Floor.FLOOR_LINE, false,3);
+        Character player2 = new Character("src/main/resources/characters/player3/idle/Idle_000.png", false,3);
         player2.setX(W-SPAWN_DISTANCE);
-        player2.setY(player2.getMaxY());
+        player2.setY(Floor.FLOOR_LINE-player2.getImage().getHeight());
         root.getChildren().add(player2.getBar().getProgressBar().getHealthRectangle());
         root.getChildren().add(player2.getBar().getProgressBar().getFuryRectangle());
         player2.getBar().updateHealth(0);
@@ -89,8 +82,8 @@ public final class Main extends Application {
         CharacterView cv1= new CharacterView(gc,animation1);
         CharacterView cv2= new CharacterView(gc,animation2);
         
-        Settings st1 = new Settings(cv1);
-        Settings st2 = new Settings(cv2);
+        Settings st1 = new Settings(cv1,floor);
+        Settings st2 = new Settings(cv2,floor);
         
         AttackController atk1 = new AttackController(player1, player2, st1);
         PlayerController ctrl1 = new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K, KeyCode.J,KeyCode.C, atk1);
