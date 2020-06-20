@@ -1,7 +1,7 @@
 /**
  * This class represent the view of a character; is used to print the correct character frame 
  * according to the update method parameters 
- * @author Tonelli Luca
+ * @author Luca Tonelli
  */
 package controller;
 
@@ -39,7 +39,6 @@ public class CharacterView {
         int id=0;
         switch(move) {
             case Light:
-                
                 if(index.isPresent()) {
                     id=index.get();
                     frame=animation.getLightAttackFrame(id);
