@@ -1,4 +1,4 @@
-package controller.attack;
+package controllers.attack;
 
 import model.Character;
 

@@ -1,4 +1,4 @@
-package controller.attack;
+package controllers.attack;
 
 import javafx.scene.paint.Color;
 import model.Character;

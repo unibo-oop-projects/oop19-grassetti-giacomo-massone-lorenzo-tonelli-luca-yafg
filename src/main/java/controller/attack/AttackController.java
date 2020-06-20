@@ -5,9 +5,9 @@
  * @author Lorenzo Massone
  * @author Luca Tonelli
  */
-package controller.attack;
+package controllers.attack;
 
-import controller.update.Settings;
+import controllers.update.Settings;
 import javafx.scene.paint.Color;
 import model.Character;
 
