@@ -11,18 +11,20 @@ import java.util.Optional;
 import javafx.concurrent.Service;
 import javafx.concurrent.Task;
 import model.Character;
+import model.Floor;
 import model.Pair;
 
 public class Settings {
     private CharacterView view;
-
+    private final Floor floor;
     
     public static enum MoveSet {
         Light, Strong, Walk, Idle, Jump
     }
     
-    public Settings(CharacterView view) {
+    public Settings(CharacterView view, Floor floor) {
         this.view=view;
+        this.floor=floor;
 
     }
 
@@ -91,10 +93,10 @@ public class Settings {
         int horiz = 0;
         int vert = 0;
 
-        if (c1.getX() == c2.getX() && c1.getY() == c2.getY() && c1.getX() == c1.getMinX()) {
+        if (c1.getX() == c2.getX() && c1.getY() == c2.getY() && c1.getX() == 0) {
             c2.setX(c2.getX() + c2.getWidth() - Settings.COLLISION_BOUNDS);
         }
-        if (c1.getX() == c2.getX() && c1.getY() == c2.getY() && c1.getX() == c1.getMaxX()) {
+        if (c1.getX() == c2.getX() && c1.getY() == c2.getY() && c1.getX() == this.floor.getWidth()-(c1.getWidth()/1.5)) {
             c2.setX(c2.getX() - c2.getWidth() + Settings.COLLISION_BOUNDS);
         }
 
@@ -104,7 +106,7 @@ public class Settings {
         if (c1.isRight() && this.collisionsControlerRight(c1, c2))
             horiz = horiz + 3;
 
-        c1.setX(c1.clamp(c1.getX() + horiz * c1.getSpeed() * elapsedSeconds, c1.getMinX(), c1.getMaxX()));
+        c1.setX(this.clamp(c1.getX() + horiz * c1.getSpeed() * elapsedSeconds, 0 , this.floor.getWidth()-(c1.getWidth()/1.5)));
 
         if (c1.isUp() && !c1.getJumpStatement()) {
             c1.setJumpStatement(true);
@@ -113,15 +115,14 @@ public class Settings {
             vert -= c1.getJumpSpeed();// Move the player on the y-axis based on the strength of the jump.
             c1.setJumpSpeed(c1.getJumpSpeed() - 0.35);
         }
-        if (c1.getY() >= c1.getMaxY()) {
-            c1.setJumpSpeed(6);
+        if (c1.getY() >= Floor.FLOOR_LINE-c1.getImageHeight()) {
+            c1.setJumpSpeed(c1.getDef_speed_jump());
             c1.setJumpStatement(false);
-            c1.setY(c1.getMaxY());
+            c1.setY(Floor.FLOOR_LINE-c1.getImageHeight());
         }
-        if (c1.isDown())
-            vert = vert + 1;
+       
 
-        c1.setY(c1.clamp(c1.getY() + vert * c1.getSpeed() * elapsedSeconds, c1.getMinY(), c1.getMaxY()));
+        c1.setY(this.clamp(c1.getY() + vert * c1.getSpeed() * elapsedSeconds, 0, Floor.FLOOR_LINE-c1.getImageHeight()));
     }
 
     /**
@@ -215,6 +216,14 @@ public class Settings {
 
     public boolean determinateFirstCharacterPosition(final double x1, final double x2) {
         return (x1 > x2) ? false : true;
+    }
+    
+    public double clamp(double value, double minValue, double maxValue) {
+        if (value < minValue)
+            return minValue;
+        if (value > maxValue)
+            return maxValue;
+        return value;
     }
 
 }
