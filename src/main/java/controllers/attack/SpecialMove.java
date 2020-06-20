@@ -18,8 +18,6 @@ public class SpecialMove {
         
     }
 
-    
-    
     public Service<Void> getService(int id) {
         switch(id) {
             case 0: 
@@ -93,7 +91,7 @@ public class SpecialMove {
                     protected Task<Void> createTask() {
                         return new Task<Void>() {
                             protected Void call() throws Exception {
-                            ContactAttack robotHit = new ContactAttack(c1,c2,2);
+                            ContactAttack robotHit = new ContactAttack(c1,c2);
                             long t= System.currentTimeMillis();
                             long end = t+15000;
                             while(System.currentTimeMillis() < end) {
@@ -114,10 +112,5 @@ public class SpecialMove {
                 };
         }
         return null;
-            
-            
     }
-
-
-    
 }
