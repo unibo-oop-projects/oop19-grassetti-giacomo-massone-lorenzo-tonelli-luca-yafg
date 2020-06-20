@@ -5,7 +5,7 @@
  * @author Luca Tonelli
  * @version 1.1
  */
-package controllers.update;
+package controller;
 
 import java.util.Optional;
 import javafx.concurrent.Service;
