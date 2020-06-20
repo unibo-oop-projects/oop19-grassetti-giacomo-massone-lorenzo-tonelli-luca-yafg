@@ -44,7 +44,6 @@ public class CharacterView {
                     frame=animation.getLightAttackFrame(id);
                     
                 }
-                System.out.println(id);
                 break; 
             case Strong:
                 if(index.isPresent()) {

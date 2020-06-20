@@ -18,7 +18,6 @@ public class SpecialMove {
     public Service<Void> getService(int id) {
         switch (id) {
         case 0:
-            System.out.println("WOOOOOO");
             return new Service<Void>() {
                 @Override
                 protected Task<Void> createTask() {
@@ -88,11 +87,11 @@ public class SpecialMove {
                         protected Void call() throws Exception {
                             ContactAttack robotHit = new ContactAttack(c1, c2);
                             long t = System.currentTimeMillis();
-                            long end = t + 15000;
+                            long end = t + 10000;
                             while (System.currentTimeMillis() < end) {
                                 c2.getBar().updateHealth(robotHit.hit());
                                 try {
-                                    Thread.sleep(100);
+                                    Thread.sleep(170);
                                 } catch (InterruptedException interrupted) {
                                     if (isCancelled()) {
                                         updateMessage("Cancelled");
