@@ -42,14 +42,17 @@ public class CharacterView {
                 
                 if(index.isPresent()) {
                     id=index.get();
+                    frame=animation.getLightAttackFrame(id);
+                    
                 }
-                frame=animation.getLightAttackFrame(id);
+                System.out.println(id);
                 break; 
             case Strong:
                 if(index.isPresent()) {
                     id=index.get();
+                    frame=animation.getStrongAttackFrame(id);
                 }
-                frame=animation.getStrongAttackFrame(id);
+                
                 break;
             case Jump:
                 frame=animation.getJumpFrame(elapsedSeconds);

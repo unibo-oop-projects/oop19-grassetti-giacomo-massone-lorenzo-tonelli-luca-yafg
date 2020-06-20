@@ -148,7 +148,7 @@ public class Settings {
             if (this.lightAtkIndex >= view.getAnimationSize(MoveSet.Light) ) {
                 this.lightAtkIndex = 0;
                 player.setLightAttacking(false);
-                value=null;
+                value=MoveSet.Idle;
             }
         } else if (player.isStrongAttacking()) {
             index=Optional.of(strongAtkIndex);
@@ -160,7 +160,7 @@ public class Settings {
             if (this.strongAtkIndex >= view.getAnimationSize(MoveSet.Strong)) {
                 this.strongAtkIndex = 0;
                 player.setStrongAttacking(false);
-                value=null;
+                value=MoveSet.Idle;
             } 
         } else if (player.isUp()) {
             value=MoveSet.Jump;
