@@ -2,13 +2,10 @@ package controller.attack;
 
 import model.Character;
 
-public class CustomAttack extends AttackDecorator{
+public class ContactAttack extends AttackDecorator{
 
-    private int customDamage;
-    
-    public CustomAttack(Character c1, Character c2,int customDamage) {
-        super(c1,c2);
-        this.customDamage=customDamage;
+    public ContactAttack(Character c1, Character c2) {
+        super(c1, c2, Damage.CONTACT);
     }
     
     /**
@@ -18,7 +15,7 @@ public class CustomAttack extends AttackDecorator{
     @Override
     public int hit() {
         if (!AttackController.collisionsControlerRight(c1, c2) || !AttackController.collisionsControlerLeft(c1, c2)) {
-            return this.customDamage;
+            return this.damage;
         }
         return 0;
     }

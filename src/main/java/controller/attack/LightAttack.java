@@ -8,7 +8,7 @@ public class LightAttack extends AttackDecorator {
 	private int lightDamage = 5;
 	
 	public LightAttack(Character c1, Character c2) {
-	    super(c1,c2);
+	    super(c1,c2, Damage.LIGHT);
 	}
 	
 	/**

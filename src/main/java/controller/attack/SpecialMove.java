@@ -1,6 +1,7 @@
 package controller.attack;
 
 import model.Character;
+import controller.attack.AttackDecorator.Damage;
 import javafx.concurrent.Service;
 import javafx.concurrent.Task;
 
@@ -85,7 +86,7 @@ public class SpecialMove {
                 protected Task<Void> createTask() {
                     return new Task<Void>() {
                         protected Void call() throws Exception {
-                            CustomAttack robotHit = new CustomAttack(c1, c2, 2);
+                            ContactAttack robotHit = new ContactAttack(c1, c2);
                             long t = System.currentTimeMillis();
                             long end = t + 15000;
                             while (System.currentTimeMillis() < end) {
