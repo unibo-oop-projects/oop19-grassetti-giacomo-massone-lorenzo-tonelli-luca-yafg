@@ -5,9 +5,9 @@
  * @author Lorenzo Massone
  * @author Luca Tonelli
  */
-package controllers.attack;
+package controller.attack;
 
-import controllers.update.Settings;
+import controller.Settings;
 import model.Character;
 
 public class AttackController {

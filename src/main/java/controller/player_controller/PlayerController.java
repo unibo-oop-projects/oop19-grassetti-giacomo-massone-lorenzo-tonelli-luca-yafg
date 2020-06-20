@@ -1,13 +1,13 @@
 /**
  * A class representing the controller associated to each player currently present on screen
  * @author Lorenzo Massone
- * @version 1.0
+ * @version 2.0
  */
 
-package controllers.player_controller;
+package controller.player_controller;
 
-import controllers.attack.AttackController;
-import controllers.attack.AttackController.Attack;
+import controller.attack.AttackController;
+import controller.attack.AttackController.Attack;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;

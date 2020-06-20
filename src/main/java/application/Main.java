@@ -4,10 +4,10 @@ import model.Character;
 import model.Floor;
 import java.io.FileInputStream;
 
-import controllers.animations.AnimatedImage;
-import controllers.attack.AttackController;
-import controllers.player_controller.PlayerController;
-import controllers.update.Settings;
+import controller.Settings;
+import controller.animations.AnimatedImage;
+import controller.attack.AttackController;
+import controller.player_controller.PlayerController;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.scene.Group;

@@ -5,9 +5,9 @@
  * @author Luca Tonelli
  * @version 1.1
  */
-package controllers.update;
+package controller;
 
-import controllers.animations.AnimatedImage;
+import controller.animations.AnimatedImage;
 import javafx.concurrent.Service;
 import javafx.concurrent.Task;
 import javafx.scene.canvas.GraphicsContext;

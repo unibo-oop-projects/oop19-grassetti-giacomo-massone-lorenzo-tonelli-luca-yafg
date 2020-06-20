@@ -5,7 +5,6 @@
 package view;
 
 import javafx.scene.image.Image;
-import javafx.util.Pair;
 
 public class Sprite {
 
