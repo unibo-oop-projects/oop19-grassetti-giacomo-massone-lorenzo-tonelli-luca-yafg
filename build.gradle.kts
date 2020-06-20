@@ -18,7 +18,8 @@ val javaFXModules = listOf(
     "controls",
     "fxml",
     "swing",
-    "graphics"
+    "graphics",
+    "media"
 )
 // All required for OOP
 val supportedPlatforms = listOf("linux", "mac", "win")
@@ -37,6 +38,7 @@ dependencies {
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.5.2")
     // ini4j API
    	implementation("org.ini4j:ini4j:0.5.4")
+   	
     
 }
 

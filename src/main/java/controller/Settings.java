@@ -5,17 +5,28 @@
  * @author Luca Tonelli
  * @version 1.1
  */
-package controller;
+package controllers.update;
 
-import controller.animations.AnimatedImage;
+import java.util.Optional;
 import javafx.concurrent.Service;
 import javafx.concurrent.Task;
-import javafx.scene.canvas.GraphicsContext;
 import model.Character;
+import model.Pair;
 
 public class Settings {
+    private CharacterView view;
 
-    private final static int COLLISION_BOUNDS = 125;
+    
+    public static enum MoveSet {
+        Light, Strong, Walk, Idle, Jump
+    }
+    
+    public Settings(CharacterView view) {
+        this.view=view;
+
+    }
+
+    public final static int COLLISION_BOUNDS = 125;
 
     private int lightAtkIndex = 0;
     private int strongAtkIndex = 0;
@@ -117,75 +128,49 @@ public class Settings {
      * A method to draw the right frame according to the current action the player
      * is currently doing.
      * 
-     * @param gc
-     *                           is the GraphicsContext we are drawing in
-     * @param animation
-     *                           is the AnimatedImage associated with the player we
-     *                           have to move
-     * @param elapsedSeconds
-     *                           are the seconds elapsed since the first launch of
-     *                           the AnimationTimer
+     * @param elapsedSeconds seconds passed from last main cycle
+     * @param player 
      */
-    public void drawPlayer(GraphicsContext gc, AnimatedImage animation, double elapsedSeconds) {
-        Character player = animation.getPlayer();
+    public void drawPlayer(double elapsedSeconds,Character player) {
+       
         double x = player.getX();
         double y = player.getY();
-        
+        Optional<Integer> index =Optional.of(0);
+        MoveSet value=MoveSet.Idle;
         if (player.isLightAttacking() ) {
-            if (player.isOrientation()) {
-                gc.drawImage(animation.getLightAttackFrame(this.lightAtkIndex), x, y);
-            } else {
-                gc.drawImage(animation.getLightAttackFrame(this.lightAtkIndex), x + Settings.COLLISION_BOUNDS, y,
-                        -(animation.getLightAttackFrame(this.lightAtkIndex).getWidth()),
-                        animation.getLightAttackFrame(this.lightAtkIndex).getHeight());
-            }
+            index=Optional.of(lightAtkIndex);
+            value=MoveSet.Light;
             if(this.stopLightAtk) {
                 this.lightAtkIndex++;
                 this.waitLightAtkTime.restart();
             }
-            if (this.lightAtkIndex >= animation.getLightAtkSize() ) {
+            if (this.lightAtkIndex >= view.getAnimationSize(MoveSet.Light) ) {
                 this.lightAtkIndex = 0;
                 player.setLightAttacking(false);
+                value=null;
             }
         } else if (player.isStrongAttacking()) {
-            if (player.isOrientation()) {
-                gc.drawImage(animation.getStrongAttackFrame(this.strongAtkIndex), x, y);
-            } else {
-                gc.drawImage(animation.getStrongAttackFrame(this.strongAtkIndex), x + Settings.COLLISION_BOUNDS, y,
-                        -(animation.getStrongAttackFrame(this.strongAtkIndex).getWidth()),
-                        animation.getStrongAttackFrame(this.strongAtkIndex).getHeight());
-            }
+            index=Optional.of(strongAtkIndex);
+            value=MoveSet.Strong;
             if(this.stopStrongAtk) {
                 this.strongAtkIndex++;
                 this.waitStrongAtkTime.restart();
             }
-            if (this.strongAtkIndex >= animation.getStrongAtkSize()) {
+            if (this.strongAtkIndex >= view.getAnimationSize(MoveSet.Strong)) {
                 this.strongAtkIndex = 0;
                 player.setStrongAttacking(false);
+                value=null;
             } 
         } else if (player.isUp()) {
-            if (player.isOrientation()) {
-                gc.drawImage(animation.getJumpFrame(elapsedSeconds), x, y);
-            } else {
-                gc.drawImage(animation.getJumpFrame(elapsedSeconds), x + Settings.COLLISION_BOUNDS, y,
-                        -(animation.getJumpFrame(elapsedSeconds).getWidth()), animation.getJumpFrame(elapsedSeconds).getHeight());
-            }
-        } else if (player.isRight() && !player.getJumpStatement()) {
-            gc.drawImage(animation.getWalkingFrame(elapsedSeconds), x, y);
-        } else if (player.isLeft() && !player.getJumpStatement()) {
-            gc.drawImage(animation.getWalkingFrame(elapsedSeconds), x + Settings.COLLISION_BOUNDS, y,
-                    -(animation.getWalkingFrame(elapsedSeconds).getWidth()),
-                    animation.getWalkingFrame(elapsedSeconds).getHeight());
+            value=MoveSet.Jump;
+        } else if ((player.isRight() || player.isLeft()) && !player.getJumpStatement()) {
+            value=MoveSet.Walk;
         } else {
-            if (player.isOrientation()) {
-                gc.drawImage(animation.getIdleFrame(elapsedSeconds), x, y);
-            } else {
-                gc.drawImage(animation.getIdleFrame(elapsedSeconds), x + Settings.COLLISION_BOUNDS, y,
-                        -(animation.getIdleFrame(elapsedSeconds).getWidth()), animation.getIdleFrame(elapsedSeconds).getHeight());
-            }
+            value=MoveSet.Idle;
         }
+        view.update(value, new Pair <Double,Double> (x, y),player.isOrientation(),elapsedSeconds, index);
     }
-
+    
     public boolean collisionsControlerRight(final Character c1, final Character c2) {
         if (this.determinateFirstCharacterPosition(c1.getX(), c2.getX())) {
             if (c1.getX() + c1.getWidth() - Settings.COLLISION_BOUNDS > c2.getX() && c1.isRight()

@@ -46,7 +46,7 @@ public class Indicator{
         this.currentFuryCapacity = 0;
     }
     
-    public IndicatorView getBar() {
+    public IndicatorView getProgressBar() {
         return this.progressBar;
     }
     
@@ -64,5 +64,6 @@ public class Indicator{
             this.progressBar.getFuryRectangle().setWidth(this.currentFuryCapacity);
         }
     }
+    
 
 }

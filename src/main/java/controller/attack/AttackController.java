@@ -5,9 +5,10 @@
  * @author Lorenzo Massone
  * @author Luca Tonelli
  */
-package controller.attack;
+package controllers.attack;
 
-import controller.Settings;
+import controllers.update.Settings;
+import javafx.scene.paint.Color;
 import model.Character;
 
 public class AttackController {
@@ -57,6 +58,7 @@ public class AttackController {
                 this.sm.getService(c1.getId()).restart();
                 this.c1.getBar().resetFury();
                 this.c1.getBar().updateFury(0);
+                this.c1.getBar().getProgressBar().getFuryRectangle().setFill(Color.BLUE);
             }
         default:
             break;
