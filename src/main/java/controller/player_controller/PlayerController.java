@@ -7,7 +7,7 @@
 package controller.player_controller;
 
 import controller.attack.AttackController;
-import controller.attack.AttackController.Attack;
+import controller.attack.AttackController.Type;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -72,7 +72,7 @@ public class PlayerController {
                 this.updateLightAtkTimer();
                 if (canLightAtk()) {
                     player.setLightAttacking(true);
-                    this.atk.attack(Attack.Light);
+                    this.atk.attack(Type.Light);
                     System.out.println("Health: " + player.getBar().getHealthCapacity());
                     this.updateLightAtkTimer();
                 }
@@ -81,13 +81,13 @@ public class PlayerController {
                 this.updateStrongAtkTimer();
                 if (canStrongAtk()) {
                     player.setStrongAttacking(true);
-                    this.atk.attack(Attack.Strong);
+                    this.atk.attack(Type.Strong);
                     System.out.println("Health: " + player.getBar().getHealthCapacity());
                     this.updateStrongAtkTimer();
                 }
             }
             if (e.getCode() == this.specialMove) {
-                this.atk.attack(Attack.Special);
+                this.atk.attack(Type.Special);
             }
         });
 

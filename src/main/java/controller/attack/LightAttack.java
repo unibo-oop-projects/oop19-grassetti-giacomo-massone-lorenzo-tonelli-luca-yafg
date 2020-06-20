@@ -3,22 +3,16 @@ package controller.attack;
 import javafx.scene.paint.Color;
 import model.Character;
 
-public class LightAttack extends Attack {
+public class LightAttack extends AttackDecorator {
 
 	private int lightDamage = 5;
-	private Character c1;
-	private Character c2;
 	
 	public LightAttack(Character c1, Character c2) {
-	    this.c1 = c1;
-	    this.c2 = c2;
+	    super(c1,c2);
 	}
 	
 	/**
      * The way the collision is detected depends on the type of the attack
-     * @param s is the Settings class
-     * @param c1 is the Character attacking
-     * @param c2 is the other Character
      * @return 0 if the player doesn't manage to attack, else if returns the damage.
      */
 	@Override
