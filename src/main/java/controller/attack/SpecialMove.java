@@ -91,7 +91,7 @@ public class SpecialMove {
                             while (System.currentTimeMillis() < end) {
                                 c2.getBar().updateHealth(robotHit.hit());
                                 try {
-                                    Thread.sleep(170);
+                                    Thread.sleep(120);
                                 } catch (InterruptedException interrupted) {
                                     if (isCancelled()) {
                                         updateMessage("Cancelled");
