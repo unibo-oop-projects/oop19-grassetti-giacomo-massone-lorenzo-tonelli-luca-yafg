@@ -2,20 +2,16 @@ package application;
 
 import model.Character;
 import model.Floor;
+import model.character.CharacterView;
+import view.ViewFX;
+
 import java.io.FileInputStream;
-<<<<<<< HEAD
 
-||||||| merged common ancestors
-=======
-
-
-
->>>>>>> origin/refactor
-import controllers.animations.AnimatedImage;
-import controllers.attack.AttackController;
-import controllers.player_controller.PlayerController;
-import controllers.update.CharacterView;
-import controllers.update.Settings;
+import controller.MainMenuController;
+import controller.animations.AnimatedImage;
+import controller.attack.AttackController;
+import controller.player_controller.PlayerController;
+import controller.update.Settings;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.scene.Group;
@@ -43,17 +39,20 @@ public final class Main extends Application {
         MediaPlayer mediaPlayer = new MediaPlayer(sound);
         mediaPlayer.play();
         */
-        Group root = new Group();
-        Scene scene = new Scene(root);
-        stage.setScene(scene);
+        ViewFX view = new ViewFX(stage);
+        MainMenuController<Group> vController = new MainMenuController<>(view);
+//        stage.setScene(scene);
 
         // Managing canvas
-        Canvas canvas = new Canvas(W, H);
-        root.getChildren().add(canvas);
-
+//        Canvas canvas = new Canvas(W, H);
+//        root.getChildren().add(canvas);
+        
 
         // Initiate the classes necessary to animate our entities
-        GraphicsContext gc = canvas.getGraphicsContext2D();
+//        GraphicsContext gc = canvas.getGraphicsContext2D();
+
+        vController.getNextView();
+        stage.show();
 
         AnimatedImage animation1;
         AnimatedImage animation2;
@@ -67,7 +66,7 @@ public final class Main extends Application {
         floor.setHeight(floor.getImage().getHeight());
         floor.setY(H-floor.getImage().getHeight());
 
-        // Istantiate players
+        // Instantiate players
         Character player1 = new Character("src/main/resources/characters/player2/idle/Idle_000.png", 0, W, 0,model.Floor.FLOOR_LINE, true,2);
         player1.setX(SPAWN_DISTANCE);
         player1.setY(player1.getMaxY());
@@ -84,7 +83,7 @@ public final class Main extends Application {
         
         animation1 = new AnimatedImage(player1, 2);
         animation2 = new AnimatedImage(player2, 3);
-        // Istantiate controllers for Characters and screen updater
+        // Instantiate controllers for Characters and screen updater
         
         CharacterView cv1= new CharacterView(gc,animation1);
         CharacterView cv2= new CharacterView(gc,animation2);
@@ -136,18 +135,14 @@ public final class Main extends Application {
                 lastUpdate = currentNanoTime;
             }
         }.start();
-
-        stage.show();
     }
 
     /**
      * 
-     * @param args
-     *                 unused
+     * @param args  unused
      */
     public static void main(final String[] args) {
         launch();
     }
 
 }
-

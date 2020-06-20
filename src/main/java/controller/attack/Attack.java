@@ -4,7 +4,7 @@
  * @author Lorenzo Massone
  * @version 2.0
  */
-package controllers.attack;
+package controller.attack;
 
 public abstract class Attack {
 	

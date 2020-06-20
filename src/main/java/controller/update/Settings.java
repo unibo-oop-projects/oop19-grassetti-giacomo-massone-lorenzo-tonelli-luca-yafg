@@ -5,13 +5,14 @@
  * @author Luca Tonelli
  * @version 1.1
  */
-package controllers.update;
+package controller.update;
 
 import java.util.Optional;
 import javafx.concurrent.Service;
 import javafx.concurrent.Task;
 import model.Character;
 import model.Pair;
+import model.character.CharacterView;
 
 public class Settings {
     private CharacterView view;

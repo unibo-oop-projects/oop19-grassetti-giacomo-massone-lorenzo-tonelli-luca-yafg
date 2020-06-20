@@ -3,12 +3,12 @@
  * according to the update method parameters 
  * @author Tonelli Luca
  */
-package controllers.update;
+package controller.update;
 
 import java.util.Optional;
 
-import controllers.animations.AnimatedImage;
-import controllers.update.Settings.MoveSet;
+import controller.animations.AnimatedImage;
+import controller.update.Settings.MoveSet;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import model.Pair;

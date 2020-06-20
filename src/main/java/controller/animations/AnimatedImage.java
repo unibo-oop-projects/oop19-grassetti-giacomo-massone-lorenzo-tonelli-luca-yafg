@@ -1,4 +1,4 @@
-package controllers.animations;
+package controller.animations;
 
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;

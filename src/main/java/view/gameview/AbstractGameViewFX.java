@@ -11,37 +11,25 @@ import javafx.scene.Group;
 
 public abstract class AbstractGameViewFX implements GameView<Group> {
 
-    /**
-     * all the layouts needed for the game
-     */
-    public enum FxmlLayouts {
-        MAIN_MENU,
-        GAME_FIELD,
-        CHARACTER_CHOOSER;
-
-        public String toString() {
-            return "layouts/" + this.name().toLowerCase() + ".fxml";
-        }
-
-        public Group getRoot() {
-            try {
-                return FXMLLoader.load(ClassLoader.getSystemResource(this.toString()));
-            } catch (IOException e) {
-                System.out.println("problem ecountered with " + this.toString());
-                e.printStackTrace();
-                return null;
-            }
-        }
-    }
-
     private final Group root;
 
-    public AbstractGameViewFX(FxmlLayouts layout) {
-        this.root = layout.getRoot();
+    public AbstractGameViewFX(GameView.ViewLayouts layout) {
+        this.root = this.getGroup(layout);
     }
 
-    @Override
-    abstract public void update();
+    private String toString(ViewLayouts layout) {
+        return "layouts/" + layout.name().toLowerCase() + ".fxml";
+    }
+
+    private Group getGroup(ViewLayouts layout) {
+        try {
+            return FXMLLoader.load(ClassLoader.getSystemResource(this.toString(layout)));
+        } catch (IOException e) {
+            System.out.println("problem ecountered with " + this.toString());
+            e.printStackTrace();
+            return null;
+        }
+    }
 
     @Override
     public Group getRoot() {

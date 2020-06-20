@@ -5,8 +5,15 @@ package view.gameview;
 
 public interface GameView<E> {
 
-    void update();
-    
+    /**
+     * all the layouts needed for the game
+     */
+    enum ViewLayouts {
+        MAIN_MENU,
+        CHARACTER_CHOOSER,
+        GAME_FIELD;
+    }
+
     /**
      * @return the object containing all the graphical elements that need to be displayed (the root).
      */
