@@ -36,6 +36,7 @@ public class Indicator{
             return;
         }
         this.currentHealthCapacity += num; 
+        this.progressBar.getHealthRectangle().setWidth(this.currentHealthCapacity);
     }
     
     public void setFuryCapacity(int num) {

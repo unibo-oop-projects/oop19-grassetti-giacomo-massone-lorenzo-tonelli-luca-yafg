@@ -72,7 +72,10 @@ public class SpecialMove {
                         protected Void call() throws Exception {
 
                             int actual = c1.getBar().getHealthCapacity();
+                            System.out.println(actual);
+                            System.out.println((int) (actual * 1.7));
                             c1.getBar().increaseHealth((int) (actual * 1.7));
+                            System.out.println(c1.getBar().getHealthCapacity());
                             return null;
 
                         }
