@@ -5,6 +5,7 @@
  */
 package controller;
 
+import java.io.FileNotFoundException;
 import java.util.Optional;
 
 import controller.animations.AnimatedImage;
@@ -33,8 +34,9 @@ public class CharacterView {
      * @param orientation define if the frame orientation should be left or right 
      * @param elapsedSeconds the seconds passed from last main cycle
      * @param index if present represent the attack frame to print
+     * @throws FileNotFoundException 
      */
-    public void update(MoveSet move, final Pair<Double, Double> position,final boolean orientation,double elapsedSeconds, Optional <Integer> index) {
+    public void update(MoveSet move, final Pair<Double, Double> position,final boolean orientation,double elapsedSeconds, Optional <Integer> index) throws FileNotFoundException {
         Image frame = null;
         int id=0;
         switch(move) {
@@ -71,7 +73,7 @@ public class CharacterView {
      * @param position is the position of the image
      * @param orientation is the image orientation 
      */
-    public void printCharacter(Image frame, final Pair<Double,Double> position,final boolean orientation) {
+    public void printCharacter(Image frame, final Pair<Double,Double> position,final boolean orientation) throws FileNotFoundException{
         if(orientation) {     
             this.gc.drawImage(frame, position.getX(), position.getY());
         }else {

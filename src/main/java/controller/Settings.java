@@ -7,6 +7,7 @@
  */
 package controller;
 
+import java.io.FileNotFoundException;
 import java.util.Optional;
 import javafx.concurrent.Service;
 import javafx.concurrent.Task;
@@ -169,7 +170,9 @@ public class Settings {
         } else {
             value=MoveSet.Idle;
         }
-        view.update(value, new Pair <Double,Double> (x, y),player.isOrientation(),elapsedSeconds, index);
+        try {
+            view.update(value, new Pair <Double,Double> (x, y),player.isOrientation(),elapsedSeconds, index);
+        } catch (FileNotFoundException e) {}
     }
     
     public boolean collisionsControlerRight(final Character c1, final Character c2) {
