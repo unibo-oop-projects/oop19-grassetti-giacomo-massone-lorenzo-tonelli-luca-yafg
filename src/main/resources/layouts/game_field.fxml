@@ -54,7 +54,7 @@
       <children>
             <BorderPane prefHeight="375.0" prefWidth="640.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                <center>
-                  <Canvas fx:id="game_field_canvas" BorderPane.alignment="CENTER" />
+                  <Canvas fx:id="game_field_canvas" height="800.0" width="1280.0" BorderPane.alignment="CENTER" />
                </center>
             </BorderPane>
       </children>

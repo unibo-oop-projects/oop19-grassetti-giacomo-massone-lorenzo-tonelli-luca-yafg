@@ -2,16 +2,16 @@ package controllers.attack;
 
 import model.Character;
 
-public class PersonalizedAttack extends Attack{
+public class CustomAttack extends Attack{
 
-    private int personalizedDamage;
+    private int customDamage;
     private Character c1;
     private Character c2;
     
-    public PersonalizedAttack(Character c1, Character c2,int personalizedDamage) {
+    public CustomAttack(Character c1, Character c2,int customDamage) {
         this.c1 = c1;
         this.c2 = c2;
-        this.personalizedDamage=personalizedDamage;
+        this.customDamage=customDamage;
     }
     
     /**
@@ -25,7 +25,7 @@ public class PersonalizedAttack extends Attack{
     public int hit() {
         if (!AttackController.collisionsControlerRight(c1, c2) || !AttackController.collisionsControlerLeft(c1, c2)) {
             System.out.println("PERSONALIZED ATK \n");
-            return this.personalizedDamage;
+            return this.customDamage;
         }
         return 0;
     }

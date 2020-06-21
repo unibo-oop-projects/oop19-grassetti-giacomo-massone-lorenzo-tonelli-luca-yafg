@@ -1,15 +1,13 @@
 
 package model.character;
 
-import controllers.animations.AnimatedImage;
-import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import model.Character;
 
 public class CharacterView {
+    
     /*
-     * This class must later be moved in the view package accordingly to the needs of the MVC pattern
+     * This class must be deleted. Already been replaced by Sprite and FixedSprite.
      */
     private ImageView sprite;
     private Image spriteImage;
