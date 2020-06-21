@@ -36,10 +36,9 @@ dependencies {
     // JUnit API and testing engine
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.5.2")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.5.2")
+   
     // ini4j API
    	implementation("org.ini4j:ini4j:0.5.4")
-   	
-    
 }
 
 tasks.withType<Test> {

@@ -1,6 +1,17 @@
-.button {
-	-fx-font-size: 15.0;
-	-fx-max-width: infinity;
-	-fx-max-height: infinity;
-	-fx-vgrow-policy: always;
+.lateral_section Button {
+	-fx-alignment: center;
+	-fx-content-dysplay: top;
+	-fx-max-width: 1.7976931348623157E308;
+	-fx-text-alignment: center;
+	-fx-font-size: 18.0;
+}
+
+.lateral_section ImageView {
+	fitHeight: 100.0;
+	fitWidth: 100.0;
+	preserveRatio: true;
+}
+
+.bottom_section Button {
+	-fx-font-size: 18.0;
 }

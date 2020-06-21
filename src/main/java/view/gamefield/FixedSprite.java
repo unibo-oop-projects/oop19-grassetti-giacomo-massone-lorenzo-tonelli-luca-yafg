@@ -1,9 +1,10 @@
+
 /**
  * Represents {@link Sprite} objects that do not change their position during the course of the game like the
  * background, the floor or the health indicator.
  */
 
-package view;
+package view.gamefield;
 
 import javafx.scene.image.Image;
 

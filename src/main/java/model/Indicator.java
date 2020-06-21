@@ -1,7 +1,7 @@
 package model;
 
 import javafx.scene.paint.Color;
-import view.IndicatorView;
+import view.gamefield.IndicatorView;
 
 public class Indicator{
 
