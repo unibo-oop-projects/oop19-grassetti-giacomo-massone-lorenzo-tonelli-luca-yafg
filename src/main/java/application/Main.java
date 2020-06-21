@@ -1,8 +1,9 @@
-
 package application;
 
 import model.Character;
 import model.Floor;
+
+import java.io.File;
 import java.io.FileInputStream;
 import controllers.animations.AnimatedImage;
 import controllers.attack.AttackController;
@@ -16,6 +17,8 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
 import javafx.stage.Stage;
 
 /**
@@ -32,6 +35,10 @@ public final class Main extends Application {
         //this.indicator = new IndicatorView(200, 50, Color.RED);
 
         stage.setTitle("YAFG");
+        
+        Media sound = new Media(new File("C:\\Users\\giaco\\Desktop\\music.mp3").toURI().toString());
+        MediaPlayer mediaPlayer = new MediaPlayer(sound);
+        mediaPlayer.play();
         
         Group root = new Group();
         Scene scene = new Scene(root);
