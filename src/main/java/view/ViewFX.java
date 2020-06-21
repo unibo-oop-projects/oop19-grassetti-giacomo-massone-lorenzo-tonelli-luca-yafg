@@ -22,6 +22,7 @@ public class ViewFX implements View<Group> {
         if(this.scene == null) {
             scene = new Scene(gameview.getRoot());
             stage.setScene(scene);
+            stage.show();
         }
         else {
             scene.setRoot(gameview.getRoot());
