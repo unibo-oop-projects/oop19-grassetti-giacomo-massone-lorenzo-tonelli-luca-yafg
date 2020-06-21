@@ -1,4 +1,3 @@
-
 /**
  * This abstract {@link GameView} uses JavaFX Group as the root.
  * The update method needs to be implemented differently for every view.
@@ -36,5 +35,8 @@ public abstract class AbstractGameViewFX implements GameView<Group> {
     public Group getRoot() {
         return this.root;
     }
+
+    @Override
+    public void update() { }
     
 }

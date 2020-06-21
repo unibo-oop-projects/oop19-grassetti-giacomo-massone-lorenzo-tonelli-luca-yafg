@@ -1,4 +1,3 @@
-
 /**
  * This interface represent a factory which provides all the views needed for the game.
  */
@@ -9,7 +8,9 @@ import java.util.List;
 import javafx.beans.property.ObjectProperty;
 import javafx.collections.ObservableMap;
 import javafx.scene.image.Image;
+import javafx.scene.shape.Rectangle;
 import javafx.util.Pair;
+import view.gamefield.Sprite;
 //import view.gamefield.Sprite;
 import view.gameview.GameView;
 
@@ -29,7 +30,9 @@ public interface GameViewFactory<T> {
      * @param background   this List contains all the Sprite objects that will be displayed in the background.
      * @return a  GameView containing the game battlefield
      */
-//    public GameView<T> getGameField(Sprite character1, Sprite character2, final Sprite background, final Sprite floor);
+
+    public GameView<T> getGameField(int fieldHight, int fieldWidth, Sprite character1, Sprite character2, final
+            Sprite background, final Sprite floor, List<Rectangle> bars);
 
     /**
      * This view contains the menu where the players will choose their characters.
