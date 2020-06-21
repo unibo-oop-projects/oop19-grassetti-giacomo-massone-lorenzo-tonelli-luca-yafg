@@ -1,8 +1,8 @@
-package controllers.attack;
+package controller.attack;
 
 import model.Character;
 
-public class CustomAttack extends Attack{
+public class CustomAttack implements Attack {
 
     private int customDamage;
     private Character c1;

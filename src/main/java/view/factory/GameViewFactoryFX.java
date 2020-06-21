@@ -15,6 +15,7 @@ import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Rectangle;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.util.Pair;
@@ -22,7 +23,7 @@ import javafx.beans.property.ObjectProperty;
 import javafx.collections.MapChangeListener;
 import javafx.collections.ObservableMap;
 import javafx.event.*;
-
+import view.gamefield.Sprite;
 //import view.gamefield.Sprite;
 import view.gameview.AbstractGameViewFX;
 import view.gameview.GameView;
@@ -55,29 +56,31 @@ public class GameViewFactoryFX implements GameViewFactory<Group> {
         return new MainMenu();
     }
 
-//    @Override
-//    public GameView<Group> getGameField(Sprite character1, Sprite character2, final
-//            Sprite background, final Sprite floor) {
-//        
-//        class GameField extends AbstractGameViewFX {
-//            
-//            private final Canvas canvas = (Canvas) super.getRoot().lookup("game_field_canvas");
-//            private final GraphicsContext context = canvas.getGraphicsContext2D();
-//
-//            public GameField() {
-//                super(GameView.ViewLayouts.GAME_FIELD);
-//                
-//            }
-//
-//            private void drawField() {
-//                context.drawImage(background.getImage(), background.getX(), background.getY());
-//                context.drawImage(floor.getImage(), floor.getX(), floor.getY());
-//                context.drawImage(character1.getImage(), character1.getX(), character1.getY());
-//                context.drawImage(character2.getImage(), character2.getX(), character2.getY());
-//            }
-//        }
-//        return new GameField();
-//    }
+    //@Override
+    public GameView<Group> getGameField(int fieldHight, int fieldWidth, Sprite character1, Sprite character2, final
+            Sprite background, final Sprite floor, List<Rectangle> bars) {
+        
+        class GameField extends AbstractGameViewFX {
+            
+            private final Canvas canvas = (Canvas) super.getRoot().lookup("game_field_canvas");
+            private final GraphicsContext context = canvas.getGraphicsContext2D();
+
+            public GameField() {
+                super(GameView.ViewLayouts.GAME_FIELD);
+                canvas.setHeight(fieldHight);
+                canvas.setWidth(fieldWidth);
+                this.getRoot().getChildren().addAll(bars);
+            }
+
+            public void update() {
+                context.drawImage(background.getImage(), background.getX(), background.getY());
+                context.drawImage(floor.getImage(), floor.getX(), floor.getY());
+                context.drawImage(character1.getImage(), character1.getX(), character1.getY());
+                context.drawImage(character2.getImage(), character2.getX(), character2.getY());
+            }
+        }
+        return new GameField();
+    }
 
     @Override
     public GameView<Group> getCharacterChooser(final List<Pair<String, Image>>  characters, ObjectProperty<Integer> chosen) {

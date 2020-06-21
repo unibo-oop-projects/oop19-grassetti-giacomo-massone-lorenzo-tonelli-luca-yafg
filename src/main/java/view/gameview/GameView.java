@@ -18,4 +18,6 @@ public interface GameView<E> {
      * @return the object containing all the graphical elements that need to be displayed (the root).
      */
     E getRoot();
+
+    void update();
 }

@@ -35,5 +35,8 @@ public abstract class AbstractGameViewFX implements GameView<Group> {
     public Group getRoot() {
         return this.root;
     }
+
+    @Override
+    public void update() { }
     
 }
