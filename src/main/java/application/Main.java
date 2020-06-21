@@ -1,4 +1,3 @@
-
 package application;
 
 import model.Character;
@@ -30,74 +29,19 @@ public final class Main extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 
-        stage.setTitle("YAFG");
-        /*
-        Media sound = new Media(new File("C:\\Users\\giaco\\Desktop\\music.mp3").toURI().toString());
-        MediaPlayer mediaPlayer = new MediaPlayer(sound);
-        mediaPlayer.play();
-        */
-        Group root = new Group();
-        Scene scene = new Scene(root);
-        stage.setScene(scene);
-
-        // Managing canvas
-        Canvas canvas = new Canvas(W, H);
-        root.getChildren().add(canvas);
-
-
-        // Initiate the classes necessary to animate our entities
-        GraphicsContext gc = canvas.getGraphicsContext2D();
-
-        AnimatedImage animation1;
-        AnimatedImage animation2;
-
-        // Set the background image
-        Image background = new Image(new FileInputStream("src/main/resources/background/forest/background.png"));
-        
-        // Management of the floor dimensions
-        Floor floor = new Floor("src/main/resources/background/forest/floor.png");
-        floor.setWidth(W);
-        floor.setHeight(floor.getImage().getHeight());
-        floor.setY(H-floor.getImage().getHeight());
-
-        // Istantiate players
-        Character player1 = new Character("src/main/resources/characters/player2/idle/Idle_000.png" ,true,2);
-        player1.setX(SPAWN_DISTANCE);
-        player1.setY(Floor.FLOOR_LINE-player1.getImage().getHeight());
-        root.getChildren().add(player1.getBar().getProgressBar().getHealthRectangle());
-        root.getChildren().add(player1.getBar().getProgressBar().getFuryRectangle());
-        player1.getBar().updateFury(0);
-        Character player2 = new Character("src/main/resources/characters/player3/idle/Idle_000.png", false,3);
-        player2.setX(W-SPAWN_DISTANCE);
-        player2.setY(Floor.FLOOR_LINE-player2.getImage().getHeight());
-        root.getChildren().add(player2.getBar().getProgressBar().getHealthRectangle());
-        root.getChildren().add(player2.getBar().getProgressBar().getFuryRectangle());
-        player2.getBar().updateHealth(0);
-        player2.getBar().updateFury(0);
-        
-        animation1 = new AnimatedImage(player1, 2);
-        animation2 = new AnimatedImage(player2, 3);
-        // Istantiate controllers for Characters and screen updater
-        
-        CharacterView cv1= new CharacterView(gc,animation1);
-        CharacterView cv2= new CharacterView(gc,animation2);
-        
-        Settings st1 = new Settings(cv1,floor);
-        Settings st2 = new Settings(cv2,floor);
-        
-        AttackController atk1 = new AttackController(player1, player2, st1);
-        PlayerController ctrl1 = new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K, KeyCode.J,KeyCode.C, atk1);
-        ctrl1.register(scene);
-        
-        AttackController atk2 = new AttackController(player2, player1, st2);
-        PlayerController ctrl2 = new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.L,KeyCode.Z, KeyCode.O, atk2);
-        ctrl2.register(scene);
-        
-       
-        final long startNanoTime = System.nanoTime();
-        System.out.println(System.nanoTime());
-        
-        
+        Game actualGame=GameBuilder.newBuilder(stage)
+                .background("src/main/resources/background/graveyard/background.png")
+                .floor("src/main/resources/background/graveyard/floor.png")
+                .characters(1,2)
+                .build();
+        long startNanoTime=actualGame.getStartNanoTime();
+        GraphicsContext gc=actualGame.getGc();
+        Image background=actualGame.getBackground();
+        Character player1=actualGame.getPlayer1();
+        Character player2=actualGame.getPlayer2();
+        Settings st1=actualGame.getSt1();
+        Settings st2=actualGame.getSt2();
+        Floor floor=actualGame.getFloor();
         new AnimationTimer() {
             
             private long lastUpdate = 0;
@@ -130,7 +74,7 @@ public final class Main extends Application {
             }
         }.start();
 
-        stage.show();
+        actualGame.getStage().show();
     }
 
     /**
