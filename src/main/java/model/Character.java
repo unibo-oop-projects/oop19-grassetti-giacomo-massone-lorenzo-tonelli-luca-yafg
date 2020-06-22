@@ -17,8 +17,7 @@ import javafx.scene.image.ImageView;
 
 public class Character {
 
-    private Indicator health;
-    private Indicator fury;
+    private Indicator bar;
     private String path;
     private Image sprite_image;
     private ImageView sprite;
@@ -31,28 +30,27 @@ public class Character {
     private boolean down;
     private boolean left;
     private boolean right;
-    private boolean attacking;
+    private boolean lightAttacking;
+    private boolean strongAttacking;
     private boolean jump = false;
 
     private boolean specialAttack = false;
     private boolean furyFull = true;
+    private boolean player1;
+    private final double imageWidth;
+    private final double imageHeight; 
 
-    /**
-     * SIZE SCENE Double type values about the size of the scene where the character
-     * can move.
-     */
 
-    private final double minX;
-    private final double maxX;
-    private final double minY;
-    private final double maxY;
 
     /**
      * MOVEMENT CONSTANTS [ already moved ]
      */
-    private double speed_jump = 3;
+    private double speed_jump = 6;
+    private final double def_speed_jump = 6;
     private double SPEED = 350; // pixels/second
-
+    private final double def_speed = 350;
+    private final int id;
+    
     /**
      * Constructor Set position (x,y), height and width.
      * 
@@ -62,24 +60,18 @@ public class Character {
      * @throws FileNotFoundException
      *                                   if path is not valid.
      */
-    public Character(String path, double minX, double maxX, double minY, double maxY) throws FileNotFoundException {
+    public Character(String path, boolean player1,int id) throws FileNotFoundException {
         this.path = path.toString();
         this.sprite_image = new Image(new FileInputStream(this.path));
         this.sprite = new ImageView(this.sprite_image);
-
-        this.minX = minX;
-        this.maxX = maxX;
-        this.minY = minY;
-        this.maxY = maxY;
-
-        // Setting the position of the image default
-        sprite.setX(0);
-        sprite.setY(475);
-
+        this.id=id;
+        this.player1=player1;
+        this.imageWidth=this.sprite_image.getWidth();
+        this.imageHeight=this.sprite_image.getHeight();
+        
         // setting the fit height and width of the image view default
-        sprite.setFitHeight(400);
-        sprite.setFitWidth(200);
 
+        
         // Setting the preserve ratio of the image view default
         sprite.setPreserveRatio(true);
 
@@ -90,18 +82,21 @@ public class Character {
         // Setting the preserve ratio of the image view default
         sprite.setPreserveRatio(true);
 
-        this.health = new Indicator(100);
+        this.bar = new Indicator(100,player1);
+        
+        if(!player1)
+            this.orientation=false;
     }
 
     // CHARACTER VISUALIZATION
 
-    public Indicator getHealt() {
-        return this.health;
+    public Indicator getBar() {
+        return this.bar;
     }
 
-    public Indicator getFury() {
+    /*public Indicator getFury() {
         return this.fury;
-    }
+    /*
 
     /** @return the ImageView related to the path */
     public ImageView getImageView() {
@@ -177,13 +172,7 @@ public class Character {
      * @return value if it is a legal position, otherwise minValue or maxValue based
      *         on context.
      */
-    public double clamp(double value, double minValue, double maxValue) {
-        if (value < minValue)
-            return minValue;
-        if (value > maxValue)
-            return maxValue;
-        return value;
-    }
+   
 
     /** @return jump speed of the Character */
     public double getJumpSpeed() {
@@ -198,6 +187,10 @@ public class Character {
     /** @return the speed of the Character */
     public synchronized double getSpeed() {
         return this.SPEED;
+    }
+    
+    public synchronized double getDefaultSpeed() {
+        return this.def_speed;
     }
 
     /**
@@ -248,33 +241,27 @@ public class Character {
         this.right = right;
     }
 
-    public final boolean isAttacking() {
-        return attacking;
+    public final boolean isLightAttacking() {
+        return lightAttacking;
     }
 
-    public final void setAttacking(boolean attack) {
-        this.attacking = attack;
+    public final void setLightAttacking(boolean attack) {
+        this.lightAttacking = attack;
+    }
+    
+    public final boolean isStrongAttacking() {
+        return strongAttacking;
     }
 
+    public final void setStrongAttacking(boolean attack) {
+        this.strongAttacking = attack;
+    }
+    
     public final void setJumping(boolean up) {
         this.up = up;
     }
 
-    public double getMinX() {
-        return this.minX;
-    }
 
-    public double getMaxX() {
-        return this.maxX;
-    }
-
-    public double getMinY() {
-        return this.minY;
-    }
-
-    public double getMaxY() {
-        return this.maxY;
-    }
 
     public final boolean getJumpStatement() {
         return this.jump;
@@ -308,4 +295,23 @@ public class Character {
         this.orientation = orientation;
     }
 
+    public int getId() {
+        return this.id;
+    }
+
+    public boolean isPlayer1() {
+        return player1;
+    }
+
+    public double getImageWidth() {
+        return imageWidth;
+    }
+
+    public double getImageHeight() {
+        return imageHeight;
+    }
+
+    public double getDef_speed_jump() {
+        return def_speed_jump;
+    }
 }
