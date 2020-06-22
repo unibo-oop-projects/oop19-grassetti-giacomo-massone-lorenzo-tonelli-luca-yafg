@@ -14,6 +14,7 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import model.MediaSound.Sounds;
 
 public class Character {
 
@@ -260,8 +261,6 @@ public class Character {
     public final void setJumping(boolean up) {
         this.up = up;
     }
-
-
 
     public final boolean getJumpStatement() {
         return this.jump;

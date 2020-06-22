@@ -2,6 +2,8 @@ package application;
 
 import model.Character;
 import model.Floor;
+import model.MediaSound;
+import model.MediaSound.Sounds;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -18,8 +20,6 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
 import javafx.stage.Stage;
 
 
@@ -35,9 +35,9 @@ public final class Main extends Application {
 
         stage.setTitle("YAFG");
         
-        Media sound = new Media(new File("C:\\Users\\giaco\\Desktop\\music.mp3").toURI().toString());
-        MediaPlayer mediaPlayer = new MediaPlayer(sound);
-        mediaPlayer.play();
+        //MediaSound.Sounds.MUSIC_FIGHT.getMediaPath(Sounds.MUSIC_FIGHT).play();
+        MediaSound.Sounds.MUSIC_FIGHT.playMedia(Sounds.MUSIC_FIGHT);
+        
         
         Group root = new Group();
         Scene scene = new Scene(root);
