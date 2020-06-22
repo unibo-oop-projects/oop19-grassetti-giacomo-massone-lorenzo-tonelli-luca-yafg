@@ -51,7 +51,7 @@ public class MainController {
                     actual.getSt2().updateCharacterPosition(actual.getPlayer2(), actual.getPlayer1(), elapsedSeconds);
                     actual.getSt1().drawPlayer(t,actual.getPlayer1());
                     actual.getSt2().drawPlayer(t,actual.getPlayer2());
-    
+                    
                     lastUpdate = currentNanoTime;
                 }
             };

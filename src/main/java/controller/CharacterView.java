@@ -5,6 +5,8 @@
  */
 package controller;
 
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Optional;
 
 import controller.animations.AnimatedImage;
@@ -33,10 +35,12 @@ public class CharacterView {
      * @param orientation define if the frame orientation should be left or right 
      * @param elapsedSeconds the seconds passed from last main cycle
      * @param index if present represent the attack frame to print
+     * @return 
      */
-    public void update(MoveSet move, final Pair<Double, Double> position,final boolean orientation,double elapsedSeconds, Optional <Integer> index) {
+    public List<Double> update(MoveSet move, final Pair<Double, Double> position,final boolean orientation,double elapsedSeconds, Optional <Integer> index) {
         Image frame = null;
         int id=0;
+        List <Double> li= new LinkedList<>();
         switch(move) {
             case Light:
                 if(index.isPresent()) {
@@ -62,7 +66,10 @@ public class CharacterView {
                 frame=animation.getIdleFrame(elapsedSeconds);
                 break;
         }
+        li.add(frame.getHeight());
+        li.add(frame.getWidth());
         this.printCharacter(frame, position, orientation);
+        return li;
     }
     
     /**

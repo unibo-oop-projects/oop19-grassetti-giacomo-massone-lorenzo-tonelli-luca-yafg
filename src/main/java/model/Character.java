@@ -37,8 +37,8 @@ public class Character {
     private boolean specialAttack = false;
     private boolean furyFull = true;
     private boolean player1;
-    private final double imageWidth;
-    private final double imageHeight; 
+    private double imageWidth;
+    private double imageHeight; 
 
 
 
@@ -321,4 +321,12 @@ public class Character {
     public double getDef_speed_jump() {
         return def_speed_jump;
     }
+    public void setImageWidth(double imageWidth) {
+        this.imageWidth = imageWidth;
+    }
+
+    public void setImageHeight(double imageHeight) {
+        this.imageHeight = imageHeight;
+    }
+
 }

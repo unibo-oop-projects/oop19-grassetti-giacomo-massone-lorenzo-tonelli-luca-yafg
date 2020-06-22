@@ -7,6 +7,8 @@
  */
 package controller;
 
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Optional;
 import javafx.concurrent.Service;
 import javafx.concurrent.Task;
@@ -111,6 +113,7 @@ public class Settings {
         if (c1.isUp() && !c1.getJumpStatement()) {
             c1.setJumpStatement(true);
         }
+        
         if (c1.getJumpStatement()) {
             vert -= c1.getJumpSpeed();// Move the player on the y-axis based on the strength of the jump.
             c1.setJumpSpeed(c1.getJumpSpeed() - 0.35);
@@ -121,8 +124,11 @@ public class Settings {
             c1.setY(Floor.FLOOR_LINE-c1.getImageHeight());
         }
        
-
+        if(!c1.isUp() && !c1.getJumpStatement() && c1.getY() <= Floor.FLOOR_LINE-c1.getImageHeight())
+            c1.setY(Floor.FLOOR_LINE-c1.getImageHeight());
+        
         c1.setY(this.clamp(c1.getY() + vert * c1.getSpeed() * elapsedSeconds, 0, Floor.FLOOR_LINE-c1.getImageHeight()));
+       
     }
 
     /**
@@ -133,7 +139,7 @@ public class Settings {
      * @param player 
      */
     public void drawPlayer(double elapsedSeconds,Character player) {
-       
+        List <Double> li= new LinkedList<>();
         double x = player.getX();
         double y = player.getY();
         Optional<Integer> index =Optional.of(0);
@@ -169,7 +175,9 @@ public class Settings {
         } else {
             value=MoveSet.Idle;
         }
-        view.update(value, new Pair <Double,Double> (x, y),player.isOrientation(),elapsedSeconds, index);
+        li=view.update(value, new Pair <Double,Double> (x, y),player.isOrientation(),elapsedSeconds, index);
+        player.setImageHeight(li.get(0));
+        player.setImageWidth(li.get(1));
     }
     
     public boolean collisionsControlerRight(final Character c1, final Character c2) {
