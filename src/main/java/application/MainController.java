@@ -1,21 +1,23 @@
 package application;
 
+
+import java.util.List;
 import java.util.Optional;
 
 import javafx.animation.AnimationTimer;
 import javafx.stage.Stage;
 
 public class MainController {
-    private Optional<Game> actualGame;
-    public MainController(final int id1, final int id2, String pathBackground, String pathFloor, Stage stage) {
-        this.createNewGame(id1, id2, pathBackground, pathFloor, stage);
+    private Optional<Game> actualGame=Optional.empty();
+    public MainController(final List <Integer> li, String background, Stage stage) {
+        this.createNewGame(li, background, stage);
     }
     
-    private void createNewGame(final int id1, final int id2, String pathBackground, String pathFloor, Stage stage) {
-        this.actualGame=Optional.of(GameBuilder.newBuilder(stage)
-                                               .background(pathBackground)
-                                               .floor(pathFloor)
-                                               .characters(id1,id2)
+    private void createNewGame(final List <Integer> li, String background, Stage stage) {
+        this.actualGame=Optional.ofNullable(GameBuilder.newBuilder(stage)
+                                               .background(background)
+                                               .floor(background)
+                                               .characters(li)
                                                .build());
     }
     
@@ -55,5 +57,9 @@ public class MainController {
             };
         }
         return null;
+    }
+    
+    public void update() {
+        
     }
 }

@@ -40,7 +40,7 @@ public class SpecialMove {
                     };
                 }
             };
-        case 1:
+        case 2:
             return new Service<Void>() {
                 @Override
                 protected Task<Void> createTask() {
@@ -64,7 +64,7 @@ public class SpecialMove {
                     };
                 }
             };
-        case 2:
+        case 1:
             return new Service<Void>() {
                 @Override
                 protected Task<Void> createTask() {

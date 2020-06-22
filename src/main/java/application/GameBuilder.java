@@ -2,19 +2,13 @@ package application;
 
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
+import java.util.List;
 
-import controller.CharacterView;
-import controller.Settings;
-import controller.animations.AnimatedImage;
-import controller.attack.AttackController;
-import controller.player_controller.PlayerController;
-import javafx.animation.AnimationTimer;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import model.Character;
 import model.Floor;
@@ -33,7 +27,7 @@ public final class GameBuilder {
     private Character player1=null;
     private Character player2=null;
     private long startNanoTime=0;
-
+    private boolean integrity=true;
     
     
     public GameBuilder(Stage stage) {
@@ -56,48 +50,58 @@ public final class GameBuilder {
     
     public GameBuilder background(String path) {
         try {
-            this.background = new Image(new FileInputStream(path));
+            this.background = new Image(new FileInputStream("src/main/resources/background/"+path+"/background.png"));
         }catch(FileNotFoundException e){
-
+            this.integrity=false;
         }catch(NullPointerException e){
-            
+            this.integrity=false;
         }
         return this;
     }
     
     public GameBuilder floor(String path) {
         try {
-            this.floor=new Floor(path);
+            this.floor=new Floor("src/main/resources/background/"+path+"/floor.png");
             this.floor.setWidth(W);
             this.floor.setHeight(floor.getImage().getHeight());
             this.floor.setY(H-floor.getImage().getHeight());
         } catch (FileNotFoundException e) {
             // TODO Auto-generated catch block
+            this.integrity=false;
             e.printStackTrace();
+        }catch(NullPointerException e){
+            this.integrity=false;
         }
         return this;
     }
     
-    public GameBuilder characters(final int id1, final int id2) {
+    public GameBuilder characters(final List <Integer> li) {
+        int index=0;
         try {
-            this.player1 = new Character("src/main/resources/characters/player2/idle/Idle_00"+id1+".png" ,true,id1);
+           
+            this.player1 = new Character("src/main/resources/characters/player"+li.get(index)+"/idle/Idle_000.png" ,true,li.get(index));
             this.player1.setX(SPAWN_DISTANCE);
-            this.player1.setY(Floor.FLOOR_LINE-this.player1.getImage().getHeight());
+            this.player1.setY(Floor.FLOOR_LINE-this.player1.getImageHeight());
             root.getChildren().add(this.player1.getBar().getProgressBar().getHealthRectangle());
             root.getChildren().add(this.player1.getBar().getProgressBar().getFuryRectangle());
             this.player1.getBar().updateFury(0);
             
-            this.player2 = new Character("src/main/resources/characters/player2/idle/Idle_00"+id2+".png" ,false,id2);
+            index ++;
+            
+            this.player2 = new Character("src/main/resources/characters/player"+li.get(index)+"/idle/Idle_000.png" ,false,li.get(index));
             this.player2.setX(W-SPAWN_DISTANCE);
-            this.player2.setY(Floor.FLOOR_LINE-this.player2.getImage().getHeight());
+            this.player2.setY(Floor.FLOOR_LINE-this.player2.getImageHeight());
             root.getChildren().add(this.player2.getBar().getProgressBar().getHealthRectangle());
             root.getChildren().add(this.player2.getBar().getProgressBar().getFuryRectangle());
             this.player2.getBar().updateFury(0);
             
             
         } catch (FileNotFoundException e) {
-            // TODO Auto-generated catch block
+            
             e.printStackTrace();
+            this.integrity=false;
+        }catch(NullPointerException e){
+            this.integrity=false;
         }
         
         return this;
@@ -115,8 +119,10 @@ public final class GameBuilder {
     
     
     public Game build() {
-
-        return new Game(stage,root,scene,canvas,gc,background,floor,player1,player2,startNanoTime);
+        if(this.integrity) {
+            return new Game(stage,root,scene,canvas,gc,background,floor,player1,player2,startNanoTime);
+        }
+        return null;
     }
     
 }

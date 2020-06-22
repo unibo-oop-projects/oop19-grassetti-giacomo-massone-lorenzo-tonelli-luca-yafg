@@ -57,29 +57,25 @@ public class GameViewFactoryFX implements GameViewFactory<Group> {
     }
 
     //@Override
-    public GameView<Group> getGameField(int fieldHight, int fieldWidth, Sprite character1, Sprite character2, final
-            Sprite background, final Sprite floor, List<Rectangle> bars) {
+    public GameView<Group> getGameField(Canvas canvas) {
         
-        class GameField extends AbstractGameViewFX {
-            
-            private final Canvas canvas = (Canvas) super.getRoot().lookup("game_field_canvas");
-            private final GraphicsContext context = canvas.getGraphicsContext2D();
+       Group group=new Group();
+       group.getChildren().add(canvas);
+       return new GameView<Group> () {
 
-            public GameField() {
-                super(GameView.ViewLayouts.GAME_FIELD);
-                canvas.setHeight(fieldHight);
-                canvas.setWidth(fieldWidth);
-                this.getRoot().getChildren().addAll(bars);
-            }
-
-            public void update() {
-                context.drawImage(background.getImage(), background.getX(), background.getY());
-                context.drawImage(floor.getImage(), floor.getX(), floor.getY());
-                context.drawImage(character1.getImage(), character1.getX(), character1.getY());
-                context.drawImage(character2.getImage(), character2.getX(), character2.getY());
-            }
+        @Override
+        public Group getRoot() {
+            return group;
+         
         }
-        return new GameField();
+
+        @Override
+        public void update() {
+            
+            
+        }
+           
+       };
     }
 
     @Override

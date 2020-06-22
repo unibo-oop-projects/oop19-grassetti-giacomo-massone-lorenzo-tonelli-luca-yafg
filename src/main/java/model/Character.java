@@ -62,8 +62,16 @@ public class Character {
      */
     public Character(String path, boolean player1,int id) throws FileNotFoundException {
         this.path = path.toString();
-        this.sprite_image = new Image(new FileInputStream(this.path));
-        this.sprite = new ImageView(this.sprite_image);
+        try {
+            this.sprite_image = new Image(new FileInputStream(this.path));
+            this.sprite = new ImageView(this.sprite_image);
+        } catch (FileNotFoundException e) {
+            // TODO Auto-generated catch block
+
+        }catch(NullPointerException e){
+           
+        }
+        
         this.id=id;
         this.player1=player1;
         this.imageWidth=this.sprite_image.getWidth();
@@ -72,8 +80,7 @@ public class Character {
         // setting the fit height and width of the image view default
 
         
-        // Setting the preserve ratio of the image view default
-        sprite.setPreserveRatio(true);
+       
 
         // setting the fit height and width of the image view default
         sprite.setFitHeight(400);

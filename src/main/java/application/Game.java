@@ -23,22 +23,6 @@ public class Game {
     private Scene scene;
     private Canvas canvas;
     private GraphicsContext gc;
-    public Stage getStage() {
-        return stage;
-    }
-
-    public Image getBackground() {
-        return background;
-    }
-
-    public Floor getFloor() {
-        return floor;
-    }
-
-    public GraphicsContext getGc() {
-        return gc;
-    }
-
     private AnimatedImage animation1;
     private AnimatedImage animation2;
     private final Image background;
@@ -80,6 +64,9 @@ public class Game {
             this.animation1 = new AnimatedImage(this.player1, this.player1.getId());
             this.animation2 = new AnimatedImage(this.player2, this.player2.getId());
         } catch (FileNotFoundException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }catch (NullPointerException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
         }
@@ -128,5 +115,21 @@ public class Game {
 
     public long getStartNanoTime() {
         return startNanoTime;
+    }
+    
+    public Stage getStage() {
+        return stage;
+    }
+
+    public Image getBackground() {
+        return background;
+    }
+
+    public Floor getFloor() {
+        return floor;
+    }
+
+    public GraphicsContext getGc() {
+        return gc;
     }
 }

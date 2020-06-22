@@ -3,6 +3,9 @@ package application;
 import model.Character;
 import model.Floor;
 import java.io.FileInputStream;
+import java.util.LinkedList;
+import java.util.List;
+
 import controller.animations.AnimatedImage;
 import controller.attack.AttackController;
 import controller.player_controller.PlayerController;
@@ -28,53 +31,17 @@ public final class Main extends Application {
     public static final double SPAWN_DISTANCE=50;  
     @Override
     public void start(Stage stage) throws Exception {
+        List <Integer> li=new LinkedList <>();
+        li.add(1);
+        li.add(3);
+        MainController mc=new MainController(li, "graveyard", stage);
+        AnimationTimer at=mc.getGameStage();
+        if(at!=null) {
+            at.start();
+            stage.show();
+        }
 
-        Game actualGame=GameBuilder.newBuilder(stage)
-                .background("src/main/resources/background/graveyard/background.png")
-                .floor("src/main/resources/background/graveyard/floor.png")
-                .characters(1,2)
-                .build();
-        long startNanoTime=actualGame.getStartNanoTime();
-        GraphicsContext gc=actualGame.getGc();
-        Image background=actualGame.getBackground();
-        Character player1=actualGame.getPlayer1();
-        Character player2=actualGame.getPlayer2();
-        Settings st1=actualGame.getSt1();
-        Settings st2=actualGame.getSt2();
-        Floor floor=actualGame.getFloor();
-        new AnimationTimer() {
-            
-            private long lastUpdate = 0;
 
-            public void handle(long currentNanoTime) {
-                
-                // The first iteration our Animation Timer does
-                if (lastUpdate == 0) {
-                    lastUpdate = currentNanoTime;
-                    return;
-                }
-
-                double t = (currentNanoTime - startNanoTime) / 1000000000.0;
-                double elapsedNanoSeconds = (double) currentNanoTime - lastUpdate;
-                double elapsedSeconds = elapsedNanoSeconds / 1_000_000_000.0;
-
-                
-                // background image clears canvas
-                gc.drawImage(background, 0, 0,W,H);
-                gc.drawImage(floor.getImage(), 0, floor.getY(),floor.getWidth(),floor.getHeight());
-
-                // we use the settings class to update the sprites coordinates and their
-                // representation on screen
-                st1.updateCharacterPosition(player1, player2, elapsedSeconds);
-                st2.updateCharacterPosition(player2, player1, elapsedSeconds);
-                st1.drawPlayer(t,player1);
-                st2.drawPlayer(t,player2);
-
-                lastUpdate = currentNanoTime;
-            }
-        }.start();
-
-        actualGame.getStage().show();
     }
 
     /**

@@ -24,8 +24,15 @@ public class Floor{
      */
     public Floor(String path) throws FileNotFoundException {
      this.path = path.toString();
-     this.floor_image = new Image(new FileInputStream(this.path));
-     this.floor = new ImageView(this.floor_image);
+     try {
+         this.floor_image = new Image(new FileInputStream(this.path));
+         this.floor = new ImageView(this.floor_image);
+     }catch(FileNotFoundException e) {
+         
+     }catch(NullPointerException e) {
+         
+     }
+    
      
      
      

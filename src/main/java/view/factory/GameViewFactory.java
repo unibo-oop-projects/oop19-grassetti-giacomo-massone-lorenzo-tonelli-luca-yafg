@@ -7,6 +7,7 @@ import java.util.List;
 
 import javafx.beans.property.ObjectProperty;
 import javafx.collections.ObservableMap;
+import javafx.scene.canvas.Canvas;
 import javafx.scene.image.Image;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Pair;
@@ -23,16 +24,9 @@ public interface GameViewFactory<T> {
      */
     public GameView<T> getMainMenu(ObservableMap<String, Runnable> entries);
 
-    /**
-     * This view represents the game battlefield. To see the game progress update the GameView.
-     * @param character1    the Sprite containing the image of the character played by the first player
-     * @param character2    the Sprite containing the image of the character played by the second player
-     * @param background   this List contains all the Sprite objects that will be displayed in the background.
-     * @return a  GameView containing the game battlefield
-     */
 
-    public GameView<T> getGameField(int fieldHight, int fieldWidth, Sprite character1, Sprite character2, final
-            Sprite background, final Sprite floor, List<Rectangle> bars);
+
+    public GameView<T> getGameField(Canvas canvas);
 
     /**
      * This view contains the menu where the players will choose their characters.
