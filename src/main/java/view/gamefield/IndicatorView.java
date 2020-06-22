@@ -1,4 +1,4 @@
-package view;
+package view.gamefield;
 
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;

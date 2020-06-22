@@ -7,7 +7,7 @@ public abstract class AttackDecorator implements Attack {
     public static enum Damage {
         LIGHT(5),
         STRONG(15),
-        CONTACT(2);
+        CONTACT(1);
         
         private final int damageValue;
         

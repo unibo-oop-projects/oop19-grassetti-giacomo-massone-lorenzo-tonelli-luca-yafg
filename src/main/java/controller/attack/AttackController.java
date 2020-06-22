@@ -52,6 +52,7 @@ public class AttackController {
         case Special:
             System.out.println("Fury: " + this.c1.getBar().getFuryCapacity());
             if(this.c1.getBar().getFuryCapacity() >= 100) {
+                System.out.println("Special: "+this.c1.getId());
                 this.sm.getService(c1.getId()).cancel();
                 this.sm.getService(c1.getId()).restart();
                 this.c1.getBar().resetFury();
