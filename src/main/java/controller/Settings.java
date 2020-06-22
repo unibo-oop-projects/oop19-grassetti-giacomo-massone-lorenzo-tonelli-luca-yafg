@@ -115,12 +115,12 @@ public class Settings {
             vert -= c1.getJumpSpeed();// Move the player on the y-axis based on the strength of the jump.
             c1.setJumpSpeed(c1.getJumpSpeed() - 0.35);
         }
-        if (c1.getY() >= Floor.FLOOR_LINE-c1.getImageHeight()) {
+        if (c1.getY() >= Floor.FLOOR_LINE-c1.getHeight()) {
             c1.setJumpSpeed(c1.getDef_speed_jump());
             c1.setJumpStatement(false);
-            c1.setY(Floor.FLOOR_LINE-c1.getImageHeight());
+            c1.setY(Floor.FLOOR_LINE-c1.getHeight());
         }
-        c1.setY(this.clamp(c1.getY() + vert * c1.getSpeed() * elapsedSeconds, 0, Floor.FLOOR_LINE-c1.getImageHeight()));
+        c1.setY(this.clamp(c1.getY() + vert * c1.getSpeed() * elapsedSeconds, 0, Floor.FLOOR_LINE-c1.getHeight()));
     }
 
     /**

@@ -62,13 +62,15 @@ public final class Main extends Application {
         floor.setY(H-floor.getImage().getHeight());
 
         // Istantiate players
-        Character player1 = new Character("src/main/resources/characters/player2/idle/Idle_000.png" ,true,2);
+        Image img1 = new Image(new FileInputStream("src/main/resources/characters/player2/idle/Idle_000.png"));
+        Character player1 = new Character(img1,true,2);
         player1.setX(SPAWN_DISTANCE);
         player1.setY(Floor.FLOOR_LINE-player1.getImage().getHeight());
         root.getChildren().add(player1.getBar().getProgressBar().getHealthRectangle());
         root.getChildren().add(player1.getBar().getProgressBar().getFuryRectangle());
         player1.getBar().updateFury(0);
-        Character player2 = new Character("src/main/resources/characters/player3/idle/Idle_000.png", false,3);
+        Image img2 = new Image(new FileInputStream("src/main/resources/characters/player3/idle/Idle_000.png"));
+        Character player2 = new Character(img2, false,3);
         player2.setX(W-SPAWN_DISTANCE);
         player2.setY(Floor.FLOOR_LINE-player2.getImage().getHeight());
         root.getChildren().add(player2.getBar().getProgressBar().getHealthRectangle());
