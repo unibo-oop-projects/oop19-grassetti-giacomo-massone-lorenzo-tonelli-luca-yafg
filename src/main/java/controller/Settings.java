@@ -20,13 +20,12 @@ public class Settings {
     private final Floor floor;
     
     public static enum MoveSet {
-        Light, Strong, Walk, Idle, Jump
+        Light, Strong, Walk, Idle, Jump, Dead
     }
     
     public Settings(CharacterView view, Floor floor) {
         this.view=view;
         this.floor=floor;
-
     }
 
     public final static int COLLISION_BOUNDS = 125;
@@ -121,8 +120,6 @@ public class Settings {
             c1.setJumpStatement(false);
             c1.setY(Floor.FLOOR_LINE-c1.getImageHeight());
         }
-       
-
         c1.setY(this.clamp(c1.getY() + vert * c1.getSpeed() * elapsedSeconds, 0, Floor.FLOOR_LINE-c1.getImageHeight()));
     }
 
@@ -139,7 +136,9 @@ public class Settings {
         double y = player.getY();
         Optional<Integer> index =Optional.of(0);
         MoveSet value=MoveSet.Idle;
-        if (player.isLightAttacking() ) {
+        if (player.getBar().isDead()) {
+            value = MoveSet.Dead;
+        } else if (player.isLightAttacking() ) {
             index=Optional.of(lightAtkIndex);
             value=MoveSet.Light;
             if(this.stopLightAtk) {

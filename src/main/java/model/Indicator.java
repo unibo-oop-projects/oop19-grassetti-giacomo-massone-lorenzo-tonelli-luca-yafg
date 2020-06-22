@@ -1,7 +1,5 @@
 package model;
 
-import javax.swing.text.StyledEditorKit.BoldAction;
-
 import javafx.scene.paint.Color;
 import view.gamefield.IndicatorView;
 

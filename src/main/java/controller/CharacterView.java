@@ -61,6 +61,9 @@ public class CharacterView {
             case Idle:
                 frame=animation.getIdleFrame(elapsedSeconds);
                 break;
+            case Dead:
+                // in qualche modo mandare messaggio alla roba del Sick per terminare AnimationTimer
+                frame=animation.getDeadFrame(elapsedSeconds);
         }
         this.printCharacter(frame, position, orientation);
     }
