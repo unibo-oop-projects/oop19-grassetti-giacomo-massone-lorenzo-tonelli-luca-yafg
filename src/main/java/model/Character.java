@@ -33,7 +33,8 @@ public class Character {
     private boolean lightAttacking;
     private boolean strongAttacking;
     private boolean jump = false;
-
+    private boolean dead = false;
+    
     private boolean specialAttack = false;
     private boolean furyFull = true;
     private boolean player1;
@@ -261,14 +262,16 @@ public class Character {
         this.up = up;
     }
 
-
-
     public final boolean getJumpStatement() {
         return this.jump;
     }
 
     public final void setJumpStatement(final boolean value) {
         this.jump = value;
+    }
+    
+    public void setDead() {
+        this.dead = true;
     }
 
     public boolean isSpecialAttack() {

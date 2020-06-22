@@ -27,6 +27,7 @@ public final class Main extends Application {
     
     public static final double W = 1280, H = 800;
     public static final double SPAWN_DISTANCE=50;  
+    
     @Override
     public void start(Stage stage) throws Exception {
 
