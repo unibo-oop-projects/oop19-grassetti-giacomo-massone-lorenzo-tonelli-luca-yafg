@@ -34,8 +34,8 @@ public class Indicator{
     }
     
     public void increaseHealth(int num) {
-        if(this.currentHealthCapacity + num >= 100) {
-            this.currentHealthCapacity = 100;
+        if(this.currentHealthCapacity + num >= MAX_CAPACITY) {
+            this.currentHealthCapacity = MAX_CAPACITY;
             return;
         }
         this.currentHealthCapacity += num; 
@@ -47,7 +47,7 @@ public class Indicator{
     }
     
     public void resetFury() {
-        this.currentFuryCapacity = 0;
+        this.currentFuryCapacity = MIN_CAPACITY;
     }
     
     public IndicatorView getProgressBar() {
@@ -55,7 +55,7 @@ public class Indicator{
     }
     
     public void updateHealth(int damage) {
-        if(this.currentHealthCapacity - damage <= 0) {
+        if(this.currentHealthCapacity - damage <= MIN_CAPACITY) {
             this.dead = true;
         }else {
             this.currentHealthCapacity -= damage;
@@ -65,7 +65,7 @@ public class Indicator{
     }
     
     public void updateFury(int num) {
-        if(this.currentFuryCapacity < 100) {
+        if(this.currentFuryCapacity < MAX_CAPACITY) {
             this.currentFuryCapacity += num;
             this.progressBar.getFuryRectangle().setWidth(this.currentFuryCapacity);
         }
