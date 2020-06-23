@@ -1,5 +1,6 @@
 .button {
-	-fx-font-size: 25.0;
+	-fx-font-size: 30.0;
 	-fx-max-width: infinity;
-	mnemonicParsing: true;
+	-fx-alignment: center;
+	-fx-vgrow-policy: always;
 }

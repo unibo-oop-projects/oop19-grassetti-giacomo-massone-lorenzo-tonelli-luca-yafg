@@ -3,7 +3,7 @@
  */
 package view.gameview;
 
-public interface GameView<E> {
+public interface GameView {
 
     /**
      * all the layouts needed for the game
@@ -13,11 +13,6 @@ public interface GameView<E> {
         CHARACTER_CHOOSER,
         GAME_FIELD;
     }
-
-    /**
-     * @return the object containing all the graphical elements that need to be displayed (the root).
-     */
-    E getRoot();
 
     void update();
 }

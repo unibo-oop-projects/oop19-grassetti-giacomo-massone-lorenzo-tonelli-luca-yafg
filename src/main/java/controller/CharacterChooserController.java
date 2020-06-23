@@ -7,20 +7,21 @@ import java.util.List;
 
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.scene.Group;
 import javafx.scene.image.Image;
 import javafx.util.Pair;
-import view.View;
+import view.factory.GameViewFactory;
+import view.factory.GameViewFactoryFX;
 
-public class CharacterChooserController<T> {
-
+public class CharacterChooserController {
     private ObjectProperty<Integer> characterIsChosen = new SimpleObjectProperty<>();
-    private static final String PATH1 = "src/main/resources/characters/player";
-    private static final String PATH2 = "/idle/Idle_000.png";
-    private static final int NUMBER_OF_CHARACTERS = 4;
-    private static final int NUMBER_OF_FIGHTERS = 2;
+    private final String PATH1 = "src/main/resources/characters/player";
+    private final String PATH2 = "/idle/Idle_000.png";
+    private final int NUMBER_OF_CHARACTERS = 4;
+    private final int NUMBER_OF_FIGHTERS = 2;
     private List<Integer> fighters = new ArrayList<>();
 
-    public CharacterChooserController(View<T> view) {
+    public CharacterChooserController(GameViewFactory factory) {
         List<Pair<String, Image>> list = new ArrayList<>();
         String path;
         
@@ -29,19 +30,21 @@ public class CharacterChooserController<T> {
             Image img;
             try {
                 img = new Image(new FileInputStream(path));
-                list.add(new Pair<String, Image>("player " + i, img));
+                list.add(new Pair<String, Image>("character " + i, img));
             } catch (FileNotFoundException e1) {
                 System.out.println("Unexpected error: file " + path + " not found");
                 e1.printStackTrace();
             }
         }
 
-        this.characterIsChosen.addListener(e -> {
-            this.fighters.add(this.characterIsChosen.get());
-            if(this.fighters.size() == NUMBER_OF_FIGHTERS) {
-                //TODO: call the Game Field Controller
+        characterIsChosen.addListener(e -> {
+            fighters.add(characterIsChosen.get());
+            System.out.println(characterIsChosen.get());
+            if(fighters.size() == NUMBER_OF_FIGHTERS) {
+                //TODO: go to game field
             }
         });
-        view.setView(view.getGameViewFactory().getCharacterChooser(list, this.characterIsChosen));
+
+        factory.getCharacterChooser(list, this.characterIsChosen);
     }
 }
