@@ -57,10 +57,7 @@ public class Character extends Sprite{
         super(0,0,image);
         this.id=id;
         this.player1=player1;
-        
-        // setting the fit height and width of the image view default
 
-        
         // Setting the preserve ratio of the image view default
         this.getImageView().setPreserveRatio(true);
 
