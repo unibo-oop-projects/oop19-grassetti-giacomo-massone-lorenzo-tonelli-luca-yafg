@@ -1,11 +1,17 @@
 package application;
 
 
+import java.net.URL;
 import java.util.LinkedList;
 import java.util.List;
+
+import controller.MainMenuController;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
+import javafx.scene.Group;
+import javafx.scene.Scene;
 import javafx.stage.Stage;
+import view.factory.GameViewFactoryFX;
 
 
 /**
@@ -20,6 +26,11 @@ public final class Main extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 
+        Group root = new Group();
+        Scene scene = new Scene(root);
+        stage.setScene(scene);
+//        stage.show();
+        
         List <Integer> li=new LinkedList <>();
         li.add(0);
         li.add(2);
@@ -31,12 +42,15 @@ public final class Main extends Application {
             stage.show();
         }
                 
-     
+//        MainMenuController controller = new MainMenuController(new GameViewFactoryFX(root), stage);
        
         
     }  
 
-    
+    public static URL getFXMLURL(String lowerCase) {
+        return ClassLoader.getSystemResource("layouts/");
+    }
+
 
     /**
      * 
@@ -45,8 +59,6 @@ public final class Main extends Application {
      */
     public static void main(final String[] args) {
         launch();
-
     }
-
 }
 
