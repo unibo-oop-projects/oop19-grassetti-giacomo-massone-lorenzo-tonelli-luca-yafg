@@ -2,6 +2,8 @@ package controller.attack;
 
 import javafx.scene.paint.Color;
 import model.Character;
+import model.MediaSound;
+import model.MediaSound.Sounds;
 
 public class LightAttack extends AttackDecorator {
 	
@@ -16,6 +18,7 @@ public class LightAttack extends AttackDecorator {
 	@Override
 	public int hit() {
 	    if (!AttackController.collisionsControlerRight(c1, c2) || !AttackController.collisionsControlerLeft(c1, c2)) {
+            MediaSound.Sounds.L_HIT.playSound(Sounds.L_HIT);
 	        System.out.println("LIGHT ATK \n");
 	        c2.getBar().updateHealth(this.damage);
 	        c1.getBar().updateFury(5);

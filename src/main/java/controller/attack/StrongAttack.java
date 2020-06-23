@@ -1,6 +1,8 @@
 package controller.attack;
 
 import model.Character;
+import model.MediaSound;
+import model.MediaSound.Sounds;
 
 public class StrongAttack extends AttackDecorator {
 	
@@ -15,6 +17,8 @@ public class StrongAttack extends AttackDecorator {
 	@Override
 	public int hit() {
 	    if (!AttackController.collisionsControlerLeft(c1, c2) || !AttackController.collisionsControlerRight(c1, c2)) {
+
+            MediaSound.Sounds.S_HIT.playSound(Sounds.S_HIT);
             System.out.println("Hit Strong! ");
             System.out.println("Fury: " + this.c1.getBar().getFuryCapacity());
             c2.getBar().updateHealth(super.getDamage());

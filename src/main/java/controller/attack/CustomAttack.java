@@ -1,6 +1,8 @@
 package controller.attack;
 
 import model.Character;
+import model.MediaSound;
+import model.MediaSound.Sounds;
 
 public class CustomAttack implements Attack {
 
@@ -24,6 +26,7 @@ public class CustomAttack implements Attack {
     @Override
     public int hit() {
         if (!AttackController.collisionsControlerRight(c1, c2) || !AttackController.collisionsControlerLeft(c1, c2)) {
+            MediaSound.Sounds.L_ATTACK.playMedia(Sounds.L_ATTACK);
             System.out.println("PERSONALIZED ATK \n");
             return this.customDamage;
         }

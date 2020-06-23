@@ -1,6 +1,5 @@
 package test;
 
-
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.HBox;
@@ -17,7 +16,7 @@ public class TestCharacter extends Application {
         //c1 = new Character("src/main/resources/character/prova.png", 0, 1280, 0, 800);
         
         //Creating a Group object  
-        HBox root = new HBox(c1.getImageView());
+        HBox root = new HBox(null);
         
         //Creating a scene object 
         Scene scene = new Scene(root, 600, 500);  

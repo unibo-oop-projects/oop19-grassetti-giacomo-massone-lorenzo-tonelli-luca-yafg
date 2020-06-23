@@ -5,6 +5,9 @@
  */
 package controller;
 
+
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Optional;
 
 import controller.animations.AnimatedImage;
@@ -33,24 +36,24 @@ public class CharacterView {
      * @param orientation define if the frame orientation should be left or right 
      * @param elapsedSeconds the seconds passed from last main cycle
      * @param index if present represent the attack frame to print
+     * @return 
      */
-    public void update(MoveSet move, final Pair<Double, Double> position,final boolean orientation,double elapsedSeconds, Optional <Integer> index) {
+    public List<Double> update(MoveSet move, final Pair<Double, Double> position,final boolean orientation,double elapsedSeconds, Optional <Integer> index) {
         Image frame = null;
         int id=0;
+        List <Double> li= new LinkedList<>();
         switch(move) {
             case Light:
                 if(index.isPresent()) {
                     id=index.get();
-                    frame=animation.getLightAttackFrame(id);
-                    
+                    frame=animation.getLightAttackFrame(id);   
                 }
                 break; 
             case Strong:
                 if(index.isPresent()) {
                     id=index.get();
                     frame=animation.getStrongAttackFrame(id);
-                }
-                
+                }  
                 break;
             case Jump:
                 frame=animation.getJumpFrame(elapsedSeconds);
@@ -61,9 +64,21 @@ public class CharacterView {
             case Idle:
                 frame=animation.getIdleFrame(elapsedSeconds);
                 break;
+            case Dead:
+                frame=animation.getDeadFrame(elapsedSeconds);
+                break;
+            default:
+                frame=animation.getIdleFrame(elapsedSeconds);
+                break;
         }
+        
+        li.add(0,(frame.isError())?(double)0:frame.getHeight());
+        li.add(1,(frame.isError())?(double)0:frame.getHeight());
         this.printCharacter(frame, position, orientation);
+        return li;
     }
+    
+
     
     /**
      * This is the printer method it launch different method due to the orientation
@@ -89,10 +104,10 @@ public class CharacterView {
         switch(value){
             case Light:
                 return this.animation.getLightAtkSize();
-        case Strong:
+            case Strong:
                 return this.animation.getStrongAtkSize();
-        default:
-            return 0;
+            default:
+                return 0;
 
         }
         
