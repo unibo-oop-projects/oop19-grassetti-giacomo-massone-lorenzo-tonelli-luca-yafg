@@ -12,6 +12,8 @@ import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import model.Character;
+import model.MediaSound;
+import model.MediaSound.Sounds;
 
 public class PlayerController {
 
@@ -64,8 +66,9 @@ public class PlayerController {
                 player.setRight(true);
                 player.setOrientation(true);
             }
-            if (e.getCode() == upKey)
+            if (e.getCode() == upKey) {
                 player.setUp(true);
+            }
             if (e.getCode() == downKey)
                 player.setDown(true);
             if (e.getCode() == lightAtk) {

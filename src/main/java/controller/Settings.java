@@ -16,7 +16,9 @@ import javafx.concurrent.Service;
 import javafx.concurrent.Task;
 import model.Character;
 import model.Floor;
+import model.MediaSound;
 import model.Pair;
+import model.MediaSound.Sounds;
 
 public class Settings {
     private CharacterView view;
@@ -69,6 +71,7 @@ public class Settings {
                   try {
                       // la sleep va dentro il try
                       Thread.sleep(40);
+                      
                   } catch (InterruptedException interrupted) {
                       if (isCancelled()) {
                           // per permettere che questo Thread venga rilanciato eventualmente
@@ -113,6 +116,7 @@ public class Settings {
         c1.setX(this.clamp(c1.getX() + horiz * c1.getSpeed() * elapsedSeconds, 0 , this.floor.getWidth()-(c1.getImageWidth()/1.5)));
 
         if (c1.isUp() && !c1.getJumpStatement()) {
+            MediaSound.Sounds.JUMP.playSound(Sounds.JUMP);
             c1.setJumpStatement(true);
         }
         
