@@ -5,6 +5,7 @@
  */
 package controller;
 
+
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
@@ -45,16 +46,14 @@ public class CharacterView {
             case Light:
                 if(index.isPresent()) {
                     id=index.get();
-                    frame=animation.getLightAttackFrame(id);
-                    
+                    frame=animation.getLightAttackFrame(id);   
                 }
                 break; 
             case Strong:
                 if(index.isPresent()) {
                     id=index.get();
                     frame=animation.getStrongAttackFrame(id);
-                }
-                
+                }  
                 break;
             case Jump:
                 frame=animation.getJumpFrame(elapsedSeconds);
@@ -72,11 +71,14 @@ public class CharacterView {
                 frame=animation.getIdleFrame(elapsedSeconds);
                 break;
         }
+        
         li.add(0,(frame.isError())?(double)0:frame.getHeight());
         li.add(1,(frame.isError())?(double)0:frame.getHeight());
         this.printCharacter(frame, position, orientation);
         return li;
     }
+    
+
     
     /**
      * This is the printer method it launch different method due to the orientation
@@ -102,10 +104,10 @@ public class CharacterView {
         switch(value){
             case Light:
                 return this.animation.getLightAtkSize();
-        case Strong:
+            case Strong:
                 return this.animation.getStrongAtkSize();
-        default:
-            return 0;
+            default:
+                return 0;
 
         }
         

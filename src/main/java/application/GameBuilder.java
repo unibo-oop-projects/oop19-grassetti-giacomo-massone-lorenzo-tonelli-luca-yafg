@@ -61,7 +61,8 @@ public final class GameBuilder {
     
     public GameBuilder floor(String path) {
         try {
-            this.floor=new Floor("src/main/resources/background/"+path+"/floor.png");
+            Image imgFloor=new Image(new FileInputStream("src/main/resources/background/"+path+"/floor.png"));
+            this.floor=new Floor(imgFloor);
             this.floor.setWidth(W);
             this.floor.setHeight(floor.getImage().getHeight());
             this.floor.setY(H-floor.getImage().getHeight());
@@ -78,7 +79,8 @@ public final class GameBuilder {
     public GameBuilder characters(final List <Integer> li) {
         int index=0;
         try {
-            Image img1=new Image(new FileInputStream("src/main/resources/characters/player"+li.get(index)+"/idle/Idle_000.png"));
+            FileInputStream fi=new FileInputStream("src/main/resources/characters/player"+li.get(index)+"/idle/Idle_000.png");
+            Image img1=new Image(fi);
             this.player1 = new Character( img1,true,li.get(index));
             this.player1.setX(SPAWN_DISTANCE);
             this.player1.setY(Floor.FLOOR_LINE-this.player1.getImageHeight());
@@ -87,7 +89,8 @@ public final class GameBuilder {
             this.player1.getBar().updateFury(0);
             
             index ++;
-            Image img2=new Image(new FileInputStream("src/main/resources/characters/player"+li.get(index)+"/idle/Idle_000.png"));
+            fi=new FileInputStream("src/main/resources/characters/player"+li.get(index)+"/idle/Idle_000.png");
+            Image img2=new Image(fi);
             this.player2 = new Character(img2 ,false,li.get(index));
             this.player2.setX(W-SPAWN_DISTANCE);
             this.player2.setY(Floor.FLOOR_LINE-this.player2.getImageHeight());
@@ -97,8 +100,6 @@ public final class GameBuilder {
             
             
         } catch (FileNotFoundException e) {
-            
-            e.printStackTrace();
             this.integrity=false;
         }catch(NullPointerException e){
             this.integrity=false;

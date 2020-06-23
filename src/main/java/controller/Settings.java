@@ -21,6 +21,7 @@ import model.Pair;
 public class Settings {
     private CharacterView view;
     private final Floor floor;
+    private boolean runGame=true;
     
     public static enum MoveSet {
         Light, Strong, Walk, Idle, Jump, Dead
@@ -97,10 +98,10 @@ public class Settings {
         int vert = 0;
 
         if (c1.getX() == c2.getX() && c1.getY() == c2.getY() && c1.getX() == 0) {
-            c2.setX(c2.getX() + c2.getWidth() - Settings.COLLISION_BOUNDS);
+            c2.setX(c2.getX() + c2.getImageWidth() - Settings.COLLISION_BOUNDS);
         }
-        if (c1.getX() == c2.getX() && c1.getY() == c2.getY() && c1.getX() == this.floor.getWidth()-(c1.getWidth()/1.5)) {
-            c2.setX(c2.getX() - c2.getWidth() + Settings.COLLISION_BOUNDS);
+        if (c1.getX() == c2.getX() && c1.getY() == c2.getY() && c1.getX() == this.floor.getWidth()-(c1.getImageWidth()/1.5)) {
+            c2.setX(c2.getX() - c2.getImageWidth() + Settings.COLLISION_BOUNDS);
         }
 
         if (c1.isLeft() && this.collisionsControlerLeft(c1, c2))
@@ -109,7 +110,7 @@ public class Settings {
         if (c1.isRight() && this.collisionsControlerRight(c1, c2))
             horiz = horiz + 3;
 
-        c1.setX(this.clamp(c1.getX() + horiz * c1.getSpeed() * elapsedSeconds, 0 , this.floor.getWidth()-(c1.getWidth()/1.5)));
+        c1.setX(this.clamp(c1.getX() + horiz * c1.getSpeed() * elapsedSeconds, 0 , this.floor.getWidth()-(c1.getImageWidth()/1.5)));
 
         if (c1.isUp() && !c1.getJumpStatement()) {
             c1.setJumpStatement(true);
@@ -129,7 +130,12 @@ public class Settings {
         if(!c1.isUp() && !c1.getJumpStatement() && c1.getY() <= Floor.FLOOR_LINE-c1.getImageHeight())
             c1.setY(Floor.FLOOR_LINE-c1.getImageHeight());
         
+        
         c1.setY(this.clamp(c1.getY() + vert * c1.getSpeed() * elapsedSeconds, 0, Floor.FLOOR_LINE-c1.getImageHeight()));
+        
+        if(c1.getBar().isDead()) {
+            this.runGame=false;
+        }
        
 
     }
@@ -192,7 +198,7 @@ public class Settings {
     
     public boolean collisionsControlerRight(final Character c1, final Character c2) {
         if (this.determinateFirstCharacterPosition(c1.getX(), c2.getX())) {
-            if (c1.getX() + c1.getWidth() - Settings.COLLISION_BOUNDS > c2.getX() && c1.isRight()
+            if (c1.getX() + c1.getImageWidth() - Settings.COLLISION_BOUNDS > c2.getX() && c1.isRight()
                     && this.collisionsControlerJump(c1, c2) && this.collisionsControlerUnder(c1, c2)) {
                 return false;
             }
@@ -203,7 +209,7 @@ public class Settings {
 
     public boolean collisionsControlerLeft(final Character c1, final Character c2) {
         if (this.determinateFirstCharacterPosition(c2.getX(), c1.getX())) {
-            if (c1.getX() + Settings.COLLISION_BOUNDS < c2.getX() + c2.getWidth() && c1.isLeft()
+            if (c1.getX() + Settings.COLLISION_BOUNDS < c2.getX() + c2.getImageWidth() && c1.isLeft()
                     && this.collisionsControlerJump(c1, c2) && this.collisionsControlerUnder(c1, c2)) {
                 return false;
             }
@@ -214,7 +220,7 @@ public class Settings {
 
     public boolean collisionsControlerJump(final Character c1, final Character c2) {
 
-        if (c1.getY() - Settings.COLLISION_BOUNDS -50 + c1.getHeight() < c2.getY() && c1.getJumpStatement()) {
+        if (c1.getY() - Settings.COLLISION_BOUNDS -50 + c1.getImageHeight() < c2.getY() && c1.getJumpStatement()) {
             return false;
 
         }
@@ -224,7 +230,7 @@ public class Settings {
 
     public boolean collisionsControlerUnder(final Character c1, final Character c2) {
 
-        if (c2.getY() - Settings.COLLISION_BOUNDS + c1.getHeight() < c1.getY() && c2.getJumpStatement()) {
+        if (c2.getY() - Settings.COLLISION_BOUNDS + c1.getImageHeight() < c1.getY() && c2.getJumpStatement()) {
             return false;
 
         }
@@ -242,6 +248,10 @@ public class Settings {
         if (value > maxValue)
             return maxValue;
         return value;
+    }
+
+    public boolean isRunGame() {
+        return runGame;
     }
 
 }

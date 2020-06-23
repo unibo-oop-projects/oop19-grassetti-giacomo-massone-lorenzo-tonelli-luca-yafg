@@ -29,8 +29,6 @@ public class Character extends Sprite{
     private boolean lightAttacking;
     private boolean strongAttacking;
     private boolean jump = false;
-    private boolean dead = false;
-    
     private boolean specialAttack = false;
     private boolean furyFull = true;
     private boolean player1;
@@ -213,7 +211,6 @@ public class Character extends Sprite{
     }
     
     public void setDead() {
-        this.dead = true;
     }
 
     public boolean isSpecialAttack() {

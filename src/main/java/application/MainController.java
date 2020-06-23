@@ -9,6 +9,8 @@ import javafx.animation.AnimationTimer;
 import javafx.stage.Stage;
 
 public class MainController {
+    private static boolean gameFinished=false;
+    
     private Optional<Game> actualGame=Optional.empty();
     public MainController(final List <Integer> li, String background, Stage stage) {
         this.createNewGame(li, background, stage);
@@ -57,6 +59,11 @@ public class MainController {
                         // TODO Auto-generated catch block
                         e.printStackTrace();
                     }
+                    if(!(actual.getSt1().isRunGame()&&actual.getSt2().isRunGame())) {
+                        MainController.setGameFinished(true);
+                        //actual.getStage().hide();
+                        this.stop();
+                    }
                     
                     
                     lastUpdate = currentNanoTime;
@@ -66,7 +73,17 @@ public class MainController {
         return null;
     }
     
-    public void update() {
-        
+
+
+    public static boolean isGameFinished() {
+        return gameFinished;
     }
+
+    public static void setGameFinished(boolean gameFinished) {
+        MainController.gameFinished = gameFinished;
+    }
+
+
+
+    
 }
