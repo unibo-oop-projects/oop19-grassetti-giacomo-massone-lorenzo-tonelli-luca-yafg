@@ -21,8 +21,8 @@ public final class Main extends Application {
     public void start(Stage stage) throws Exception {
 
         List <Integer> li=new LinkedList <>();
+        li.add(3);
         li.add(0);
-        li.add(2);
         MainController mc=new MainController(li, "graveyard", stage);
         AnimationTimer at=mc.getGameStage();
                 

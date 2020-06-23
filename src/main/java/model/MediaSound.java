@@ -44,7 +44,7 @@ public abstract class MediaSound {
                        return new Task<Void>() {
                            protected Void call() throws Exception {
                                mp = new MediaPlayer(new Media(new File(sound).toURI().toString()));
-                               mp.setVolume(0.3);
+                               mp.setVolume(0.1);
                                mp.play();
                                return null;
                            }

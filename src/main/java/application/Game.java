@@ -1,3 +1,7 @@
+/**
+ * This Class represent a full game object with all the Views and Controllers instantiated
+ * @author Luca Tonelli
+ */
 package application;
 
 import java.io.FileNotFoundException;
@@ -39,11 +43,24 @@ public class Game {
     private PlayerController ctrl2=null;
     private final long startNanoTime;
     
+    /**
+     * The class constructor, it associate the parameters to the attributes and launch the other essentials objects building
+     * @param stage the game Stage
+     * @param root the game Group
+     * @param scene the game Scene
+     * @param canvas the game Canvas
+     * @param gc the game GraphicsContext to draw the Characters
+     * @param background the game background
+     * @param floor the game Floor
+     * @param player1 the first Character
+     * @param player2 the second Character
+     * @param startNanoTime the start time
+     */
     public Game(Stage stage, Group root, Scene scene, Canvas canvas, GraphicsContext gc,Image background, Floor floor, Character player1, Character player2,long startNanoTime) {
        this.stage=stage;
-       this.root=root;
+       this.setRoot(root);
        this.scene=scene;
-       this.canvas=canvas;
+       this.setCanvas(canvas);
        this.gc=gc;
        this.background=background;
        this.floor=floor;
@@ -59,6 +76,9 @@ public class Game {
        
     }
     
+    /**
+     * This method instantiate the the two AnimatedImage objects, one for every Character
+     */
     private void createAnimation() {
         try {
             this.animation1 = new AnimatedImage(this.player1, this.player1.getId());
@@ -73,30 +93,43 @@ public class Game {
        
     }
     
+    /**
+     * This method instantiate the the two CharacterView using the AnimatedImages
+     */
     private void createCharactersView() {
         this.cv1= new CharacterView(this.gc,this.animation1);
         this.cv2= new CharacterView(this.gc,this.animation2);
     }
     
+    /**
+     * This method instantiate the the two Settings controller
+     */
     private void createSettingsControllers() {
        this.st1 = new Settings(this.cv1,this.floor);
         this.st2 = new Settings(this.cv2,this.floor);
     }
     
+    /**
+     * This method instantiate the the two AttackControllers
+     */
     private void createAttackControllers() {
         this.atk1 = new AttackController(this.player1, this.player2, this.st1);
         this.atk2 = new AttackController(this.player2, this.player1, this.st2);
     }
     
+    /**
+     * This method instantiate the the two PlayerControllers and connect them to the scene
+     */
     private void createPlayerControllers() {
-       this.ctrl1 = new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.K, KeyCode.J,KeyCode.C, this.atk1);
-       this.ctrl2 = new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.L,KeyCode.Z, KeyCode.O, this.atk2);
+       this.ctrl1 = new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.C, KeyCode.V,KeyCode.B, this.atk1);
+       this.ctrl2 = new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.I,KeyCode.O, KeyCode.P, this.atk2);
        
        this.ctrl1.register(this.scene);
        this.ctrl2.register(this.scene);
        
     }
 
+    
     public Character getPlayer1() {
         return player1;
     }
@@ -105,11 +138,11 @@ public class Game {
         return player2;
     }
 
-    public Settings getSt1() {
+    public Settings getSettings1() {
         return st1;
     }
 
-    public Settings getSt2() {
+    public Settings getSettings2() {
         return st2;
     }
 
@@ -129,7 +162,23 @@ public class Game {
         return floor;
     }
 
-    public GraphicsContext getGc() {
+    public GraphicsContext getGraphicsContext() {
         return gc;
+    }
+
+    public Canvas getCanvas() {
+        return canvas;
+    }
+
+    public void setCanvas(Canvas canvas) {
+        this.canvas = canvas;
+    }
+
+    public Group getRoot() {
+        return root;
+    }
+
+    public void setRoot(Group root) {
+        this.root = root;
     }
 }

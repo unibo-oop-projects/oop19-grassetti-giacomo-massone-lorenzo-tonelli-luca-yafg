@@ -40,6 +40,7 @@ public class Settings {
     private int strongAtkIndex = 0;
     private boolean stopLightAtk=true;
     private boolean stopStrongAtk=true;
+    
     Service <Void> waitLightAtkTime=new Service<Void>() {
         @Override
         protected Task<Void> createTask() {
@@ -62,6 +63,7 @@ public class Settings {
             };
         }
     };
+    
     Service <Void> waitStrongAtkTime=new Service<Void>() {
         @Override
         protected Task<Void> createTask() {

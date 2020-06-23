@@ -3,7 +3,6 @@ package controller.attack;
 import model.Character;
 import model.MediaSound;
 import model.MediaSound.Sounds;
-import controller.attack.AttackDecorator.Damage;
 import javafx.concurrent.Service;
 import javafx.concurrent.Task;
 
@@ -42,7 +41,7 @@ public class SpecialMove {
                     };
                 }
             };
-        case 1:
+        case 2:
             MediaSound.Sounds.SPECIAL_MOVE_1.playMedia(Sounds.SPECIAL_MOVE_1);
             return new Service<Void>() {
                 @Override
@@ -67,7 +66,7 @@ public class SpecialMove {
                     };
                 }
             };
-        case 2:
+        case 1:
             MediaSound.Sounds.SPECIAL_MOVE_2.playMedia(Sounds.SPECIAL_MOVE_2);
             return new Service<Void>() {
                 @Override
