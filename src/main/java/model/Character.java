@@ -14,7 +14,6 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import model.MediaSound.Sounds;
 
 public class Character {
 
@@ -83,7 +82,7 @@ public class Character {
         // Setting the preserve ratio of the image view default
         sprite.setPreserveRatio(true);
 
-        this.bar = new Indicator(100,player1);
+        this.bar = new Indicator(player1);
         
         if(!player1)
             this.orientation=false;

@@ -1,5 +1,8 @@
 package controller.attack;
-
+/**
+ * @author Lorenzo Massone
+ * @author Giacomo Grassetti
+ */
 import model.Character;
 import model.MediaSound;
 import model.MediaSound.Sounds;

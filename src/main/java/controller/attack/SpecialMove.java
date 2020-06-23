@@ -1,9 +1,13 @@
 package controller.attack;
+/**
+ * @author Lorenzo Massone
+ * @author Giacomo Grassetti
+ *
+ */
 
 import model.Character;
 import model.MediaSound;
 import model.MediaSound.Sounds;
-import controller.attack.AttackDecorator.Damage;
 import javafx.concurrent.Service;
 import javafx.concurrent.Task;
 

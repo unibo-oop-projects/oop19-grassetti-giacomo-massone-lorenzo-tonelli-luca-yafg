@@ -1,7 +1,11 @@
 package model;
 
+/**
+ * @author Giacomo Grassetti
+ * this class handles all the audio files in the game.
+ */
+
 import java.io.File;
-import java.util.concurrent.TimeUnit;
 
 import javafx.concurrent.Service;
 import javafx.concurrent.Task;
@@ -28,15 +32,27 @@ public abstract class MediaSound {
            private String sound;
            private MediaPlayer mp;
            
+           /**
+            * Enum Sounds costructor's
+            * @param soundPath: path of audio file
+            */
            private Sounds(String soundPath) {
                this.sound = soundPath;
            }
            
+           /**
+            * get path of media
+            * @param type: type of Enum Sounds
+            * @return new MediaPlayer instance
+            */
            public MediaPlayer getMediaPath(Sounds type) {
                return new MediaPlayer(new Media(new File(this.sound).toURI().toString()));
            }
            
-           
+           /**
+            * Thread to start music file
+            * @param type: type of Enum Sounds
+            */
            public void playMedia(Sounds type) {
                Service <Void> playMedia=new Service<Void>() {
                    @Override
@@ -44,7 +60,7 @@ public abstract class MediaSound {
                        return new Task<Void>() {
                            protected Void call() throws Exception {
                                mp = new MediaPlayer(new Media(new File(sound).toURI().toString()));
-                               mp.setVolume(0.3);
+                               mp.setVolume(0.1);
                                mp.play();
                                return null;
                            }
@@ -54,7 +70,10 @@ public abstract class MediaSound {
                playMedia.restart();
            }
            
-           
+           /**
+            * Thread to start audio clip
+            * @param type: type of Enum Sounds
+            */
            public void playSound(Sounds type) {
                Service <Void> playSound=new Service<Void>() {
                    @Override
