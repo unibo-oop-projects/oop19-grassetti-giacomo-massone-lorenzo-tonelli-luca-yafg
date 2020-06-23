@@ -56,7 +56,8 @@ public final class Main extends Application {
         Image background = new Image(new FileInputStream("src/main/resources/background/forest/background.png"));
         
         // Management of the floor dimensions
-        Floor floor = new Floor("src/main/resources/background/forest/floor.png");
+        Image img = new Image(new FileInputStream("src/main/resources/background/forest/floor.png"));
+        Floor floor = new Floor(img);
         floor.setWidth(W);
         floor.setHeight(floor.getImage().getHeight());
         floor.setY(H-floor.getImage().getHeight());
@@ -117,7 +118,6 @@ public final class Main extends Application {
                 double elapsedNanoSeconds = (double) currentNanoTime - lastUpdate;
                 double elapsedSeconds = elapsedNanoSeconds / 1_000_000_000.0;
 
-                
                 // background image clears canvas
                 gc.drawImage(background, 0, 0,W,H);
                 gc.drawImage(floor.getImage(), 0, floor.getY(),floor.getWidth(),floor.getHeight());

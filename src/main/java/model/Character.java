@@ -83,20 +83,6 @@ public class Character extends Sprite{
         return this.bar;
     }
 
-    /*public Indicator getFury() {
-        return this.fury;
-    /*
-
-    /**
-     * A method to update the current frame of this character
-     * 
-     * @param nextFrame
-     *                      is the image that will substitute the current frame
-     */
-    // CHARACTER POSITION MANAGEMENT [ already moved in CharacterMovement ]
-
-    /** set position x of the Character */
-
     /**
      * FACE ORIENTATION
      * 
