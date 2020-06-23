@@ -1,7 +1,6 @@
 package controller.attack;
 
 import model.Character;
-import controller.attack.AttackDecorator.Damage;
 import javafx.concurrent.Service;
 import javafx.concurrent.Task;
 

@@ -8,6 +8,7 @@ public class Indicator{
     public static final int MAX_CAPACITY = 100;
     public static final int MIN_CAPACITY = 0;
     
+    private boolean dead = false;
     public IndicatorView progressBar;
     private int currentHealthCapacity;
     private int currentFuryCapacity;
@@ -51,12 +52,14 @@ public class Indicator{
         return this.progressBar;
     }
     
-    public boolean updateHealth(int damage) {
-        if(this.currentHealthCapacity <= 0)
-            return true;
-        this.currentHealthCapacity -= damage;
-        this.progressBar.getHealthRectangle().setWidth(this.currentHealthCapacity);
-        return false;
+    public void updateHealth(int damage) {
+        if(this.currentHealthCapacity - damage <= 0) {
+            this.dead = true;
+        }else {
+            this.currentHealthCapacity -= damage;
+            this.progressBar.getHealthRectangle().setWidth(this.currentHealthCapacity);
+            this.dead = false;
+        }
     }
     
     public void updateFury(int num) {
@@ -64,6 +67,10 @@ public class Indicator{
             this.currentFuryCapacity += num;
             this.progressBar.getFuryRectangle().setWidth(this.currentFuryCapacity);
         }
+    }
+    
+    public boolean isDead() {
+        return this.dead;
     }
     
 

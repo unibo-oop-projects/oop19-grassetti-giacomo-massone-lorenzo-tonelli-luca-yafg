@@ -7,6 +7,8 @@
  */
 package controller;
 
+
+import java.io.FileNotFoundException;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
@@ -21,13 +23,12 @@ public class Settings {
     private final Floor floor;
     
     public static enum MoveSet {
-        Light, Strong, Walk, Idle, Jump
+        Light, Strong, Walk, Idle, Jump, Dead
     }
     
     public Settings(CharacterView view, Floor floor) {
         this.view=view;
         this.floor=floor;
-
     }
 
     public final static int COLLISION_BOUNDS = 125;
@@ -118,17 +119,19 @@ public class Settings {
             vert -= c1.getJumpSpeed();// Move the player on the y-axis based on the strength of the jump.
             c1.setJumpSpeed(c1.getJumpSpeed() - 0.35);
         }
-        if (c1.getY() >= Floor.FLOOR_LINE-c1.getImageHeight()) {
+        if (c1.getY() >= Floor.FLOOR_LINE-c1.getHeight()) {
             c1.setJumpSpeed(c1.getDef_speed_jump());
             c1.setJumpStatement(false);
-            c1.setY(Floor.FLOOR_LINE-c1.getImageHeight());
+            c1.setY(Floor.FLOOR_LINE-c1.getHeight());
         }
+
        
         if(!c1.isUp() && !c1.getJumpStatement() && c1.getY() <= Floor.FLOOR_LINE-c1.getImageHeight())
             c1.setY(Floor.FLOOR_LINE-c1.getImageHeight());
         
         c1.setY(this.clamp(c1.getY() + vert * c1.getSpeed() * elapsedSeconds, 0, Floor.FLOOR_LINE-c1.getImageHeight()));
        
+
     }
 
     /**
@@ -138,13 +141,15 @@ public class Settings {
      * @param elapsedSeconds seconds passed from last main cycle
      * @param player 
      */
-    public void drawPlayer(double elapsedSeconds,Character player) {
+    public void drawPlayer(double elapsedSeconds,Character player) throws FileNotFoundException {
         List <Double> li= new LinkedList<>();
         double x = player.getX();
         double y = player.getY();
         Optional<Integer> index =Optional.of(0);
         MoveSet value=MoveSet.Idle;
-        if (player.isLightAttacking() ) {
+        if (player.getBar().isDead()) {
+            value = MoveSet.Dead;
+        } else if (player.isLightAttacking() ) {
             index=Optional.of(lightAtkIndex);
             value=MoveSet.Light;
             if(this.stopLightAtk) {
@@ -178,6 +183,11 @@ public class Settings {
         li=view.update(value, new Pair <Double,Double> (x, y),player.isOrientation(),elapsedSeconds, index);
         player.setImageHeight(li.get(0));
         player.setImageWidth(li.get(1));
+
+        
+           
+        
+
     }
     
     public boolean collisionsControlerRight(final Character c1, final Character c2) {
