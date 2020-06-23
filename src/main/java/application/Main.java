@@ -3,6 +3,7 @@ package application;
 
 import model.Character;
 import model.Floor;
+import model.Background;
 import java.io.FileInputStream;
 import controller.animations.AnimatedImage;
 import controller.attack.AttackController;
@@ -53,25 +54,22 @@ public final class Main extends Application {
         AnimatedImage animation2;
 
         // Set the background image
-        Image background = new Image(new FileInputStream("src/main/resources/background/forest/background.png"));
+        Background bg = new Background(0, 0, new Image(new FileInputStream("src/main/resources/background/forest/background.png")));
         
         // Management of the floor dimensions
-        Image img = new Image(new FileInputStream("src/main/resources/background/forest/floor.png"));
-        Floor floor = new Floor(img);
+        Floor floor = new Floor(new Image(new FileInputStream("src/main/resources/background/forest/floor.png")));
         floor.setWidth(W);
         floor.setHeight(floor.getImage().getHeight());
         floor.setY(H-floor.getImage().getHeight());
 
         // Istantiate players
-        Image img1 = new Image(new FileInputStream("src/main/resources/characters/player2/idle/Idle_000.png"));
-        Character player1 = new Character(img1,true,2);
+        Character player1 = new Character(new Image(new FileInputStream("src/main/resources/characters/player2/idle/Idle_000.png")),true,2);
         player1.setX(SPAWN_DISTANCE);
         player1.setY(Floor.FLOOR_LINE-player1.getImage().getHeight());
         root.getChildren().add(player1.getBar().getProgressBar().getHealthRectangle());
         root.getChildren().add(player1.getBar().getProgressBar().getFuryRectangle());
         player1.getBar().updateFury(0);
-        Image img2 = new Image(new FileInputStream("src/main/resources/characters/player3/idle/Idle_000.png"));
-        Character player2 = new Character(img2, false,3);
+        Character player2 = new Character(new Image(new FileInputStream("src/main/resources/characters/player3/idle/Idle_000.png")), false,3);
         player2.setX(W-SPAWN_DISTANCE);
         player2.setY(Floor.FLOOR_LINE-player2.getImage().getHeight());
         root.getChildren().add(player2.getBar().getProgressBar().getHealthRectangle());
@@ -81,8 +79,8 @@ public final class Main extends Application {
         
         animation1 = new AnimatedImage(player1, 2);
         animation2 = new AnimatedImage(player2, 3);
-        // Istantiate controllers for Characters and screen updater
         
+        // Istantiate controllers for Characters and screen updater
         CharacterView cv1= new CharacterView(gc,animation1);
         CharacterView cv2= new CharacterView(gc,animation2);
         
@@ -97,10 +95,8 @@ public final class Main extends Application {
         PlayerController ctrl2 = new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.L,KeyCode.Z, KeyCode.O, atk2);
         ctrl2.register(scene);
         
-       
         final long startNanoTime = System.nanoTime();
         System.out.println(System.nanoTime());
-        
         
         new AnimationTimer() {
             
@@ -119,7 +115,7 @@ public final class Main extends Application {
                 double elapsedSeconds = elapsedNanoSeconds / 1_000_000_000.0;
 
                 // background image clears canvas
-                gc.drawImage(background, 0, 0,W,H);
+                gc.drawImage(bg.getImage(), 0, 0,W,H);
                 gc.drawImage(floor.getImage(), 0, floor.getY(),floor.getWidth(),floor.getHeight());
 
                 // we use the settings class to update the sprites coordinates and their
