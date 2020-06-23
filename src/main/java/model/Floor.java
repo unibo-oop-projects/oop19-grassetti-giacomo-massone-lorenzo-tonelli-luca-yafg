@@ -6,93 +6,56 @@
  */
 package model;
 
-import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
+import view.gamefield.Sprite;
 
-public class Floor{
-    private String path;
-    private Image floor_image;
-    private ImageView floor;
+public class Floor extends Sprite{
+    
     public final static int FLOOR_LINE=(int) application.Main.H-185; 
+    
     /**
      * Constructor 
      * Set position (x,y), height and width.
      * @param path required
      * @throws FileNotFoundException if path is not valid.
      */
-    public Floor(String path) throws FileNotFoundException {
-     this.path = path.toString();
-     try {
-         this.floor_image = new Image(new FileInputStream(this.path));
-         this.floor = new ImageView(this.floor_image);
-     }catch(FileNotFoundException e) {
-         
-     }catch(NullPointerException e) {
-         
-     }
-    
-     
-     
-     
-     //Setting the position of the image 
-     //floor.setX(0);
-     //floor.setY(500);
+    public Floor(Image image) throws FileNotFoundException {
+     super(0, 0, image);
      
      //setting the fit height and width of the image view 
-     floor.setFitHeight(300);
+     this.getImageView().setFitHeight(300);
      
      //Setting the preserve ratio of the image view 
-     floor.setPreserveRatio(true);  
+     this.getImageView().setPreserveRatio(true);  
     }
     
-    /** @return the ImageView related to the path */
-    public ImageView getImageView() {
-        return this.floor;
-    }
-    
-    /** @return the Image related to the path */
-    public Image getImage() {
-        return this.floor_image;
-    }
-    
-    /** set position x of the Floor */
-    public void setX(double value){
-        this.floor.setX(value);
-    }
-    
-    /** v position y of the Floor */
-    public void setY(double value){
-        this.floor.setY(value);
-    }
-    
-    /** @return position x of the Floor */
-    public double getX() {
-        return this.floor.getX();
-    }
-    
-    /** @return position y of the Floor */
-    public double getY() {
-        return this.floor.getY();
-    }
-    
+    @Override
     /** @return width of the Floor */
     public double getWidth() {
-        return this.floor.getFitWidth();
+        return getImageView().getFitWidth();
     }
     
+    @Override
     /** @return height of the Floor */
     public double getHeight() {
-        return this.floor.getFitHeight();
+        return getImageView().getFitHeight();
     }
     
+    @Override
+    /**
+     * Set the Height of the Floor
+     */
     public void setHeight(double value) {
-        this.floor.setFitHeight(value);
+        getImageView().setFitHeight(value);
     }
     
+    @Override
+    /**
+     * Set the Width of the Floor
+     */
     public void setWidth(double value) {
-        this.floor.setFitWidth(value);
+        getImageView().setFitWidth(value);
     }
 
     
