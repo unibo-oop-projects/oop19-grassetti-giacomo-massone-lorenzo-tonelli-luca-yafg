@@ -35,9 +35,7 @@ public final class Main extends Application {
 
         stage.setTitle("YAFG");
         
-        //MediaSound.Sounds.MUSIC_FIGHT.getMediaPath(Sounds.MUSIC_FIGHT).play();
         MediaSound.Sounds.MUSIC_FIGHT.playMedia(Sounds.MUSIC_FIGHT);
-        
         
         Group root = new Group();
         Scene scene = new Scene(root);

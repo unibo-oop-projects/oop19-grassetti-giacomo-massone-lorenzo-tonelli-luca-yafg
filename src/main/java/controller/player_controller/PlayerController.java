@@ -67,8 +67,6 @@ public class PlayerController {
                 player.setOrientation(true);
             }
             if (e.getCode() == upKey) {
-                MediaSound.Sounds.JUMP.playMedia(Sounds.JUMP);
-                //MediaSound.Sounds.JUMP.getMediaPath((Sounds.JUMP)).play();
                 player.setUp(true);
             }
             if (e.getCode() == downKey)

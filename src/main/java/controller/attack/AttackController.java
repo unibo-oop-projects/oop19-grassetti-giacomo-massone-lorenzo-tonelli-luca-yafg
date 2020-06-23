@@ -9,6 +9,8 @@ package controller.attack;
 import controller.Settings;
 import javafx.scene.paint.Color;
 import model.Character;
+import model.MediaSound;
+import model.MediaSound.Sounds;
 
 public class AttackController {
     
@@ -46,8 +48,10 @@ public class AttackController {
     public int attack(Type type) {
         switch (type) {
         case Light:
+            MediaSound.Sounds.L_ATTACK.playSound(Sounds.L_ATTACK);
             return this.la.hit();
         case Strong:
+            MediaSound.Sounds.S_ATTACK.playSound(Sounds.S_ATTACK);
             return this.sa.hit();
         case Special:
             System.out.println("Fury: " + this.c1.getBar().getFuryCapacity());
