@@ -65,9 +65,15 @@ public class CharacterView {
             case Idle:
                 frame=animation.getIdleFrame(elapsedSeconds);
                 break;
+            case Dead:
+                frame=animation.getDeadFrame(elapsedSeconds);
+                break;
+            default:
+                frame=animation.getIdleFrame(elapsedSeconds);
+                break;
         }
-        li.add(frame.getHeight());
-        li.add(frame.getWidth());
+        li.add(0,(frame.isError())?(double)0:frame.getHeight());
+        li.add(1,(frame.isError())?(double)0:frame.getHeight());
         this.printCharacter(frame, position, orientation);
         return li;
     }

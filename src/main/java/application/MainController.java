@@ -1,6 +1,7 @@
 package application;
 
 
+import java.io.FileNotFoundException;
 import java.util.List;
 import java.util.Optional;
 
@@ -49,8 +50,14 @@ public class MainController {
                     // representation on screen
                     actual.getSt1().updateCharacterPosition(actual.getPlayer1(), actual.getPlayer2(), elapsedSeconds);
                     actual.getSt2().updateCharacterPosition(actual.getPlayer2(), actual.getPlayer1(), elapsedSeconds);
-                    actual.getSt1().drawPlayer(t,actual.getPlayer1());
-                    actual.getSt2().drawPlayer(t,actual.getPlayer2());
+                    try {
+                        actual.getSt1().drawPlayer(t,actual.getPlayer1());
+                        actual.getSt2().drawPlayer(t,actual.getPlayer2());
+                    } catch (FileNotFoundException e) {
+                        // TODO Auto-generated catch block
+                        e.printStackTrace();
+                    }
+                    
                     
                     lastUpdate = currentNanoTime;
                 }
