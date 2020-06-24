@@ -26,20 +26,6 @@ public final class Main extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-
-//        List<String> li=new LinkedList <>();
-//        li.add("3");
-//        li.add("0");
-//        MainController mc=new MainController(li, "graveyard", stage);
-//        AnimationTimer at=mc.getGameStage();
-//                
-//        if(at!=null) {
-//            at.start();
-//            stage.show();
-//        }
-//        Group root = new Group();
-//        Scene scene = new Scene(root);
-//        stage.setScene(scene);
         stage.setTitle("YAFG");
         stage.show();
         MainMenuController controller = new MainMenuController(new GameViewFactoryFX(stage), stage);

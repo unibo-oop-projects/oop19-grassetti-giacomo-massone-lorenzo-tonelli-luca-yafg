@@ -86,7 +86,7 @@ public class MainController {
                         }
                     }else {
                         MainController.gameFinished=true;
-                        actual.getStage().hide();
+                        //actual.getStage().hide();
                         
                         this.stop();
                         
