@@ -1,8 +1,6 @@
 package application;
 
-import java.util.LinkedList;
 import java.util.List;
-
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.stage.Stage;

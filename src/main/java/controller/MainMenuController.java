@@ -1,16 +1,10 @@
 package controller;
 
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
-
 import com.sun.javafx.collections.ObservableMapWrapper;
-
-import application.GameApplication;
-import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.collections.ObservableMap;
-import javafx.scene.Group;
 import javafx.stage.Stage;
 import view.factory.GameViewFactory;
 
