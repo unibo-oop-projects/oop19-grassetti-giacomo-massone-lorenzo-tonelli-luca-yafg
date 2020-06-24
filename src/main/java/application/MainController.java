@@ -50,6 +50,7 @@ public class MainController {
      */
     public AnimationTimer getGameStage() {
         if(actualGame.isPresent()) {
+            MediaSound.Sounds.MUSIC_MENU.stopLastMediaPlayer();
             MediaSound.Sounds.MUSIC_FIGHT.playMedia(Sounds.MUSIC_FIGHT);
             return new AnimationTimer() {
                 
@@ -87,7 +88,7 @@ public class MainController {
                     }else {
                         MainController.gameFinished=true;
                         //actual.getStage().hide();
-                        
+                        actual.getStage().hide();
                         this.stop();
                         
                         

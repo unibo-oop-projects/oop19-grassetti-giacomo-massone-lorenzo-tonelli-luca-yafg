@@ -3,6 +3,11 @@
  * @ Luca Tonelli
  */
 package controller.attack;
+/**
+ * @author Lorenzo Massone
+ * @author Giacomo Grassetti
+ *
+ */
 
 import model.Character;
 import javafx.concurrent.Service;

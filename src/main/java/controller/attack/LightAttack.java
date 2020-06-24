@@ -1,5 +1,9 @@
 package controller.attack;
 
+/**
+ * @author Lorenzo Massone
+ * @author Giacomo Grassetti
+ */
 import javafx.scene.paint.Color;
 import model.Character;
 import model.MediaSound;

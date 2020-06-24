@@ -5,6 +5,8 @@ import java.net.URL;
 import controller.MainMenuController;
 import javafx.application.Application;
 import javafx.stage.Stage;
+import model.MediaSound;
+import model.MediaSound.Sounds;
 import view.factory.GameViewFactoryFX;
 
 
@@ -19,6 +21,8 @@ public final class Main extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
+
+        MediaSound.Sounds.MUSIC_MENU.playMedia(Sounds.MUSIC_MENU);
         stage.setTitle("YAFG");
         stage.show();
         MainMenuController controller = new MainMenuController(new GameViewFactoryFX(stage), stage);

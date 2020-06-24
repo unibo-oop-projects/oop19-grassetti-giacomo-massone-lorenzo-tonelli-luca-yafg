@@ -1,6 +1,12 @@
 package model;
 
+/**
+ * @author Giacomo Grassetti
+ * this class handles all the audio files in the game.
+ */
+
 import java.io.File;
+
 import javafx.concurrent.Service;
 import javafx.concurrent.Task;
 import javafx.scene.media.AudioClip;
@@ -16,8 +22,8 @@ public abstract class MediaSound {
            S_HIT("src/main/resources/sounds/oof_errape.mp3"),
            JUMP("src/main/resources/sounds/jump.wav"),
            MUSIC_FIGHT("src/main/resources/sounds/musicFight.mp3"),
-           MUSIC_MENU(""),
-           DEATH(""),
+           MUSIC_MENU("src/main/resources/sounds/musicMenu.mp3"),
+           DEATH("src/main/resources/sounds/death.mp3"),
            SPECIAL_MOVE_0("src/main/resources/sounds/s_move_0.wav"),
            SPECIAL_MOVE_1("src/main/resources/sounds/s_move_1.wav"),
            SPECIAL_MOVE_2("src/main/resources/sounds/s_move_2.wav"),
@@ -25,16 +31,30 @@ public abstract class MediaSound {
            
            private String sound;
            private MediaPlayer mp;
+           private MediaPlayer lastService;
            
+           /**
+            * Enum Sounds costructor's
+            * @param soundPath: path of audio file
+            */
            private Sounds(String soundPath) {
                this.sound = soundPath;
            }
            
+           /**
+            * get path of media
+            * @param type: type of Enum Sounds
+            * @return new MediaPlayer instance
+            */
            public MediaPlayer getMediaPath(Sounds type) {
                return new MediaPlayer(new Media(new File(this.sound).toURI().toString()));
            }
            
-           
+           /**
+            * Thread to start music file
+            * @param type: type of Enum Sounds
+         * @return 
+            */
            public void playMedia(Sounds type) {
                Service <Void> playMedia=new Service<Void>() {
                    @Override
@@ -42,6 +62,7 @@ public abstract class MediaSound {
                        return new Task<Void>() {
                            protected Void call() throws Exception {
                                mp = new MediaPlayer(new Media(new File(sound).toURI().toString()));
+                               lastService = mp;
                                mp.setVolume(0.1);
                                mp.play();
                                return null;
@@ -52,7 +73,10 @@ public abstract class MediaSound {
                playMedia.restart();
            }
            
-           
+           /**
+            * Thread to start audio clip
+            * @param type: type of Enum Sounds
+            */
            public void playSound(Sounds type) {
                Service <Void> playSound=new Service<Void>() {
                    @Override
@@ -67,6 +91,13 @@ public abstract class MediaSound {
                    }
                };
                playSound.restart();
+           }
+           
+           /**
+            * Stop last MediaPlayer object started
+            */
+           public void stopLastMediaPlayer() {
+               this.lastService.stop();
            }
            
            

@@ -1,5 +1,9 @@
 package view.gamefield;
-
+/**
+ * this is the view class of Indicator.
+ * @author Giacomo Grassetti
+ * @version 1.4
+ */
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
@@ -10,6 +14,13 @@ public class IndicatorView {
     private Rectangle healthbar;
     private Rectangle furybar;
     
+    /**
+     * IndicatorView Constructor's
+     * @param width:
+     * @param heigh
+     * @param color
+     * @param player1: true if is the first player
+     */
     public IndicatorView(double width, double heigh, Paint color, boolean player1) {
         if(player1) {
             
@@ -23,11 +34,16 @@ public class IndicatorView {
             this.furybar.setFill(Color.BLUE);
         }     
     }
-
+     /**
+      * @return healthbar 
+      */
     public Rectangle getHealthRectangle() {
         return this.healthbar;
     }
     
+    /**
+     * @return furybar 
+     */
     public Rectangle getFuryRectangle() {
         return this.furybar;
     }
