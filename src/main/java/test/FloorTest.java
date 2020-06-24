@@ -7,7 +7,6 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import javafx.scene.image.Image;
-import model.Background;
 import model.Floor;
 
 
