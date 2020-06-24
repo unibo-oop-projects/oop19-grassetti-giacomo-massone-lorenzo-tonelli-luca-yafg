@@ -1,10 +1,7 @@
 package test;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.lang.IllegalArgumentException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
