@@ -4,6 +4,7 @@
  * Getter and Setter included
  * @author Giacomo Grassetti
  * @author Lorenzo Massone
+ * @author Luca Tonelli
  * @version 1.1 
  * 
  */
@@ -14,7 +15,7 @@ import java.io.FileNotFoundException;
 import javafx.scene.image.Image;
 import view.gamefield.Sprite;
 
-public class Character extends Sprite{
+public class Character extends Sprite {
 
     private Indicator bar;
 
@@ -29,7 +30,8 @@ public class Character extends Sprite{
     private boolean lightAttacking;
     private boolean strongAttacking;
     private boolean jump = false;
-    private boolean specialAttack = false;
+
+
     private boolean furyFull = true;
     private boolean player1;
     private double imageWidth;
@@ -43,21 +45,32 @@ public class Character extends Sprite{
     /**
      * MOVEMENT CONSTANTS [ already moved ]
      */
+
+
+    private boolean specialMove = false;
+
+    // dati inerenti tutti i personaggi se non sbaglio quindi spostabili
+    private boolean orientation = true;
+
     private double speed_jump = 6;
     private final double def_speed_jump = 6;
     private double SPEED = 350; // pixels/second
     private final double def_speed = 350;
     private final String id;
     
+
     /**
      * Constructor Set position (x,y), height and width.
      * 
      * @param path,
      * @param minX,
-     *                  @param minY, @param maxX, @param maxY
+     * @param minY,
+     * @param maxX,
+     * @param maxY
      * @throws FileNotFoundException
      *                                   if path is not valid.
      */
+
 
     public Character(Image image, boolean player1, String id) throws FileNotFoundException {
         super(0,0,image);
@@ -70,6 +83,7 @@ public class Character extends Sprite{
         this.setImageWidth(this.getImage().getWidth());
         
 
+
         // Setting the preserve ratio of the image view default
         this.getImageView().setPreserveRatio(true);
 
@@ -77,59 +91,53 @@ public class Character extends Sprite{
         // setting the fit height and width of the image view default
         this.getImageView().setFitHeight(400);
         this.getImageView().setFitWidth(200);
-        
+
+
+        // Stesso di sopra, si può togliere?
         // Setting the preserve ratio of the image view default
         this.getImageView().setPreserveRatio(true);
 
-        this.bar = new Indicator(100,player1);
-        
-        if(!player1)
-            this.orientation=false;
-    }
+        this.bar = new Indicator(100, player1);
 
-    // CHARACTER VISUALIZATION
+        if (!player1)
+            this.orientation = false;
+    }
 
     public Indicator getBar() {
         return this.bar;
     }
 
     /**
-     * FACE ORIENTATION
-     * 
+     * @return jump speed of the Character
      */
-    private boolean orientation = true;
-
-    // CHARACTER POSITION MANAGEMENT [ already moved in CharacterMovement ]
-
-    /**
-     * 
-     * @param value
-     *                     of the character in a "clamped" moment
-     * @param minValue
-     *                     is the minimum our value could be
-     * @param maxValue
-     *                     is the maximum our value could be
-     * 
-     * @return value if it is a legal position, otherwise minValue or maxValue based
-     *         on context.
-     */
-   
-
-    /** @return jump speed of the Character */
     public double getJumpSpeed() {
         return this.speed_jump;
     }
 
-    /** set the jump speed of the character */
+    /**
+     * Sets the JumpSpeed of the character
+     * 
+     * @param value
+     *                  is the JumpSpeed that has to be set
+     */
     public void setJumpSpeed(final double value) {
         this.speed_jump = value;
     }
 
-    /** @return the speed of the Character */
+    /**
+     * A method to return the current speed of the Character
+     * 
+     * @return the current speed of the Character
+     */
     public synchronized double getSpeed() {
         return this.SPEED;
     }
-    
+
+    /**
+     * A method to get the default speed of the Character
+     * 
+     * @return the default speed of the Character
+     */
     public synchronized double getDefaultSpeed() {
         return this.def_speed;
     }
@@ -144,107 +152,235 @@ public class Character extends Sprite{
         this.SPEED = d;
     }
 
-    // FLAGS MANAGEMENT
-
     /**
-     * A set of methods to get and set the current direction of the character.
+     * A method to check if the current direction of the Character is Up
      * 
+     * @return true if is directed Up, otherwhise false.
      */
     public final boolean isUp() {
         return up;
     }
 
+    /**
+     * A method to set the directional flag "Up" of the Character
+     * 
+     * @param up
+     *               is the boolean that the up flag has to be set to.
+     */
     public final void setUp(boolean up) {
         this.up = up;
     }
 
+    /**
+     * A method to check if the current direction of the Character is Down
+     * 
+     * @return true if the Character is directed Down, otherwhise false.
+     */
     public final boolean isDown() {
         return down;
     }
 
+    /**
+     * A method to set the directional flag "Dowm" of the Character
+     * 
+     * @param down
+     *                 is the boolean that the down flag has to be set to.
+     */
     public final void setDown(boolean down) {
         this.down = down;
     }
 
+    /**
+     * A method to check if the current direction of the Character is Left
+     * 
+     * @return true if the Character is directed Left, otherwhise false.
+     */
     public final boolean isLeft() {
         return left;
     }
 
+    /**
+     * A method to set the directional flag "Left" of the Character
+     * 
+     * @param left
+     *                 the Character is the boolean that the up flag has to be set
+     *                 to.
+     */
     public final void setLeft(boolean left) {
         this.left = left;
     }
 
+    /**
+     * A method to check if the current direction of the Character is Right
+     * 
+     * @return true if is directed Right, otherwhise false.
+     */
     public final boolean isRight() {
         return right;
     }
 
+    /**
+     * A method to set the directional flag "Right" of the Character
+     * 
+     * @param right
+     *                  is the boolean that the right flag has to be set to.
+     */
     public final void setRight(boolean right) {
         this.right = right;
     }
 
+    /**
+     * A method to check if the Character is doing the LightAttack
+     * 
+     * @return true if the Character is doing that, otherwhise false.
+     */
     public final boolean isLightAttacking() {
         return lightAttacking;
     }
 
+    /**
+     * A method to set the offensive flag "lightAttacking" of the Character
+     * 
+     * @param attack
+     *                   is the boolean that the lightAttacking flag has to be set
+     *                   to.
+     */
     public final void setLightAttacking(boolean attack) {
         this.lightAttacking = attack;
     }
-    
+
+    /**
+     * A method to check if the Character is doing the StrongAttack
+     * 
+     * @return true if the Character is doing that, otherwhise false.
+     */
     public final boolean isStrongAttacking() {
         return strongAttacking;
     }
 
+    /**
+     * A method to set the offensive flag "strongAttacking" of the Character
+     * 
+     * @param attack
+     *                   is the boolean that the strongAttacking flag has to be set
+     *                   to.
+     */
     public final void setStrongAttacking(boolean attack) {
         this.strongAttacking = attack;
     }
-    
+
+    /**
+     * A method to set the directional flag "up" of the Character
+     * 
+     * @param up
+     *               is the boolean that the up flag has to be set to.
+     */
     public final void setJumping(boolean up) {
         this.up = up;
     }
 
+    /**
+     * A method to check if the current direction of the Character is Jumping
+     * 
+     * @return true if the Character is jumping, otherwhise false.
+     */
     public final boolean getJumpStatement() {
         return this.jump;
     }
 
+    /**
+     * A method to set the directional flag "Jump" of the Character
+     * 
+     * @param up
+     *               is the boolean that the up flag has to be set to.
+     */
     public final void setJumpStatement(final boolean value) {
         this.jump = value;
     }
-    
-    public void setDead() {
+
+
+    /**
+     * A method to check if the Character is doing the SpecialMove
+     * 
+     * @return true if the Character is doing that, otherwhise false.
+     */
+    public boolean isSpecialMoving() {
+        return specialMove;
     }
 
-    public boolean isSpecialAttack() {
-        return specialAttack;
+    /**
+     * A method to set the offensive flag "specialAttack" of the Character
+     * 
+     * @param specialMove
+     *                        is the boolean that the specialMove flag has to be set
+     *                        to.
+     */
+    public void setSpecialAttack(boolean specialMove) {
+        this.specialMove = specialMove;
     }
 
-    public void setSpecialAttack(boolean specialAttack) {
-        this.specialAttack = specialAttack;
-    }
-
+    /**
+     * A method to check if the the Fury indicator is full
+     * 
+     * @return true if it is , otherwhise false.
+     */
     public boolean isFuryFull() {
         return furyFull;
     }
 
+    /**
+     * A method to set the furyfull flag
+     * 
+     * @param furyFull
+     *                     is the boolean that the furyFull flag has to be set to.
+     */
     public void setFuryFull(boolean furyFull) {
         this.furyFull = furyFull;
     }
 
+    /**
+     * A method to check the current orientation of the Character
+     * 
+     * @return true if is directed Right, otherwhise false.
+     */
     public final boolean isOrientation() {
         return orientation;
     }
 
+    /**
+     * A method to set the orientation of the character
+     * 
+     * @param orientation
+     *                        is the value the flag orientation has to be set to
+     */
     public final void setOrientation(final boolean orientation) {
         this.orientation = orientation;
     }
 
+    
+    /**
+     * A method to get the current Id of the Character
+     * 
+     * @return the ID of the Character
+     */
     public String getId() {
         return this.id;
     }
 
+    /**
+     * A method to check if the current Character is the Player1
+     * 
+     * @return true if is directed Down, otherwhise false.
+     */
     public boolean isPlayer1() {
         return player1;
     }
 
+    /**
+     * A method to set the Default Jump Speed of the Character
+     * 
+     * @return def_speed_jump
+     */
     public double getDef_speed_jump() {
         return def_speed_jump;
     }

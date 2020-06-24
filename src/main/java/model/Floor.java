@@ -30,13 +30,13 @@ public class Floor extends Sprite{
      this.getImageView().setPreserveRatio(true);  
     }
     
-    @Override
+    
     /** @return width of the Floor */
     public double getWidth() {
         return getImageView().getFitWidth();
     }
     
-    @Override
+    
     /** @return height of the Floor */
     public double getHeight() {
         return getImageView().getFitHeight();
