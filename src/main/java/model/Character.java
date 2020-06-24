@@ -61,6 +61,9 @@ public class Character extends Sprite {
             this.orientation = false;
     }
 
+    /**
+     * @return Indicator bar
+     */
     public Indicator getBar() {
         return this.bar;
     }
