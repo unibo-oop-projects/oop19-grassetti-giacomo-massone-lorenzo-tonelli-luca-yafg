@@ -12,6 +12,8 @@ import javafx.application.Application;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import model.MediaSound;
+import model.MediaSound.Sounds;
 import view.factory.GameViewFactoryFX;
 
 
@@ -27,6 +29,7 @@ public final class Main extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 
+          MediaSound.Sounds.MUSIC_MENU.playMedia(Sounds.MUSIC_MENU);
 //        List<String> li=new LinkedList <>();
 //        li.add("3");
 //        li.add("0");
