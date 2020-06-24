@@ -15,7 +15,6 @@ import model.MediaSound.Sounds;
 
 public class MainController {
     
-    private static boolean gameFinished=false;
     private Optional<Game> actualGame=Optional.empty();
     
     /**
@@ -56,11 +55,11 @@ public class MainController {
                 
                 private long lastUpdate = 0;
                 private Game actual=actualGame.get();
-    
+                private boolean newGameCreated = false;
                 public void handle(long currentNanoTime) {
                     if(actual.getSettings1().isRunGame()&&actual.getSettings2().isRunGame()) {
                     // The first iteration our Animation Timer does
-                        if (lastUpdate == 0) {
+                        if (lastUpdate == 0) { 
                             lastUpdate = currentNanoTime;
                             return;
                         }
@@ -86,10 +85,17 @@ public class MainController {
                             e.printStackTrace();
                         }
                     }else {
-                        MainController.gameFinished=true;
-                        //actual.getStage().hide();
-                        actual.getStage().hide();
-                        this.stop();
+                        if(!this.newGameCreated) {
+                            this.newGameCreated=true; 
+                            try {
+                                new Main().start(new Stage());
+                            } catch (Exception ex) {
+                                ex.printStackTrace();
+                            }
+                            actual.getStage().close();
+                            this.stop();
+                        }
+                        
                         
                         
                     }
@@ -101,4 +107,6 @@ public class MainController {
         }
         return null;
     }
+
+   
 }

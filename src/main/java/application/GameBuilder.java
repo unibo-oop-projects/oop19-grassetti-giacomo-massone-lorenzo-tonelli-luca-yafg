@@ -41,13 +41,14 @@ public final class GameBuilder {
      */
     public GameBuilder(Stage stage) {
         this.stage=stage;
-        stage.setTitle("YAFG Fight");
+        this.stage.setTitle("YAFG Fight");
         this.root = new Group();
         this.scene = new Scene(root);
-        stage.setScene(scene);
+        this.stage.setScene(scene);
         this.canvas = new Canvas(W, H);
         this.root.getChildren().add(this.canvas);
         this.gc = canvas.getGraphicsContext2D();
+        this.stage.setResizable(false);
 
       
     }
