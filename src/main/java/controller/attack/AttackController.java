@@ -14,10 +14,9 @@ import model.MediaSound.Sounds;
 
 public class AttackController {
 
-    // per gli attacchi che con una spada da una distanza maggiore
     private final static int SWORD_COLLISION = 40;
-    private LightAttack la;
-    private StrongAttack sa;
+    private Attack la;
+    private Attack sa;
     private SpecialMove sm;
     private static Settings s;
     private Character c1;
