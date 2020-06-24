@@ -1,3 +1,10 @@
+/**
+ * A class which manages to use of the correct images during attacks and other movements.
+ * Attacks and movements work on different principles: 
+ * attacks are indipendent from the elapsed time since when an attack key is pressed all the animation has to be performed,
+ * while movements depend on the elapsed time since the last cycle of the AnimationTimer
+ * @author Lorenzo Massone
+ */
 package controller.animations;
 
 import java.io.File;
@@ -78,8 +85,8 @@ public class AnimatedImage {
     /**
      * Gets the right attack state frame.
      * 
-     * @param index.get()
-     *                        is the index of the correct frame
+     * @param id
+     *               is the index of the correct frame
      * @return the right attack frame
      */
     public Image getLightAttackFrame(int id) {
@@ -107,18 +114,18 @@ public class AnimatedImage {
     /**
      * Gets the right attack state frame.
      * 
-     * @param index
-     *                  is the index of the correct frame
-     * @return
+     * @param id
+     *               is the index of the correct frame
+     * @return the correct StrongAttack frame
      */
-    public Image getStrongAttackFrame(int index) {
+    public Image getStrongAttackFrame(int id) {
         try {
-            if (index >= getStrongAtkSize()) {
+            if (id >= getStrongAtkSize()) {
                 this.player.setStrongAttacking(false);
             } else {
                 this.player.setStrongAttacking(true);
             }
-            return strongAtk.get(index);
+            return strongAtk.get(id);
         } catch (IndexOutOfBoundsException e) {
         }
         return null;
@@ -160,9 +167,10 @@ public class AnimatedImage {
      * initialize the list of frames
      * 
      * @param list
-     *                     is the list containing all the paths of the images
+     *                 is the list containing all the paths of the images describing
+     *                 a type of move for player that is going to be initialized
      * @param id
-     *                     is the ID of the player that is going to be initialized
+     *                 is the ID of the player that is going to be initialized
      * @return the List of Images that have to be used
      */
     private List<Image> initImage(List<String> list, String id) {
@@ -182,29 +190,27 @@ public class AnimatedImage {
      * actions of the player.
      * 
      * @param id
-     *                     is the number representing the player that we want to use
+     *               is the number representing the player that we want to
+     *               initialize
      * @throws FileNotFoundException
      *                                   if the method cannot find the Images
      */
     public void initImageList(String id) throws FileNotFoundException {
-        this.idle = initImage(Collections.nCopies(
-                new File("src/main/resources/characters/player" + id + "/idle").listFiles().length, idlePath),
+        this.idle = initImage(
+                Collections.nCopies(new File("src/main/resources/characters/player" + id + "/idle").listFiles().length, idlePath),
                 id);
-        this.walk = initImage(Collections.nCopies(
-                new File("src/main/resources/characters/player" + id + "/walk").listFiles().length, walkPath),
+        this.walk = initImage(
+                Collections.nCopies(new File("src/main/resources/characters/player" + id + "/walk").listFiles().length, walkPath),
                 id);
-        this.lightAtk = initImage(Collections.nCopies(
-                new File("src/main/resources/characters/player" + id + "/attack").listFiles().length,
-                lightAtkPath), id);
+        this.lightAtk = initImage(Collections
+                .nCopies(new File("src/main/resources/characters/player" + id + "/attack").listFiles().length, lightAtkPath), id);
         this.strongAtk = initImage(Collections.nCopies(
-                new File("src/main/resources/characters/player" + id +"/strong_attack").listFiles().length,
-                strongAtkPath), id);
-        this.jump = initImage(Collections.nCopies(
-                new File("src/main/resources/characters/player" + id + "/jump").listFiles().length, jumpPath),
+                new File("src/main/resources/characters/player" + id + "/strong_attack").listFiles().length, strongAtkPath), id);
+        this.jump = initImage(
+                Collections.nCopies(new File("src/main/resources/characters/player" + id + "/jump").listFiles().length, jumpPath),
                 id);
-        this.dead = initImage(Collections.nCopies(
-                new File("src/main/resources/characters/player" + id + "/dead").listFiles().length, deathPath),
-                id);
+        this.dead = initImage(Collections
+                .nCopies(new File("src/main/resources/characters/player" + id + "/dead").listFiles().length, deathPath), id);
     }
 
 }

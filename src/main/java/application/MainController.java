@@ -15,7 +15,6 @@ import model.MediaSound.Sounds;
 
 public class MainController {
     
-    private static boolean gameFinished=false;
     private Optional<Game> actualGame=Optional.empty();
     
     /**
@@ -24,6 +23,7 @@ public class MainController {
      * @param background the string that represent the background and floor that is chosen
      * @param stage the stage to use for the game
      */
+
     public MainController(final List<String> li, String background, Stage stage) {
         this.createNewGame(li, background, stage);
     }
@@ -34,6 +34,7 @@ public class MainController {
      * @param background the string that represent the background and floor that is chosen
      * @param stage the stage to use for the game
      */
+
     private void createNewGame(final List<String> li, String background, Stage stage) {
         this.actualGame=Optional.ofNullable(GameBuilder.newBuilder(stage)
                                                .background(background)
@@ -48,16 +49,17 @@ public class MainController {
      */
     public AnimationTimer getGameStage() {
         if(actualGame.isPresent()) {
+            MediaSound.Sounds.MUSIC_MENU.stopLastMediaPlayer();
             MediaSound.Sounds.MUSIC_FIGHT.playMedia(Sounds.MUSIC_FIGHT);
             return new AnimationTimer() {
                 
                 private long lastUpdate = 0;
                 private Game actual=actualGame.get();
-    
+                private boolean newGameCreated = false;
                 public void handle(long currentNanoTime) {
                     if(actual.getSettings1().isRunGame()&&actual.getSettings2().isRunGame()) {
                     // The first iteration our Animation Timer does
-                        if (lastUpdate == 0) {
+                        if (lastUpdate == 0) { 
                             lastUpdate = currentNanoTime;
                             return;
                         }
@@ -68,7 +70,7 @@ public class MainController {
         
                         
                         // background image clears canvas
-                        actual.getGraphicsContext().drawImage(actual.getBackground(), 0, 0,GameBuilder.W,GameBuilder.H);
+                        actual.getGraphicsContext().drawImage(actual.getBackground().getImage(), actual.getBackground().getX(), actual.getBackground().getY(),GameBuilder.W,GameBuilder.H);
                         actual.getGraphicsContext().drawImage(actual.getFloor().getImage(), 0, actual.getFloor().getY(),actual.getFloor().getWidth(),actual.getFloor().getHeight());
         
                         // we use the settings class to update the sprites coordinates and their
@@ -83,10 +85,18 @@ public class MainController {
                             e.printStackTrace();
                         }
                     }else {
-                        MainController.gameFinished=true;
-                        actual.getStage().hide();
+                        if(!this.newGameCreated) {
+                            this.newGameCreated=true; 
+                            MediaSound.Sounds.MUSIC_FIGHT.stopLastMediaPlayer();
+                            try {
+                                new Main().start(new Stage());
+                            } catch (Exception ex) {
+                                ex.printStackTrace();
+                            }
+                            actual.getStage().close();
+                            this.stop();
+                        }
                         
-                        this.stop();
                         
                         
                     }
@@ -98,4 +108,6 @@ public class MainController {
         }
         return null;
     }
+
+   
 }

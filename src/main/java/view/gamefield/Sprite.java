@@ -18,9 +18,9 @@ public class Sprite {
         this.x = x;
         this.y = y;
         this.image = image;
-        this.height = image.getHeight();
-        this.width = image.getWidth();
         this.imageView = new ImageView(image);
+        this.height = imageView.getFitHeight();
+        this.width = imageView.getFitWidth();
     }
 
     public double getWidth() {
@@ -39,12 +39,20 @@ public class Sprite {
         this.height = height;
     }
     
+    public double getImageWidth() {
+        return this.image.getWidth();
+    }
+
+    public double getImageHeight() {
+        return this.image.getHeight();
+    }
+    
     public void setX(double x) {
-        this.x = x;
+        this.x=x;
     }
 
     public void setY(double y) {
-        this.y = y;
+        this.y=y;
     }
 
     protected void setImage(Image image) {
