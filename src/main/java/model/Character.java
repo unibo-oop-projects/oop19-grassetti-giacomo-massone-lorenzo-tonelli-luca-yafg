@@ -19,10 +19,6 @@ public class Character extends Sprite {
 
     private Indicator bar;
 
-    /**
-     * DIRECTION FLAGS Booleans indicative of the direction our character is
-     * pointing to.
-     */
     private boolean up;
     private boolean down;
     private boolean left;
@@ -31,25 +27,12 @@ public class Character extends Sprite {
     private boolean strongAttacking;
     private boolean jump = false;
 
-
     private boolean furyFull = true;
     private boolean player1;
     private double imageWidth;
-    private double imageHeight; 
-
-
-
-
-    
-
-    /**
-     * MOVEMENT CONSTANTS [ already moved ]
-     */
-
+    private double imageHeight;
 
     private boolean specialMove = false;
-
-    // dati inerenti tutti i personaggi se non sbaglio quindi spostabili
     private boolean orientation = true;
 
     private double speed_jump = 6;
@@ -57,43 +40,20 @@ public class Character extends Sprite {
     private double SPEED = 350; // pixels/second
     private final double def_speed = 350;
     private final String id;
-    
-
-    /**
-     * Constructor Set position (x,y), height and width.
-     * 
-     * @param path,
-     * @param minX,
-     * @param minY,
-     * @param maxX,
-     * @param maxY
-     * @throws FileNotFoundException
-     *                                   if path is not valid.
-     */
-
 
     public Character(Image image, boolean player1, String id) throws FileNotFoundException {
-        super(0,0,image);
+        super(0, 0, image);
 
-        this.id=id;
-        this.player1=player1;
-        
-        // setting the fit height and width of the image view default
+        this.id = id;
+        this.player1 = player1;
+
         this.setImageHeight(this.getImage().getHeight());
         this.setImageWidth(this.getImage().getWidth());
-        
 
-
-        // Setting the preserve ratio of the image view default
         this.getImageView().setPreserveRatio(true);
 
-
-        // setting the fit height and width of the image view default
         this.getImageView().setFitHeight(400);
         this.getImageView().setFitWidth(200);
-
-
-
 
         this.bar = new Indicator(100, player1);
 
@@ -296,7 +256,6 @@ public class Character extends Sprite {
         this.jump = value;
     }
 
-
     /**
      * A method to check if the Character is doing the SpecialMove
      * 
@@ -355,7 +314,6 @@ public class Character extends Sprite {
         this.orientation = orientation;
     }
 
-    
     /**
      * A method to get the current Id of the Character
      * 
@@ -382,6 +340,7 @@ public class Character extends Sprite {
     public double getDef_speed_jump() {
         return def_speed_jump;
     }
+
     public void setImageWidth(double imageWidth) {
         this.imageWidth = imageWidth;
     }
@@ -397,7 +356,5 @@ public class Character extends Sprite {
     public double getImageHeight() {
         return imageHeight;
     }
-    
-    
 
 }

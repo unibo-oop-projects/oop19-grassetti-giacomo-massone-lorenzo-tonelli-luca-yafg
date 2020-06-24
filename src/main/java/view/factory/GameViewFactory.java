@@ -4,13 +4,10 @@
 package view.factory;
 
 import java.util.List;
-
 import javafx.beans.property.ObjectProperty;
 import javafx.collections.ObservableMap;
 import javafx.scene.image.Image;
-import javafx.scene.shape.Rectangle;
 import javafx.util.Pair;
-import view.gamefield.Sprite;
 //import view.gamefield.Sprite;
 import view.gameview.GameView;
 
