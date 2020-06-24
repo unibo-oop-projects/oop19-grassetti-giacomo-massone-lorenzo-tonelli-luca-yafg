@@ -87,6 +87,7 @@ public class MainController {
                     }else {
                         if(!this.newGameCreated) {
                             this.newGameCreated=true; 
+                            MediaSound.Sounds.MUSIC_FIGHT.stopLastMediaPlayer();
                             try {
                                 new Main().start(new Stage());
                             } catch (Exception ex) {
