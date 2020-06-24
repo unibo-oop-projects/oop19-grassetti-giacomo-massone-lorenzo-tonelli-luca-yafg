@@ -2,15 +2,8 @@ package application;
 
 
 import java.net.URL;
-import java.util.LinkedList;
-import java.util.List;
-
-import controller.CharacterChooserController;
 import controller.MainMenuController;
-import javafx.animation.AnimationTimer;
 import javafx.application.Application;
-import javafx.scene.Group;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
 import view.factory.GameViewFactoryFX;
 

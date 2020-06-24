@@ -12,8 +12,6 @@ import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import model.Character;
-import model.MediaSound;
-import model.MediaSound.Sounds;
 
 public class PlayerController {
 
@@ -49,8 +47,7 @@ public class PlayerController {
     }
 
     /**
-     * The method used to register keyboard inputs and to redirect the associated
-     * player. Prints used for some low level debug.
+     * The method used to handle keyboard inputs and tie them to the Scene.
      * 
      * @param scene
      *                  used to catch inputs for the character controller
@@ -133,7 +130,8 @@ public class PlayerController {
     }
 
     /**
-     * A method to update elapsedSeconds, representings the seconds from the last attack
+     * A method to update elapsedSeconds, representings the seconds from the last attack.
+     * Fundamental component of the cooldown attack system.
      */
     private void updateLightAtkTimer() {
         if (lastUpdateLight == 0) {
@@ -147,6 +145,10 @@ public class PlayerController {
         }
     }
     
+    /**
+     * A method to update elapsedSeconds, representings the seconds from the last strong attack.
+     * Fundamental component of the cooldown attack system.
+     */
     private void updateStrongAtkTimer() {
         if (lastUpdateStrong == 0) {
             lastUpdateStrong = System.nanoTime();

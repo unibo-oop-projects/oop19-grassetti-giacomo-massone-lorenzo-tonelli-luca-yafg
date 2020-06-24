@@ -5,7 +5,6 @@
 package application;
 
 import java.io.FileNotFoundException;
-
 import controller.CharacterView;
 import controller.Settings;
 import controller.animations.AnimatedImage;

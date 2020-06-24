@@ -1,6 +1,6 @@
 /**
- * An abstract class representing attack commands. It must be implemented by each character for 
- * the different types of moves he can do
+ * An interface representing attack commands. It's implemented by AttackDecorator so 
+ * the different types of moves are wrapped around a basic attack 
  * @author Lorenzo Massone
  * @version 2.0
  */
