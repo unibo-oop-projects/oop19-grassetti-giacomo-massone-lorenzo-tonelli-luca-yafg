@@ -102,20 +102,15 @@ public final class GameBuilder {
      * @param li a list of id to build (in this case the list can only generate two characters)
      * @return the GameBuilder for other buildings 
      */
-<<<<<<< HEAD
-    public GameBuilder characters(final List <Integer> li) {
-=======
+
     public GameBuilder characters(final List<String> li) {
->>>>>>> master
+
         int index=0;
         try {
             FileInputStream fi=new FileInputStream("src/main/resources/characters/player"+li.get(index)+"/idle/Idle_000.png");
             Image img1=new Image(fi);
-<<<<<<< HEAD
-            this.player1 = new Character( img1,true,li.get(index));
-=======
+
             this.player1 = new Character(img1, true, li.get(index));
->>>>>>> master
             this.player1.setX(SPAWN_DISTANCE);
             this.player1.setY(Floor.FLOOR_LINE-this.player1.getImageHeight());
             root.getChildren().add(this.player1.getBar().getProgressBar().getHealthRectangle());
