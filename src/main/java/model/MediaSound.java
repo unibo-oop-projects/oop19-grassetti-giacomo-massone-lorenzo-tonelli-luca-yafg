@@ -96,7 +96,7 @@ public abstract class MediaSound {
            /**
             * Stop last MediaPlayer object started
             */
-           public void stopLastMediaPlayer() {
+           public void stopLastMediaPlayer() throws NullPointerException{
                this.lastService.stop();
            }
            

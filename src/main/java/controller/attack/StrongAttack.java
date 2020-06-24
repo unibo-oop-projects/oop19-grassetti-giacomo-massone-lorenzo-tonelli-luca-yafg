@@ -24,8 +24,8 @@ public class StrongAttack extends AttackDecorator {
         if (!AttackController.collisionsControlerLeft(c1, c2) || !AttackController.collisionsControlerRight(c1, c2)) {
             MediaSound.Sounds.S_HIT.playSound(Sounds.S_HIT);
             c2.getBar().updateHealth(super.getDamage());
-            c1.getBar().updateFury(5);
-            c2.getBar().updateFury(10);
+            c1.getBar().updateFury(10);
+            c2.getBar().updateFury(15);
             return damage;
         }
         return 0;

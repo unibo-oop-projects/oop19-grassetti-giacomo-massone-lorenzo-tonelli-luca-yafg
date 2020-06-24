@@ -25,8 +25,8 @@ public class LightAttack extends AttackDecorator {
         if (!AttackController.collisionsControlerRight(c1, c2) || !AttackController.collisionsControlerLeft(c1, c2)) {
             MediaSound.Sounds.L_HIT.playSound(Sounds.L_HIT);
             c2.getBar().updateHealth(this.damage);
-            c1.getBar().updateFury(5);
-            c2.getBar().updateFury(10);
+            c1.getBar().updateFury(10);
+            c2.getBar().updateFury(15);
             if (c1.getBar().getFuryCapacity() >= 100) {
                 c1.getBar().getProgressBar().getFuryRectangle().setFill(Color.DARKORANGE);
             } else if (c2.getBar().getFuryCapacity() >= 100) {
