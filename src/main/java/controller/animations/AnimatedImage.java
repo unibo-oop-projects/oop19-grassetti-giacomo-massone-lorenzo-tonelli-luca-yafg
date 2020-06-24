@@ -31,9 +31,9 @@ public class AnimatedImage {
     private Character player;
     private double duration = 0.075;
 
-    public AnimatedImage(Character player1, int playerID) throws FileNotFoundException {
+    public AnimatedImage(Character player1, String id) throws FileNotFoundException {
         this.player = player1;
-        initImageList(playerID);
+        initImageList(id);
     }
 
     /**
@@ -161,13 +161,13 @@ public class AnimatedImage {
      * 
      * @param list
      *                     is the list containing all the paths of the images
-     * @param playerID
+     * @param id
      *                     is the ID of the player that is going to be initialized
      * @return the List of Images that have to be used
      */
-    private List<Image> initImage(List<String> list, int playerID) {
+    private List<Image> initImage(List<String> list, String id) {
         List<Image> result;
-        result = IntStream.range(0, list.size() - 1).mapToObj(x -> String.format(list.get(x), playerID, x)).map(y -> {
+        result = IntStream.range(0, list.size() - 1).mapToObj(x -> String.format(list.get(x), Integer.parseInt(id), x)).map(y -> {
             try {
                 return new Image(new FileInputStream(y));
             } catch (FileNotFoundException e) {
@@ -181,30 +181,30 @@ public class AnimatedImage {
      * A method to initialize the list of images necessary to animate the many
      * actions of the player.
      * 
-     * @param playerID
+     * @param id
      *                     is the number representing the player that we want to use
      * @throws FileNotFoundException
      *                                   if the method cannot find the Images
      */
-    public void initImageList(int playerID) throws FileNotFoundException {
+    public void initImageList(String id) throws FileNotFoundException {
         this.idle = initImage(Collections.nCopies(
-                new File(String.format("src/main/resources/characters/player%d/idle", playerID)).listFiles().length, idlePath),
-                playerID);
+                new File("src/main/resources/characters/player" + id + "/idle").listFiles().length, idlePath),
+                id);
         this.walk = initImage(Collections.nCopies(
-                new File(String.format("src/main/resources/characters/player%d/walk", playerID)).listFiles().length, walkPath),
-                playerID);
+                new File("src/main/resources/characters/player" + id + "/walk").listFiles().length, walkPath),
+                id);
         this.lightAtk = initImage(Collections.nCopies(
-                new File(String.format("src/main/resources/characters/player%d/attack", playerID)).listFiles().length,
-                lightAtkPath), playerID);
+                new File("src/main/resources/characters/player" + id + "/attack").listFiles().length,
+                lightAtkPath), id);
         this.strongAtk = initImage(Collections.nCopies(
-                new File(String.format("src/main/resources/characters/player%d/strong_attack", playerID)).listFiles().length,
-                strongAtkPath), playerID);
+                new File("src/main/resources/characters/player" + id +"/strong_attack").listFiles().length,
+                strongAtkPath), id);
         this.jump = initImage(Collections.nCopies(
-                new File(String.format("src/main/resources/characters/player%d/jump", playerID)).listFiles().length, jumpPath),
-                playerID);
+                new File("src/main/resources/characters/player" + id + "/jump").listFiles().length, jumpPath),
+                id);
         this.dead = initImage(Collections.nCopies(
-                new File(String.format("src/main/resources/characters/player%d/dead", playerID)).listFiles().length, deathPath),
-                playerID);
+                new File("src/main/resources/characters/player" + id + "/dead").listFiles().length, deathPath),
+                id);
     }
 
 }

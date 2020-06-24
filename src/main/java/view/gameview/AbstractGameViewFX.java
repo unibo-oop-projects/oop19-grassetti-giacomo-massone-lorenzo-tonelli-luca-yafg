@@ -6,34 +6,20 @@ package view.gameview;
 
 import java.io.IOException;
 
+import application.Main;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Group;
 
-public abstract class AbstractGameViewFX implements GameView<Group> {
+public abstract class AbstractGameViewFX implements GameView {
 
-    private final Group root;
+    private FXMLLoader loader;
 
-    public AbstractGameViewFX(GameView.ViewLayouts layout) {
-        this.root = this.getGroup(layout);
+    public AbstractGameViewFX(ViewLayouts layout) {
+        this.loader = new FXMLLoader(Main.getFXMLURL(layout.name().toLowerCase()));
     }
 
-    private String toString(ViewLayouts layout) {
-        return "layouts/" + layout.name().toLowerCase() + ".fxml";
-    }
-
-    private Group getGroup(ViewLayouts layout) {
-        try {
-            return FXMLLoader.load(ClassLoader.getSystemResource(this.toString(layout)));
-        } catch (IOException e) {
-            System.out.println("problem ecountered with " + this.toString());
-            e.printStackTrace();
-            return null;
-        }
-    }
-
-    @Override
-    public Group getRoot() {
-        return this.root;
+    public FXMLLoader getFXMLLoader() {
+        return this.loader;
     }
 
     @Override

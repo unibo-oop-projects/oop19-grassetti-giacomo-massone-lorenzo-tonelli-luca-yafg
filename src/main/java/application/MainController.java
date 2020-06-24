@@ -24,7 +24,11 @@ public class MainController {
      * @param background the string that represent the background and floor that is chosen
      * @param stage the stage to use for the game
      */
+<<<<<<< HEAD
     public MainController(final List <Integer> li, String background, Stage stage) {
+=======
+    public MainController(final List<String> li, String background, Stage stage) {
+>>>>>>> master
         this.createNewGame(li, background, stage);
     }
     
@@ -34,7 +38,11 @@ public class MainController {
      * @param background the string that represent the background and floor that is chosen
      * @param stage the stage to use for the game
      */
+<<<<<<< HEAD
     private void createNewGame(final List <Integer> li, String background, Stage stage) {
+=======
+    private void createNewGame(final List<String> li, String background, Stage stage) {
+>>>>>>> master
         this.actualGame=Optional.ofNullable(GameBuilder.newBuilder(stage)
                                                .background(background)
                                                .floor(background)
@@ -98,10 +106,13 @@ public class MainController {
         }
         return null;
     }
+<<<<<<< HEAD
     
 
    
 
 
     
+=======
+>>>>>>> master
 }

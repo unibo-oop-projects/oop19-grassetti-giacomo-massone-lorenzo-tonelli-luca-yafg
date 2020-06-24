@@ -7,7 +7,6 @@ import java.util.List;
 
 import javafx.beans.property.ObjectProperty;
 import javafx.collections.ObservableMap;
-import javafx.scene.canvas.Canvas;
 import javafx.scene.image.Image;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Pair;
@@ -15,25 +14,12 @@ import view.gamefield.Sprite;
 //import view.gamefield.Sprite;
 import view.gameview.GameView;
 
-public interface GameViewFactory<T> {
+public interface GameViewFactory {
 
-    /** This view represents the main menu of the game. The menu should be loaded whit entries like "New Game",
-     * "Options", "Credits" etc. If the entries list is updated, the GameView should be updated too.
-     * @param entries   the entries of the menu. 
-     * @return a GameView containing the game main menu
-     */
-    public GameView<T> getMainMenu(ObservableMap<String, Runnable> entries);
+    public GameView getMainMenu(ObservableMap<String, Runnable> entries);
 
+//    public GameView<T> getGameField(int fieldHight, int fieldWidth, Sprite character1, Sprite character2, final
+//            Sprite background, final Sprite floor, List<Rectangle> bars);
 
-
-    public GameView<T> getGameField(Canvas canvas);
-
-    /**
-     * This view contains the menu where the players will choose their characters.
-     * @param characters
-     * @param buttons TODO
-     * @param chosen
-     * @return
-     */
-    public GameView<T> getCharacterChooser(final List<Pair<String, Image>>  characters, ObjectProperty<Integer> chosen);
+    public GameView getCharacterChooser(final List<Pair<String, Image>>  characters, ObjectProperty<String> chosen);
 }

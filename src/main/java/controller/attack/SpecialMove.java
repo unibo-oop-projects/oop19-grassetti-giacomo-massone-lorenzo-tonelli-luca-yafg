@@ -1,8 +1,7 @@
 package controller.attack;
 
 import model.Character;
-import model.MediaSound;
-import model.MediaSound.Sounds;
+import controller.attack.AttackDecorator.Damage;
 import javafx.concurrent.Service;
 import javafx.concurrent.Task;
 
@@ -16,10 +15,9 @@ public class SpecialMove {
         this.c2 = c2;
     }
 
-    public Service<Void> getService(int id) {
+    public Service<Void> getService(String id) {
         switch (id) {
-        case 0:
-            MediaSound.Sounds.SPECIAL_MOVE_0.playMedia(Sounds.SPECIAL_MOVE_0);
+        case "0":
             return new Service<Void>() {
                 @Override
                 protected Task<Void> createTask() {
@@ -37,12 +35,12 @@ public class SpecialMove {
                             }
                             c1.setSpeed(c1.getDefaultSpeed());
                             return null;
+
                         }
                     };
                 }
             };
-        case 2:
-            MediaSound.Sounds.SPECIAL_MOVE_1.playMedia(Sounds.SPECIAL_MOVE_1);
+        case "1":
             return new Service<Void>() {
                 @Override
                 protected Task<Void> createTask() {
@@ -66,8 +64,7 @@ public class SpecialMove {
                     };
                 }
             };
-        case 1:
-            MediaSound.Sounds.SPECIAL_MOVE_2.playMedia(Sounds.SPECIAL_MOVE_2);
+        case "2":
             return new Service<Void>() {
                 @Override
                 protected Task<Void> createTask() {
@@ -82,8 +79,7 @@ public class SpecialMove {
                     };
                 }
             };
-        case 3:
-            MediaSound.Sounds.SPECIAL_MOVE_3.playMedia(Sounds.SPECIAL_MOVE_3);
+        case "3":
             return new Service<Void>() {
                 @Override
                 protected Task<Void> createTask() {

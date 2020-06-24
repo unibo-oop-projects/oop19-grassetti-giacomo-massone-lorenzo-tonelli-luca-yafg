@@ -47,7 +47,7 @@ public class Character extends Sprite{
     private final double def_speed_jump = 6;
     private double SPEED = 350; // pixels/second
     private final double def_speed = 350;
-    private final int id;
+    private final String id;
     
     /**
      * Constructor Set position (x,y), height and width.
@@ -59,7 +59,7 @@ public class Character extends Sprite{
      *                                   if path is not valid.
      */
 
-    public Character(Image image, boolean player1,int id) throws FileNotFoundException {
+    public Character(Image image, boolean player1, String id) throws FileNotFoundException {
         super(0,0,image);
 
         this.id=id;
@@ -237,7 +237,7 @@ public class Character extends Sprite{
         this.orientation = orientation;
     }
 
-    public int getId() {
+    public String getId() {
         return this.id;
     }
 

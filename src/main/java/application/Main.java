@@ -1,11 +1,18 @@
 package application;
 
 
+import java.net.URL;
 import java.util.LinkedList;
 import java.util.List;
+
+import controller.CharacterChooserController;
+import controller.MainMenuController;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
+import javafx.scene.Group;
+import javafx.scene.Scene;
 import javafx.stage.Stage;
+import view.factory.GameViewFactoryFX;
 
 
 /**
@@ -19,24 +26,29 @@ public final class Main extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        Stage st1=new Stage();
-        List <Integer> li=new LinkedList <>();
-        li.add(3);
-        li.add(0);
-        MainController mc=new MainController(li, "graveyard", st1);
-        AnimationTimer at=mc.getGameStage();
-                
-        if(at!=null) {
-            at.start();
-            st1.show();
-        }
-                
-     
-       
-        
+
+//        List<String> li=new LinkedList <>();
+//        li.add("3");
+//        li.add("0");
+//        MainController mc=new MainController(li, "graveyard", stage);
+//        AnimationTimer at=mc.getGameStage();
+//                
+//        if(at!=null) {
+//            at.start();
+//            stage.show();
+//        }
+//        Group root = new Group();
+//        Scene scene = new Scene(root);
+//        stage.setScene(scene);
+        stage.setTitle("YAFG");
+        stage.show();
+        MainMenuController controller = new MainMenuController(new GameViewFactoryFX(stage), stage);
     }  
 
-    
+    public static URL getFXMLURL(String fxmlFile) {
+        return ClassLoader.getSystemResource("layouts/" + fxmlFile + ".fxml");
+    }
+
 
     /**
      * 
@@ -49,4 +61,3 @@ public final class Main extends Application {
     }
 
 }
-
