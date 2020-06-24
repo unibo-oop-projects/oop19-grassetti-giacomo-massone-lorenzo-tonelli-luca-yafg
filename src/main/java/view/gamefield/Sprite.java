@@ -6,28 +6,56 @@
 package view.gamefield;
 
 import javafx.scene.image.Image;
-import javafx.util.Pair;
+import javafx.scene.image.ImageView;
 
 public class Sprite {
 
-    private double x, y;
+    private double x, y, width, height;
     private Image image;
+    private ImageView imageView;
 
     public Sprite(double x, double y, Image image) {
         this.x = x;
         this.y = y;
         this.image = image;
+        this.imageView = new ImageView(image);
+        this.height = imageView.getFitHeight();
+        this.width = imageView.getFitWidth();
     }
 
+    public double getWidth() {
+        return width;
+    }
+
+    protected void setWidth(double width) {
+        this.width = width;
+    }
+
+    public double getHeight() {
+        return height;
+    }
+
+    protected void setHeight(double height) {
+        this.height = height;
+    }
+    
+    public double getImageWidth() {
+        return this.image.getWidth();
+    }
+
+    public double getImageHeight() {
+        return this.image.getHeight();
+    }
+    
     public void setX(double x) {
-        this.x = x;
+        this.x=x;
     }
 
     public void setY(double y) {
-        this.y = y;
+        this.y=y;
     }
 
-    public void setImage(Image image) {
+    protected void setImage(Image image) {
         this.image = image;
     }
     
@@ -43,6 +71,10 @@ public class Sprite {
         return this.image;
     }
 
+    protected ImageView getImageView() {
+        return this.imageView;
+    }
+    
     @Override
     public int hashCode() {
         final int prime = 31;

@@ -1,23 +1,30 @@
 package controller;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
 import com.sun.javafx.collections.ObservableMapWrapper;
 
+import application.GameApplication;
+import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.collections.ObservableMap;
-import view.View;
+import javafx.scene.Group;
+import javafx.stage.Stage;
+import view.factory.GameViewFactory;
 
-public class MainMenuController<T> {
+public class MainMenuController {
 
-    public MainMenuController(View<T> view) {
+    public MainMenuController(GameViewFactory factory, Stage stage) {
         Map<String, Runnable> map = new HashMap<>();
-        map.put("New Game", () -> new CharacterChooserController<T>(view));
+        map.put("New Game", () -> new CharacterChooserController(factory, stage));
         map.put("Exit", () -> {
             Platform.exit();
-            System.exit(0);});
+            System.exit(0);
+        });
         ObservableMap<String, Runnable> entries = new ObservableMapWrapper<>(map);
-        view.setView(view.getGameViewFactory().getMainMenu(entries));
+        System.out.println(entries.values());
+        factory.getMainMenu(entries);
     }
 }
