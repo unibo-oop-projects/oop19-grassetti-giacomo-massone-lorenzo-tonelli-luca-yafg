@@ -137,6 +137,7 @@ public class Settings {
         c1.setY(this.clamp(c1.getY() + vert * c1.getSpeed() * elapsedSeconds, 0, Floor.FLOOR_LINE - c1.getImageHeight()));
 
         if (c1.getBar().isDead()) {
+            MediaSound.Sounds.DEATH.playSound(Sounds.DEATH);
             this.runGame = false;
         }
 

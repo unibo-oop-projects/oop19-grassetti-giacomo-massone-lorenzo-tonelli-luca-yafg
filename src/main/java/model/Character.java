@@ -55,7 +55,7 @@ public class Character extends Sprite {
         this.getImageView().setFitHeight(400);
         this.getImageView().setFitWidth(200);
 
-        this.bar = new Indicator(100, player1);
+        this.bar = new Indicator(player1);
 
         if (!player1)
             this.orientation = false;
