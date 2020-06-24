@@ -93,9 +93,7 @@ public class Character extends Sprite {
         this.getImageView().setFitWidth(200);
 
 
-        // Stesso di sopra, si può togliere?
-        // Setting the preserve ratio of the image view default
-        this.getImageView().setPreserveRatio(true);
+
 
         this.bar = new Indicator(100, player1);
 

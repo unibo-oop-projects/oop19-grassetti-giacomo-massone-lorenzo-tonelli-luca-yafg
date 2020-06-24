@@ -1,9 +1,6 @@
 package model;
 
-<<<<<<< HEAD
-public class Background {
 
-=======
 import javafx.scene.image.Image;
 import view.gamefield.Sprite;
 
@@ -13,5 +10,5 @@ public class Background extends Sprite{
         super(x, y, image);
     }
     
->>>>>>> origin/origin/massone-refactoring
+
 }

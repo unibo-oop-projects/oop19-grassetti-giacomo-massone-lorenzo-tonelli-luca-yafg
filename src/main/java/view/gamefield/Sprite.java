@@ -48,11 +48,11 @@ public class Sprite {
     }
     
     public void setX(double x) {
-        this.imageView.setX(x);
+        this.x=x;
     }
 
     public void setY(double y) {
-        this.imageView.setY(y);
+        this.y=y;
     }
 
     protected void setImage(Image image) {

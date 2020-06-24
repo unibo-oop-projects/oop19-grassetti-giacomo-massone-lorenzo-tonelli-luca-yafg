@@ -18,6 +18,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
+import model.Background;
 import model.Character;
 import model.Floor;
 
@@ -29,7 +30,7 @@ public class Game {
     private GraphicsContext gc;
     private AnimatedImage animation1;
     private AnimatedImage animation2;
-    private final Image background;
+    private final Background background;
     private final Floor floor;
     private final Character player1;
     private final Character player2;
@@ -56,7 +57,7 @@ public class Game {
      * @param player2 the second Character
      * @param startNanoTime the start time
      */
-    public Game(Stage stage, Group root, Scene scene, Canvas canvas, GraphicsContext gc,Image background, Floor floor, Character player1, Character player2,long startNanoTime) {
+    public Game(Stage stage, Group root, Scene scene, Canvas canvas, GraphicsContext gc,Background background, Floor floor, Character player1, Character player2,long startNanoTime) {
        this.stage=stage;
        this.setRoot(root);
        this.scene=scene;
@@ -154,7 +155,7 @@ public class Game {
         return stage;
     }
 
-    public Image getBackground() {
+    public Background getBackground() {
         return background;
     }
 
