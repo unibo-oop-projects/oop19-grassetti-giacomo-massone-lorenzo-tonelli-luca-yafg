@@ -59,10 +59,10 @@ public class AttackController {
         switch (type) {
         case Light:
             MediaSound.Sounds.L_ATTACK.playSound(Sounds.L_ATTACK);
-            return this.la.hit();
+            this.la.hit();
         case Strong:
             MediaSound.Sounds.S_ATTACK.playSound(Sounds.S_ATTACK);
-            return this.sa.hit();
+            this.sa.hit();
         case Special:
             if (this.c1.getBar().getFuryCapacity() >= 100) {
                 this.sm.getService(c1.getId()).cancel();

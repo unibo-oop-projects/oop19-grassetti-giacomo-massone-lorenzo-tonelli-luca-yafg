@@ -29,7 +29,7 @@ public abstract class AttackDecorator implements Attack {
     }
 
     @Override
-    public abstract int hit();
+    public abstract void hit();
 
     public int getDamage() {
         return this.damage;

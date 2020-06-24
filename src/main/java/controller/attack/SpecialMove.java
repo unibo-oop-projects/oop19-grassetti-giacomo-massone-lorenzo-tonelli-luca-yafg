@@ -138,7 +138,7 @@ public class SpecialMove {
                         long t = System.currentTimeMillis();
                         long end = t + 10000;
                         while (System.currentTimeMillis() < end) {
-                            c2.getBar().updateHealth(robotHit.hit());
+                            robotHit.hit();
                             try {
                                 Thread.sleep(170);
                             } catch (InterruptedException interrupted) {
