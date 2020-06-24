@@ -19,16 +19,16 @@ public final class Main extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-
+        Stage st1=new Stage();
         List <Integer> li=new LinkedList <>();
         li.add(3);
         li.add(0);
-        MainController mc=new MainController(li, "graveyard", stage);
+        MainController mc=new MainController(li, "graveyard", st1);
         AnimationTimer at=mc.getGameStage();
                 
         if(at!=null) {
             at.start();
-            stage.show();
+            st1.show();
         }
                 
      
