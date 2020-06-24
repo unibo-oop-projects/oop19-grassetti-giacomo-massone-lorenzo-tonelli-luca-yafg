@@ -15,6 +15,7 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
+import model.Background;
 import model.Character;
 import model.Floor;
 
@@ -27,7 +28,7 @@ public final class GameBuilder {
     private Scene scene;
     private Canvas canvas;
     private GraphicsContext gc;
-    private Image background=null;
+    private Background background=null;
     private Floor floor=null;
     private Character player1=null;
     private Character player2=null;
@@ -67,7 +68,8 @@ public final class GameBuilder {
      */
     public GameBuilder background(String path) {
         try {
-            this.background = new Image(new FileInputStream("src/main/resources/background/"+path+"/background.png"));
+            Image imageBackground = new Image(new FileInputStream("src/main/resources/background/"+path+"/background.png"));
+            this.background=new Background(0,0,imageBackground);
         }catch(FileNotFoundException e){
             this.integrity=false;
         }catch(NullPointerException e){
@@ -127,6 +129,7 @@ public final class GameBuilder {
             root.getChildren().add(this.player2.getBar().getProgressBar().getHealthRectangle());
             root.getChildren().add(this.player2.getBar().getProgressBar().getFuryRectangle());
             this.player2.getBar().updateFury(0);
+            System.out.println(this.player1.getX()+" "+this.player1.getY()+" "+this.player1.getX()+" "+this.player1.getY());
             
             
         } catch (FileNotFoundException e) {
@@ -158,7 +161,7 @@ public final class GameBuilder {
      */
     public Game build() {
         if(this.integrity) {
-            return new Game(stage,root,scene,canvas,gc,background,floor,player1,player2,startNanoTime);
+            return new Game(this.stage,this.root,this.scene,this.canvas,this.gc,this.background,this.floor,this.player1,this.player2,this.startNanoTime);
         }
         return null;
     }

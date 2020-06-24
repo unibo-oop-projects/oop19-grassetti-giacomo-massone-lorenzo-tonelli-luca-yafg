@@ -70,7 +70,7 @@ public class MainController {
         
                         
                         // background image clears canvas
-                        actual.getGraphicsContext().drawImage(actual.getBackground(), 0, 0,GameBuilder.W,GameBuilder.H);
+                        actual.getGraphicsContext().drawImage(actual.getBackground().getImage(), actual.getBackground().getX(), actual.getBackground().getY(),GameBuilder.W,GameBuilder.H);
                         actual.getGraphicsContext().drawImage(actual.getFloor().getImage(), 0, actual.getFloor().getY(),actual.getFloor().getWidth(),actual.getFloor().getHeight());
         
                         // we use the settings class to update the sprites coordinates and their
