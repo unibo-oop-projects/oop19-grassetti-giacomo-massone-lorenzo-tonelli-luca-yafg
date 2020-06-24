@@ -9,11 +9,13 @@ package controller.attack;
 import controller.Settings;
 import javafx.scene.paint.Color;
 import model.Character;
+import model.MediaSound;
+import model.MediaSound.Sounds;
 
 public class AttackController {
     
     // per gli attacchi che colpiscono da una distanza maggiore 
-    private final static int SWORD_COLLISION=13;
+    private final static int SWORD_COLLISION=60;
     private LightAttack la;
     private StrongAttack sa;
     private SpecialMove sm;
@@ -35,7 +37,7 @@ public class AttackController {
         this.la = new LightAttack(c1, c2);
         this.sa = new StrongAttack(c1, c2);
         this.sm = new SpecialMove(c1, c2);
-        AttackController.s = s;
+        this.s = s;
     }
     
     /**
@@ -46,8 +48,10 @@ public class AttackController {
     public int attack(Type type) {
         switch (type) {
         case Light:
+            MediaSound.Sounds.L_ATTACK.playSound(Sounds.L_ATTACK);
             return this.la.hit();
         case Strong:
+            MediaSound.Sounds.S_ATTACK.playSound(Sounds.S_ATTACK);
             return this.sa.hit();
         case Special:
             System.out.println("Fury: " + this.c1.getBar().getFuryCapacity());
@@ -73,7 +77,7 @@ public class AttackController {
      */
     public static boolean collisionsControlerRight(final Character c1, final Character c2) {
         if(s.determinateFirstCharacterPosition(c1.getX(), c2.getX())) {
-            if((c1.getX()+c1.getWidth()-SWORD_COLLISION>c2.getX() && s.collisionsControlerJump(c1, c2) && s.collisionsControlerUnder(c1, c2)) && c1.isOrientation()) {
+            if((c1.getX()+c1.getImageWidth()-SWORD_COLLISION>c2.getX() && s.collisionsControlerJump(c1, c2) && s.collisionsControlerUnder(c1, c2)) && c1.isOrientation()) {
                 return false;
             }
             return true;
@@ -89,7 +93,7 @@ public class AttackController {
      */
     public static boolean collisionsControlerLeft(final Character c1, final Character c2) {
         if(s.determinateFirstCharacterPosition(c2.getX(), c1.getX())) {
-            if((c1.getX()+SWORD_COLLISION<c2.getX()+c2.getWidth() && s.collisionsControlerJump(c1, c2) && s.collisionsControlerUnder(c1, c2)) && !c1.isOrientation()) {
+            if((c1.getX()+SWORD_COLLISION<c2.getX()+c2.getImageWidth() && s.collisionsControlerJump(c1, c2) && s.collisionsControlerUnder(c1, c2)) && !c1.isOrientation()) {
                 return false;
             }
             return true;

@@ -10,17 +10,13 @@
 
 package model;
 
-import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
+import view.gamefield.Sprite;
 
-public class Character {
+public class Character extends Sprite{
 
     private Indicator bar;
-    private String path;
-    private Image sprite_image;
-    private ImageView sprite;
 
     /**
      * DIRECTION FLAGS Booleans indicative of the direction our character is
@@ -33,14 +29,16 @@ public class Character {
     private boolean lightAttacking;
     private boolean strongAttacking;
     private boolean jump = false;
-
     private boolean specialAttack = false;
     private boolean furyFull = true;
     private boolean player1;
-    private final double imageWidth;
-    private final double imageHeight; 
+    private double imageWidth;
+    private double imageHeight; 
 
 
+
+
+    
 
     /**
      * MOVEMENT CONSTANTS [ already moved ]
@@ -49,7 +47,7 @@ public class Character {
     private final double def_speed_jump = 6;
     private double SPEED = 350; // pixels/second
     private final double def_speed = 350;
-    private final int id;
+    private final String id;
     
     /**
      * Constructor Set position (x,y), height and width.
@@ -60,27 +58,28 @@ public class Character {
      * @throws FileNotFoundException
      *                                   if path is not valid.
      */
-    public Character(String path, boolean player1,int id) throws FileNotFoundException {
-        this.path = path.toString();
-        this.sprite_image = new Image(new FileInputStream(this.path));
-        this.sprite = new ImageView(this.sprite_image);
+
+    public Character(Image image, boolean player1, String id) throws FileNotFoundException {
+        super(0,0,image);
+
         this.id=id;
         this.player1=player1;
-        this.imageWidth=this.sprite_image.getWidth();
-        this.imageHeight=this.sprite_image.getHeight();
         
         // setting the fit height and width of the image view default
-
+        this.setImageHeight(this.getImage().getHeight());
+        this.setImageWidth(this.getImage().getWidth());
         
+
         // Setting the preserve ratio of the image view default
-        sprite.setPreserveRatio(true);
+        this.getImageView().setPreserveRatio(true);
+
 
         // setting the fit height and width of the image view default
-        sprite.setFitHeight(400);
-        sprite.setFitWidth(200);
-
+        this.getImageView().setFitHeight(400);
+        this.getImageView().setFitWidth(200);
+        
         // Setting the preserve ratio of the image view default
-        sprite.setPreserveRatio(true);
+        this.getImageView().setPreserveRatio(true);
 
         this.bar = new Indicator(100,player1);
         
@@ -92,64 +91,6 @@ public class Character {
 
     public Indicator getBar() {
         return this.bar;
-    }
-
-    /*public Indicator getFury() {
-        return this.fury;
-    /*
-
-    /** @return the ImageView related to the path */
-    public ImageView getImageView() {
-        return this.sprite;
-    }
-
-    /** @return the Image related to the path */
-    public Image getImage() {
-        return this.sprite_image;
-    }
-
-    /**
-     * A method to update the current frame of this character
-     * 
-     * @param nextFrame
-     *                      is the image that will substitute the current frame
-     */
-    public void setImage(Image nextFrame) {
-        this.sprite_image = nextFrame;
-    }
-
-    // CHARACTER POSITION MANAGEMENT [ already moved in CharacterMovement ]
-
-    /** set position x of the Character */
-    public void setX(double value) {
-        this.sprite.setX(value);
-
-    }
-
-    /** set position y of the Character */
-
-    public void setY(double value) {
-        this.sprite.setY(value);
-    }
-
-    /** set position x of the Character */
-    public double getX() {
-        return this.sprite.getX();
-    }
-
-    /** @return position y of the Character */
-    public double getY() {
-        return this.sprite.getY();
-    }
-
-    /** @return width of the Character */
-    public double getWidth() {
-        return this.sprite.getFitWidth();
-    }
-
-    /** @return height of the Character */
-    public double getHeight() {
-        return this.sprite.getFitHeight();
     }
 
     /**
@@ -261,14 +202,15 @@ public class Character {
         this.up = up;
     }
 
-
-
     public final boolean getJumpStatement() {
         return this.jump;
     }
 
     public final void setJumpStatement(final boolean value) {
         this.jump = value;
+    }
+    
+    public void setDead() {
     }
 
     public boolean isSpecialAttack() {
@@ -295,12 +237,23 @@ public class Character {
         this.orientation = orientation;
     }
 
-    public int getId() {
+    public String getId() {
         return this.id;
     }
 
     public boolean isPlayer1() {
         return player1;
+    }
+
+    public double getDef_speed_jump() {
+        return def_speed_jump;
+    }
+    public void setImageWidth(double imageWidth) {
+        this.imageWidth = imageWidth;
+    }
+
+    public void setImageHeight(double imageHeight) {
+        this.imageHeight = imageHeight;
     }
 
     public double getImageWidth() {
@@ -310,8 +263,7 @@ public class Character {
     public double getImageHeight() {
         return imageHeight;
     }
+    
+    
 
-    public double getDef_speed_jump() {
-        return def_speed_jump;
-    }
 }

@@ -21,5 +21,5 @@ public interface GameViewFactory {
 //    public GameView<T> getGameField(int fieldHight, int fieldWidth, Sprite character1, Sprite character2, final
 //            Sprite background, final Sprite floor, List<Rectangle> bars);
 
-    public GameView getCharacterChooser(final List<Pair<String, Image>>  characters, ObjectProperty<Integer> chosen);
+    public GameView getCharacterChooser(final List<Pair<String, Image>>  characters, ObjectProperty<String> chosen);
 }

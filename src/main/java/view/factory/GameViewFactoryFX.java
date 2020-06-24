@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import javafx.scene.Group;
+import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
@@ -20,6 +21,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Stage;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.util.Pair;
@@ -35,10 +37,10 @@ import view.gameview.GameView;
 
 public class GameViewFactoryFX implements GameViewFactory {
 
-    private final Group root; 
+    private final Stage stage; 
     
-    public GameViewFactoryFX(Group root) {
-        this.root = root;
+    public GameViewFactoryFX(Stage stage) {
+        this.stage = stage;
     }
 
 //    private <T extends Node> void setRoot(Object ob) {
@@ -55,7 +57,8 @@ public class GameViewFactoryFX implements GameViewFactory {
                 super(GameView.ViewLayouts.MAIN_MENU);
                 FXMLLoader loader = super.getFXMLLoader();
                 try {
-                    root.getChildren().setAll((BorderPane) loader.load());
+//                    root.getChildren().setAll((BorderPane) loader.load());
+                    stage.setScene(new Scene(new Group((BorderPane) loader.load())));
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
@@ -116,7 +119,7 @@ public class GameViewFactoryFX implements GameViewFactory {
 //    }
 
     @Override
-    public GameView getCharacterChooser(final List<Pair<String, Image>>  characters, ObjectProperty<Integer> chosen) {
+    public GameView getCharacterChooser(final List<Pair<String, Image>>  characters, ObjectProperty<String> chosen) {
 
         class CharacterChooser extends AbstractGameViewFX {
 
@@ -164,7 +167,7 @@ public class GameViewFactoryFX implements GameViewFactory {
                         this.choiche = Optional.of(bt);
                         bt.setDisable(true);
                         context.clearRect(0, 0, 300, 300);
-                        context.drawImage(characters.get(getChosen(bt)).getValue(), 50, 50);
+                        context.drawImage(characters.get(Integer.parseInt(getChosen(bt))).getValue(), 50, 50);
                         this.decisionButton.setDisable(false);
                     };
                     bt.addEventHandler(MouseEvent.MOUSE_CLICKED, eh);
@@ -181,11 +184,11 @@ public class GameViewFactoryFX implements GameViewFactory {
                 };
                 this.decisionButton.addEventHandler(MouseEvent.MOUSE_CLICKED, eh);
                 this.decisionButton.setDisable(true);
-                root.getChildren().setAll(brPane);
+                stage.setScene(new Scene(new Group(brPane)));
             }
 
-            private Integer getChosen(Button player) {
-                return Integer.parseInt(player.getText().split(" ")[1]);
+            private String getChosen(Button player) {
+                return player.getText().split(" ")[1];
             }
             
             private void updatePlayerLabel() {
@@ -199,5 +202,6 @@ public class GameViewFactoryFX implements GameViewFactory {
         }
         return new CharacterChooser();
     }
+
 
 }

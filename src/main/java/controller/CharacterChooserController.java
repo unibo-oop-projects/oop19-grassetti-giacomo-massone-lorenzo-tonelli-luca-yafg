@@ -3,25 +3,27 @@ package controller;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
 
+import application.GameApplication;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
-import javafx.scene.Group;
 import javafx.scene.image.Image;
+import javafx.stage.Stage;
 import javafx.util.Pair;
 import view.factory.GameViewFactory;
-import view.factory.GameViewFactoryFX;
 
 public class CharacterChooserController {
-    private ObjectProperty<Integer> characterIsChosen = new SimpleObjectProperty<>();
+    private ObjectProperty<String> characterIsChosen = new SimpleObjectProperty<>();
     private final String PATH1 = "src/main/resources/characters/player";
     private final String PATH2 = "/idle/Idle_000.png";
     private final int NUMBER_OF_CHARACTERS = 4;
     private final int NUMBER_OF_FIGHTERS = 2;
-    private List<Integer> fighters = new ArrayList<>();
+    private List<String> fighters = new ArrayList<>();
 
-    public CharacterChooserController(GameViewFactory factory) {
+    public CharacterChooserController(GameViewFactory factory, Stage stage) {
         List<Pair<String, Image>> list = new ArrayList<>();
         String path;
         
@@ -41,7 +43,15 @@ public class CharacterChooserController {
             fighters.add(characterIsChosen.get());
             System.out.println(characterIsChosen.get());
             if(fighters.size() == NUMBER_OF_FIGHTERS) {
-                //TODO: go to game field
+                List<String> backgrounds = Arrays.asList("desert", "forest", "graveyard");
+                String bg = backgrounds.get(new Random().nextInt(backgrounds.size()));
+
+                try {
+                    new GameApplication(fighters, bg).start(new Stage());
+                    stage.close();
+                } catch (Exception ex) {
+                    ex.printStackTrace();
+                }
             }
         });
 

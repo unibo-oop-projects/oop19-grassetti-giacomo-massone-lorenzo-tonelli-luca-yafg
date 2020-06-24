@@ -15,9 +15,9 @@ public class SpecialMove {
         this.c2 = c2;
     }
 
-    public Service<Void> getService(int id) {
+    public Service<Void> getService(String id) {
         switch (id) {
-        case 0:
+        case "0":
             return new Service<Void>() {
                 @Override
                 protected Task<Void> createTask() {
@@ -40,7 +40,7 @@ public class SpecialMove {
                     };
                 }
             };
-        case 1:
+        case "1":
             return new Service<Void>() {
                 @Override
                 protected Task<Void> createTask() {
@@ -64,7 +64,7 @@ public class SpecialMove {
                     };
                 }
             };
-        case 2:
+        case "2":
             return new Service<Void>() {
                 @Override
                 protected Task<Void> createTask() {
@@ -79,7 +79,7 @@ public class SpecialMove {
                     };
                 }
             };
-        case 3:
+        case "3":
             return new Service<Void>() {
                 @Override
                 protected Task<Void> createTask() {
