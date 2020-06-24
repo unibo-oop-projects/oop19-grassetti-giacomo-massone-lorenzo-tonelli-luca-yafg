@@ -4,7 +4,6 @@
  */
 package application;
 
-
 import java.io.FileNotFoundException;
 import java.util.List;
 import java.util.Optional;
@@ -80,7 +79,6 @@ public class MainController {
                             actual.getSettings1().drawPlayer(t, actual.getPlayer1());
                             actual.getSettings2().drawPlayer(t, actual.getPlayer2());
                         } catch (FileNotFoundException e) {
-                            // TODO Auto-generated catch block
                             e.printStackTrace();
                         }
                     } else {

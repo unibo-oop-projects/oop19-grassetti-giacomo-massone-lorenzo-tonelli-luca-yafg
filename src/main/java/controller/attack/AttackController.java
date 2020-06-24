@@ -14,13 +14,14 @@ import model.MediaSound.Sounds;
 
 public class AttackController {
 
+
     /**
      * This constant is used to adjust the attack collision.
      * 
      */
     private static final int SWORD_COLLISION = 40;
-    private LightAttack la;
-    private StrongAttack sa;
+    private Attack la;
+    private Attack sa;
     private SpecialMove sm;
     private static Settings s;
     private Character c1;
@@ -62,10 +63,10 @@ public class AttackController {
         switch (type) {
         case Light:
             MediaSound.Sounds.L_ATTACK.playSound(Sounds.L_ATTACK);
-            return this.la.hit();
+            this.la.hit();
         case Strong:
             MediaSound.Sounds.S_ATTACK.playSound(Sounds.S_ATTACK);
-            return this.sa.hit();
+            this.sa.hit();
         case Special:
             if (this.c1.getBar().getFuryCapacity() >= 100) {
                 this.sm.getService(c1.getId()).cancel();

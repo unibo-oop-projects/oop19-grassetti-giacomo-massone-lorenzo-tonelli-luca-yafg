@@ -14,11 +14,10 @@ public class ContactAttack extends AttackDecorator {
      * @return 0 if the player doesn't manage to attack, else if returns the damage.
      */
     @Override
-    public int hit() {
+    public void hit() {
         if (!AttackController.collisionsControlerRight(c1, c2) || !AttackController.collisionsControlerLeft(c1, c2)) {
-            return this.damage;
+            c2.getBar().updateHealth(this.getDamage());
         }
-        return 0;
     }
 
 }

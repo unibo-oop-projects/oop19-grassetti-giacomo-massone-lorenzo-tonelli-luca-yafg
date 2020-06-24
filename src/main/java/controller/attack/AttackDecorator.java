@@ -32,7 +32,7 @@ public abstract class AttackDecorator implements Attack {
     }
 
     @Override
-    public abstract int hit();
+    public abstract void hit();
 
     public final int getDamage() {
         return this.damage;
