@@ -13,7 +13,7 @@ import view.gamefield.Sprite;
 
 public class Floor extends Sprite{
     
-    public final static int FLOOR_LINE=(int) application.Main.H-185; 
+    public final static int FLOOR_LINE=(int) application.GameBuilder.H-185; 
     
     /**
      * Constructor 

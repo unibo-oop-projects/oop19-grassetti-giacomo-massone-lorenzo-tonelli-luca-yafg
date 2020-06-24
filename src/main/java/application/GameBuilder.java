@@ -20,27 +20,35 @@ import model.Character;
 import model.Floor;
 
 public final class GameBuilder {
+    /**
+     * These constants represent the Scene Height and Width.
+     */
     public static final double W = 1280, H = 800;
-    public static final double SPAWN_DISTANCE=50; 
-    
+    /**
+     * This constant represent the spawn distance from the border.
+     */
+    public static final double SPAWN_DISTANCE = 50;
     private Stage stage;
     private Group root;
     private Scene scene;
     private Canvas canvas;
     private GraphicsContext gc;
-    private Background background=null;
-    private Floor floor=null;
-    private Character player1=null;
-    private Character player2=null;
-    private long startNanoTime=0;
-    private boolean integrity=true;//this attribute is true if all the build methods doesn't throws exceptions
-    
+    private Background background = null;
+    private Floor floor = null;
+    private Character player1 = null;
+    private Character player2 = null;
+    private long startNanoTime = 0;
     /**
-     * This method instantiate the stage and other graphics components with the right parameter
+     * This attribute is true if all the build methods doesn't throws exceptions.
+     */
+    private boolean integrity = true;
+
+    /**
+     * This method instantiate the stage and other graphics components with the right parameter.
      * @param stage the game stage
      */
-    public GameBuilder(Stage stage) {
-        this.stage=stage;
+    public GameBuilder(final Stage stage) {
+        this.stage = stage;
         this.stage.setTitle("YAFG Fight");
         this.root = new Group();
         this.scene = new Scene(root);
@@ -49,102 +57,96 @@ public final class GameBuilder {
         this.root.getChildren().add(this.canvas);
         this.gc = canvas.getGraphicsContext2D();
         this.stage.setResizable(false);
-
-      
     }
-    
+
     /**
-     * This method is the builder start method that launch the constructor method  
+     * This method is the builder start method that launch the constructor method.
      * @param stage the game stage
      * @return the GameBuilder for other buildings 
      */
-    public static GameBuilder newBuilder(Stage stage) {
+    public static GameBuilder newBuilder(final Stage stage) {
         return new GameBuilder(stage);
     }
-    
+
     /**
-     * This method build the background
+     * This method build the background.
      * @param path
      * @return the GameBuilder for other buildings 
      */
-    public GameBuilder background(String path) {
+    public GameBuilder background(final String path) {
         try {
-            Image imageBackground = new Image(new FileInputStream("src/main/resources/background/"+path+"/background.png"));
-            this.background=new Background(0,0,imageBackground);
-        }catch(FileNotFoundException e){
-            this.integrity=false;
-        }catch(NullPointerException e){
-            this.integrity=false;
+            Image imageBackground = new Image(new FileInputStream("src/main/resources/background/" + path + "/background.png"));
+            this.background = new Background(0, 0, imageBackground);
+        } catch (FileNotFoundException e) {
+            this.integrity = false;
+        } catch (NullPointerException e) {
+            this.integrity = false;
         }
         return this;
     }
-    
+
     /**
-     * This method build the floor
+     * This method build the floor.
      * @param path the name of the floor in the path
      * @return the GameBuilder for other buildings 
      */
-    public GameBuilder floor(String path) {
+    public GameBuilder floor(final String path) {
         try {
-            Image imgFloor=new Image(new FileInputStream("src/main/resources/background/"+path+"/floor.png"));
-            this.floor=new Floor(imgFloor);
+            Image imgFloor = new Image(new FileInputStream("src/main/resources/background/" + path + "/floor.png"));
+            this.floor = new Floor(imgFloor);
             this.floor.setWidth(W);
             this.floor.setHeight(floor.getImage().getHeight());
-            this.floor.setY(H-floor.getImage().getHeight());
+            this.floor.setY(H - floor.getImage().getHeight());
         } catch (FileNotFoundException e) {
-            this.integrity=false;
+            this.integrity = false;
             e.printStackTrace();
-        }catch(NullPointerException e){
-            this.integrity=false;
+        } catch (NullPointerException e) {
+            this.integrity = false;
         }
         return this;
     }
-    
+
     /**
-     * This method build the two characters with the respective health and fury bars 
+     * This method build the two characters with the respective health and fury bars. 
      * @param li a list of id to build (in this case the list can only generate two characters)
      * @return the GameBuilder for other buildings 
      */
 
     public GameBuilder characters(final List<String> li) {
 
-        int index=0;
+        int index = 0;
         try {
-            FileInputStream fi=new FileInputStream("src/main/resources/characters/player"+li.get(index)+"/idle/Idle_000.png");
-            Image img1=new Image(fi);
+            FileInputStream fi = new FileInputStream("src/main/resources/characters/player" + li.get(index) + "/idle/Idle_000.png");
+            Image img1 = new Image(fi);
 
             this.player1 = new Character(img1, true, li.get(index));
             this.player1.setX(SPAWN_DISTANCE);
-            this.player1.setY(Floor.FLOOR_LINE-this.player1.getImageHeight());
+            this.player1.setY(Floor.FLOOR_LINE - this.player1.getImageHeight());
             root.getChildren().add(this.player1.getBar().getProgressBar().getHealthRectangle());
             root.getChildren().add(this.player1.getBar().getProgressBar().getFuryRectangle());
             this.player1.getBar().updateFury(0);
-            
-            index ++;
-            
-            fi=new FileInputStream("src/main/resources/characters/player"+li.get(index)+"/idle/Idle_000.png");
-            Image img2=new Image(fi);
-            this.player2 = new Character(img2 ,false,li.get(index));
-            this.player2.setX(W-SPAWN_DISTANCE);
-            this.player2.setY(Floor.FLOOR_LINE-this.player2.getImageHeight());
+
+            index++;
+
+            fi = new FileInputStream("src/main/resources/characters/player" + li.get(index) + "/idle/Idle_000.png");
+            Image img2 = new Image(fi);
+            this.player2 = new Character(img2, false, li.get(index));
+            this.player2.setX(W - SPAWN_DISTANCE);
+            this.player2.setY(Floor.FLOOR_LINE - this.player2.getImageHeight());
             root.getChildren().add(this.player2.getBar().getProgressBar().getHealthRectangle());
             root.getChildren().add(this.player2.getBar().getProgressBar().getFuryRectangle());
             this.player2.getBar().updateFury(0);
-            System.out.println(this.player1.getX()+" "+this.player1.getY()+" "+this.player1.getX()+" "+this.player1.getY());
-            
-            
+            System.out.println(this.player1.getX() + " " + this.player1.getY() + " " + this.player1.getX() + " " + this.player1.getY());
         } catch (FileNotFoundException e) {
-            this.integrity=false;
-        }catch(NullPointerException e){
-            this.integrity=false;
+            this.integrity = false;
+        } catch (NullPointerException e) {
+            this.integrity = false;
         }
-        
         return this;
-        
     }
-    
+
     /**
-     * This method instantiate the start game time to the System.nanoTime() value 
+     * This method instantiate the start game time to the System.nanoTime() value. 
      * @return the GameBuilder for other buildings 
      */
     public GameBuilder setAnimationTimer() {
@@ -152,19 +154,15 @@ public final class GameBuilder {
         return this;
 
     }
-    
-   
-    
-    
+
     /**
-     * This method build a Game object using the previous builded parameter
+     * This method build a Game object using the previous builded parameter.
      * @return a Game object if the integrity boolean is true else null
      */
     public Game build() {
-        if(this.integrity) {
-            return new Game(this.stage,this.root,this.scene,this.canvas,this.gc,this.background,this.floor,this.player1,this.player2,this.startNanoTime);
+        if (this.integrity) {
+            return new Game(this.stage, this.root, this.scene, this.canvas, this.gc, this.background, this.floor, this.player1, this.player2, this.startNanoTime);
         }
         return null;
     }
-    
 }

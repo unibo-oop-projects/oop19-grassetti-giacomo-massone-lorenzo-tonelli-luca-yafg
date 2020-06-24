@@ -1,5 +1,5 @@
-/**
- * This Class represent a full game object with all the Views and Controllers instantiated
+ /**
+ * This Class represent a full game object with all the Views and Controllers instantiated.
  * @author Luca Tonelli
  */
 package application;
@@ -32,18 +32,18 @@ public class Game {
     private final Floor floor;
     private final Character player1;
     private final Character player2;
-    private CharacterView cv1=null;
-    private CharacterView cv2=null;
-    private Settings st1=null;
-    private Settings st2=null;
-    private AttackController atk1=null;
-    private AttackController atk2=null;
-    private PlayerController ctrl1=null;
-    private PlayerController ctrl2=null;
+    private CharacterView cv1 = null;
+    private CharacterView cv2 = null;
+    private Settings st1 = null;
+    private Settings st2 = null;
+    private AttackController atk1 = null;
+    private AttackController atk2 = null;
+    private PlayerController ctrl1 = null;
+    private PlayerController ctrl2 = null;
     private final long startNanoTime;
-    
+
     /**
-     * The class constructor, it associate the parameters to the attributes and launch the other essentials objects building
+     * The class constructor, it associate the parameters to the attributes and launch the other essentials objects building.
      * @param stage the game Stage
      * @param root the game Group
      * @param scene the game Scene
@@ -55,28 +55,25 @@ public class Game {
      * @param player2 the second Character
      * @param startNanoTime the start time
      */
-    public Game(Stage stage, Group root, Scene scene, Canvas canvas, GraphicsContext gc,Background background, Floor floor, Character player1, Character player2,long startNanoTime) {
-       this.stage=stage;
+    public Game(final Stage stage, final Group root, final Scene scene, final Canvas canvas, final GraphicsContext gc, final Background background, final Floor floor, final Character player1, final Character player2, final long startNanoTime) {
+       this.stage = stage;
        this.setRoot(root);
-       this.scene=scene;
+       this.scene = scene;
        this.setCanvas(canvas);
-       this.gc=gc;
-       this.background=background;
-       this.floor=floor;
-       this.player1=player1;
-       this.player2=player2;
-       this.startNanoTime=startNanoTime;
-       
+       this.gc = gc;
+       this.background = background;
+       this.floor = floor;
+       this.player1 = player1;
+       this.player2 = player2;
+       this.startNanoTime = startNanoTime;
        this.createAnimation();
        this.createCharactersView();
        this.createSettingsControllers();
        this.createAttackControllers();
        this.createPlayerControllers();
-       
     }
-    
     /**
-     * This method instantiate the the two AnimatedImage objects, one for every Character
+     * This method instantiate the the two AnimatedImage objects, one for every Character.
      */
     private void createAnimation() {
         try {
@@ -85,99 +82,91 @@ public class Game {
         } catch (FileNotFoundException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-        }catch (NullPointerException e) {
+        } catch (NullPointerException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
         }
-       
     }
-    
     /**
-     * This method instantiate the the two CharacterView using the AnimatedImages
+     * This method instantiate the the two CharacterView using the AnimatedImages.
      */
     private void createCharactersView() {
-        this.cv1= new CharacterView(this.gc,this.animation1);
-        this.cv2= new CharacterView(this.gc,this.animation2);
+        this.cv1 = new CharacterView(this.gc, this.animation1);
+        this.cv2 = new CharacterView(this.gc, this.animation2);
     }
-    
     /**
-     * This method instantiate the the two Settings controller
+     * This method instantiate the the two Settings controller.
      */
     private void createSettingsControllers() {
-       this.st1 = new Settings(this.cv1,this.floor);
-        this.st2 = new Settings(this.cv2,this.floor);
+       this.st1 = new Settings(this.cv1, this.floor);
+        this.st2 = new Settings(this.cv2, this.floor);
     }
-    
     /**
-     * This method instantiate the the two AttackControllers
+     * This method instantiate the the two AttackControllers.
      */
     private void createAttackControllers() {
         this.atk1 = new AttackController(this.player1, this.player2, this.st1);
         this.atk2 = new AttackController(this.player2, this.player1, this.st2);
     }
-    
     /**
-     * This method instantiate the the two PlayerControllers and connect them to the scene
+     * This method instantiate the the two PlayerControllers and connect them to the scene.
      */
     private void createPlayerControllers() {
-       this.ctrl1 = new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.C, KeyCode.V,KeyCode.B, this.atk1);
-       this.ctrl2 = new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.I,KeyCode.O, KeyCode.P, this.atk2);
-       
+       this.ctrl1 = new PlayerController(player1, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.C, KeyCode.V, KeyCode.B, this.atk1);
+       this.ctrl2 = new PlayerController(player2, KeyCode.LEFT, KeyCode.RIGHT, KeyCode.UP, KeyCode.DOWN, KeyCode.I, KeyCode.O, KeyCode.P, this.atk2);
        this.ctrl1.register(this.scene);
        this.ctrl2.register(this.scene);
-       
     }
 
-    
-    public Character getPlayer1() {
+    public final Character getPlayer1() {
         return player1;
     }
 
-    public Character getPlayer2() {
+    public final Character getPlayer2() {
         return player2;
     }
 
-    public Settings getSettings1() {
+    public final Settings getSettings1() {
         return st1;
     }
 
-    public Settings getSettings2() {
+    public final Settings getSettings2() {
         return st2;
     }
 
-    public long getStartNanoTime() {
+    public final long getStartNanoTime() {
         return startNanoTime;
     }
-    
-    public Stage getStage() {
+
+    public final Stage getStage() {
         return stage;
     }
 
-    public Background getBackground() {
+    public final Background getBackground() {
         return background;
     }
 
-    public Floor getFloor() {
+    public final Floor getFloor() {
         return floor;
     }
 
-    public GraphicsContext getGraphicsContext() {
+    public final GraphicsContext getGraphicsContext() {
         return gc;
     }
 
-    public Canvas getCanvas() {
+    public final Canvas getCanvas() {
         return canvas;
     }
 
-    public void setCanvas(Canvas canvas) {
+    public final void setCanvas(final Canvas canvas) {
         this.canvas = canvas;
     }
 
-    public Group getRoot() {
+    public final Group getRoot() {
         return root;
     }
 
-    public void setRoot(Group root) {
+    public final void setRoot(final Group root) {
         this.root = root;
     }
 }

@@ -7,9 +7,9 @@
 package controller.attack;
 
 public interface Attack {
-	
+
     /**
-     * the type of move must be implemented differently for every move and character ( theoretically... )
+     * the type of move must be implemented differently for every move and character ( theoretically... ).
      * @return 0 if the player doesn't manage to attack, else if returns the damage.
      */
 	public abstract int hit();

@@ -28,9 +28,9 @@ public class IndicatorView {
             this.furybar = new Rectangle(0, heigh, width, heigh);
             this.furybar.setFill(Color.BLUE);
         }else{
-            this.healthbar = new Rectangle(application.Main.W-width, 0 ,100, heigh);
+            this.healthbar = new Rectangle(application.GameBuilder.W-width, 0 ,100, heigh);
             this.healthbar.setFill(Color.RED);
-            this.furybar = new Rectangle(application.Main.W-width, heigh ,0, heigh);
+            this.furybar = new Rectangle(application.GameBuilder.W-width, heigh ,0, heigh);
             this.furybar.setFill(Color.BLUE);
         }     
     }

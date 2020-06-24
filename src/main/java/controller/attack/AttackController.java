@@ -14,8 +14,11 @@ import model.MediaSound.Sounds;
 
 public class AttackController {
 
-    // per gli attacchi che con una spada da una distanza maggiore
-    private final static int SWORD_COLLISION = 40;
+    /**
+     * This constant is used to adjust the attack collision.
+     * 
+     */
+    private static final int SWORD_COLLISION = 40;
     private LightAttack la;
     private StrongAttack sa;
     private SpecialMove sm;
@@ -23,7 +26,7 @@ public class AttackController {
     private Character c1;
 
     /**
-     * The different types of Attack
+     * The different types of Attack.
      */
     public enum Type {
         Light, Strong, Special
@@ -40,7 +43,7 @@ public class AttackController {
      * @param s
      *               is the Settings used by c1
      */
-    public AttackController(Character c1, Character c2, Settings s) {
+    public AttackController(final Character c1, final Character c2, final Settings s) {
         this.c1 = c1;
         this.la = new LightAttack(c1, c2);
         this.sa = new StrongAttack(c1, c2);
@@ -49,13 +52,13 @@ public class AttackController {
     }
 
     /**
-     * A method to manage the different types of attack by using an enum
+     * A method to manage the different types of attack by using an enum.
      * 
      * @param type
      *                 is the type of attack that has to be called
      * @return the damage of the attack
      */
-    public int attack(Type type) {
+    public int attack(final Type type) {
         switch (type) {
         case Light:
             MediaSound.Sounds.L_ATTACK.playSound(Sounds.L_ATTACK);
@@ -78,7 +81,7 @@ public class AttackController {
     }
 
     /**
-     * A method to check the collision of the character on the right side
+     * A method to check the collision of the character on the right side.
      * 
      * @param c1
      *               is the character that attacks
@@ -98,7 +101,7 @@ public class AttackController {
     }
 
     /**
-     * A method to check the collision of the character on the left side
+     * A method to check the collision of the character on the left side.
      * 
      * @param c1
      *               is the character that attacks

@@ -11,12 +11,12 @@ import model.MediaSound.Sounds;
 
 public class LightAttack extends AttackDecorator {
 
-    public LightAttack(Character c1, Character c2) {
+    public LightAttack(final Character c1, final Character c2) {
         super(c1, c2, Damage.LIGHT);
     }
 
     /**
-     * The way the collision is detected depends on the type of the attack
+     * The way the collision is detected depends on the type of the attack.
      * 
      * @return 0 if the player doesn't manage to attack, else if returns the damage.
      */

@@ -38,7 +38,7 @@ public class AnimatedImage {
     private Character player;
     private double duration = 0.075;
 
-    public AnimatedImage(Character player1, String id) throws FileNotFoundException {
+    public AnimatedImage(final Character player1, final String id) throws FileNotFoundException {
         this.player = player1;
         initImageList(id);
     }
@@ -46,12 +46,10 @@ public class AnimatedImage {
     /**
      * Gets the right walking frame.
      * 
-     * @param time
-     *                 are the elapsed seconds from the first launch of the
-     *                 AnimationTimer
-     * @return
+     * @param time are the elapsed seconds from the first launch of the AnimationTimer
+     * @return the walking frame
      */
-    public Image getWalkingFrame(double time) {
+    public Image getWalkingFrame(final double time) {
         int index = (int) ((time % (walk.size() * duration)) / duration);
         return walk.get(index);
     }
@@ -59,12 +57,10 @@ public class AnimatedImage {
     /**
      * Gets the right idle state frame.
      * 
-     * @param time
-     *                 are the elapsed seconds from the first launch of the
-     *                 AnimationTimer
-     * @return
+     * @param time are the elapsed seconds from the first launch of the AnimationTimer
+     * @return the idle frame
      */
-    public Image getIdleFrame(double time) {
+    public Image getIdleFrame(final double time) {
         int index = (int) ((time % (idle.size() * duration)) / duration);
         return idle.get(index);
     }
@@ -72,12 +68,10 @@ public class AnimatedImage {
     /**
      * Gets the right idle state frame.
      * 
-     * @param time
-     *                 are the elapsed seconds from the first launch of the
-     *                 AnimationTimer
-     * @return
+     * @param time are the elapsed seconds from the first launch of the AnimationTimer
+     * @return the dead frame
      */
-    public Image getDeadFrame(double time) {
+    public Image getDeadFrame(final double time) {
         int index = (int) ((time % (dead.size() * duration)) / duration);
         return dead.get(index);
     }
@@ -85,11 +79,10 @@ public class AnimatedImage {
     /**
      * Gets the right attack state frame.
      * 
-     * @param id
-     *               is the index of the correct frame
+     * @param id is the index of the correct frame
      * @return the right attack frame
      */
-    public Image getLightAttackFrame(int id) {
+    public Image getLightAttackFrame(final int id) {
         try {
             if (id >= getLightAtkSize()) {
                 this.player.setLightAttacking(false);
@@ -103,7 +96,7 @@ public class AnimatedImage {
     }
 
     /**
-     * Gets the number of frames of the Light Attack
+     * Gets the number of frames of the Light Attack.
      * 
      * @return the number of frames
      */
@@ -118,7 +111,7 @@ public class AnimatedImage {
      *               is the index of the correct frame
      * @return the correct StrongAttack frame
      */
-    public Image getStrongAttackFrame(int id) {
+    public Image getStrongAttackFrame(final int id) {
         try {
             if (id >= getStrongAtkSize()) {
                 this.player.setStrongAttacking(false);
@@ -132,7 +125,7 @@ public class AnimatedImage {
     }
 
     /**
-     * Gets the number of frames of the Strong Attack
+     * Gets the number of frames of the Strong Attack.
      * 
      * @return the number of frames
      */
@@ -143,20 +136,18 @@ public class AnimatedImage {
     /**
      * Gets the right jump state frame.
      * 
-     * @param time
-     *                 are the elapsed seconds from the first launch of the
-     *                 AnimationTimer
-     * @return
+     * @param time are the elapsed seconds from the first launch of the AnimationTimer
+     * @return the jump frame
      */
-    public Image getJumpFrame(double time) {
+    public Image getJumpFrame(final double time) {
         int index = (int) ((time % (jump.size() * duration)) / duration);
         return jump.get(index);
     }
 
     /**
-     * A method to return to player associated with this AnimatedImage
+     * A method to return to player associated with this AnimatedImage.
      * 
-     * @return
+     * @return the player
      */
     public Character getPlayer() {
         return this.player;
@@ -164,7 +155,7 @@ public class AnimatedImage {
 
     /**
      * A method which uses Streams to format all the Strings given in a List and
-     * initialize the list of frames
+     * initialize the list of frames.
      * 
      * @param list
      *                 is the list containing all the paths of the images describing
@@ -173,7 +164,7 @@ public class AnimatedImage {
      *                 is the ID of the player that is going to be initialized
      * @return the List of Images that have to be used
      */
-    private List<Image> initImage(List<String> list, String id) {
+    private List<Image> initImage(final List<String> list, final String id) {
         List<Image> result;
         result = IntStream.range(0, list.size() - 1).mapToObj(x -> String.format(list.get(x), Integer.parseInt(id), x)).map(y -> {
             try {
@@ -195,7 +186,7 @@ public class AnimatedImage {
      * @throws FileNotFoundException
      *                                   if the method cannot find the Images
      */
-    public void initImageList(String id) throws FileNotFoundException {
+    public void initImageList(final String id) throws FileNotFoundException {
         this.idle = initImage(
                 Collections.nCopies(new File("src/main/resources/characters/player" + id + "/idle").listFiles().length, idlePath),
                 id);

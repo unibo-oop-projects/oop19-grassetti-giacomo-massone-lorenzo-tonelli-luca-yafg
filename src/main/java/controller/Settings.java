@@ -23,24 +23,36 @@ public class Settings {
     private CharacterView view;
     private final Floor floor;
     private boolean runGame = true;
-
-    public static enum MoveSet {
+    /**
+     * This enum define the right frame that the CharacterView have to draw. 
+     *
+     */
+    public static enum MOVESET {
         Light, Strong, Walk, Idle, Jump, Dead
     }
 
-    public Settings(CharacterView view, Floor floor) {
+    public Settings(final CharacterView view, final Floor floor) {
         this.view = view;
         this.floor = floor;
     }
-
-    public final static int COLLISION_BOUNDS = 125;
+    /**
+     * This constant is used to adjust the collision when the character jump.
+     */
+    public static final int COLLISION_JUMP = 50;
+    /**
+     * This constant is used to adjust the collision when a character collide with another character.
+     */
+    public static final int COLLISION_BOUNDS = 125;
 
     private int lightAtkIndex = 0;
     private int strongAtkIndex = 0;
     private boolean stopLightAtk = true;
     private boolean stopStrongAtk = true;
 
-    Service<Void> waitLightAtkTime = new Service<Void>() {
+    /**
+     * This Service is used to slow down the light attack animation.
+     */
+    private Service<Void> waitLightAtkTime = new Service<Void>() {
         @Override
         protected Task<Void> createTask() {
             return new Task<Void>() {
@@ -63,7 +75,10 @@ public class Settings {
         }
     };
 
-    Service<Void> waitStrongAtkTime = new Service<Void>() {
+    /**
+     * This Service is used to slow down the strong attack animation.
+     */
+    private Service<Void> waitStrongAtkTime = new Service<Void>() {
         @Override
         protected Task<Void> createTask() {
             return new Task<Void>() {
@@ -89,14 +104,13 @@ public class Settings {
 
     /**
      * Updates the current position of the characters based on current speed and on
-     * elapsed time.
+     * elapsed time using the flags in Character.
      * 
-     * @param c1,
-     *                           c2 are the players which position has to be updated
-     * @param elapsedSeconds
-     *                           since the previous call of the method
+     * @param c1 is the current player
+     * @param c2 is the enemy player
+     * @param elapsedSeconds since the previous call of the method
      */
-    public void updateCharacterPosition(final Character c1, final Character c2, double elapsedSeconds) {
+    public void updateCharacterPosition(final Character c1, final Character c2, final double elapsedSeconds) {
         int horiz = 0;
         int vert = 0;
 
@@ -107,14 +121,13 @@ public class Settings {
             c2.setX(c2.getX() - c2.getImageWidth() + Settings.COLLISION_BOUNDS);
         }
 
-        if (c1.isLeft() && this.collisionsControlerLeft(c1, c2))
+        if (c1.isLeft() && this.collisionsControlerLeft(c1, c2)) {
             horiz = horiz - 3;
-
-        if (c1.isRight() && this.collisionsControlerRight(c1, c2))
+        }
+        if (c1.isRight() && this.collisionsControlerRight(c1, c2)) {
             horiz = horiz + 3;
-
-        c1.setX(this.clamp(c1.getX() + horiz * c1.getSpeed() * elapsedSeconds, 0,
-                this.floor.getWidth() - (c1.getImageWidth() / 1.5)));
+        }
+        c1.setX(this.clamp(c1.getX() + horiz * c1.getSpeed() * elapsedSeconds, 0, this.floor.getWidth() - (c1.getImageWidth() / 1.5)));
 
         if (c1.isUp() && !c1.getJumpStatement()) {
             MediaSound.Sounds.JUMP.playSound(Sounds.JUMP);
@@ -122,7 +135,7 @@ public class Settings {
         }
 
         if (c1.getJumpStatement()) {
-            vert -= c1.getJumpSpeed();// Move the player on the y-axis based on the strength of the jump.
+            vert -= c1.getJumpSpeed();
             c1.setJumpSpeed(c1.getJumpSpeed() - 0.35);
         }
         if (c1.getY() >= Floor.FLOOR_LINE - c1.getImageHeight()) {
@@ -131,9 +144,9 @@ public class Settings {
             c1.setY(Floor.FLOOR_LINE - c1.getImageHeight());
         }
 
-        if (!c1.isUp() && !c1.getJumpStatement() && c1.getY() <= Floor.FLOOR_LINE - c1.getImageHeight())
+        if (!c1.isUp() && !c1.getJumpStatement() && c1.getY() <= Floor.FLOOR_LINE - c1.getImageHeight()) {
             c1.setY(Floor.FLOOR_LINE - c1.getImageHeight());
-
+        }
         c1.setY(this.clamp(c1.getY() + vert * c1.getSpeed() * elapsedSeconds, 0, Floor.FLOOR_LINE - c1.getImageHeight()));
 
         if (c1.getBar().isDead()) {
@@ -152,44 +165,44 @@ public class Settings {
      * @param player
      *                           that will be drawn
      */
-    public void drawPlayer(double elapsedSeconds, Character player) throws FileNotFoundException {
+    public void drawPlayer(final double elapsedSeconds, final Character player) throws FileNotFoundException {
         List<Double> li = new LinkedList<>();
         double x = player.getX();
         double y = player.getY();
         Optional<Integer> index = Optional.of(0);
-        MoveSet value = MoveSet.Idle;
+        MOVESET value = MOVESET.Idle;
         if (player.getBar().isDead()) {
-            value = MoveSet.Dead;
+            value = MOVESET.Dead;
         } else if (player.isLightAttacking()) {
             index = Optional.of(lightAtkIndex);
-            value = MoveSet.Light;
+            value = MOVESET.Light;
             if (this.stopLightAtk) {
                 this.lightAtkIndex++;
                 this.waitLightAtkTime.restart();
             }
-            if (this.lightAtkIndex >= view.getAnimationSize(MoveSet.Light)) {
+            if (this.lightAtkIndex >= view.getAnimationSize(MOVESET.Light)) {
                 this.lightAtkIndex = 0;
                 player.setLightAttacking(false);
-                value = MoveSet.Idle;
+                value = MOVESET.Idle;
             }
         } else if (player.isStrongAttacking()) {
             index = Optional.of(strongAtkIndex);
-            value = MoveSet.Strong;
+            value = MOVESET.Strong;
             if (this.stopStrongAtk) {
                 this.strongAtkIndex++;
                 this.waitStrongAtkTime.restart();
             }
-            if (this.strongAtkIndex >= view.getAnimationSize(MoveSet.Strong)) {
+            if (this.strongAtkIndex >= view.getAnimationSize(MOVESET.Strong)) {
                 this.strongAtkIndex = 0;
                 player.setStrongAttacking(false);
-                value = MoveSet.Idle;
+                value = MOVESET.Idle;
             }
         } else if (player.isUp()) {
-            value = MoveSet.Jump;
+            value = MOVESET.Jump;
         } else if ((player.isRight() || player.isLeft()) && !player.getJumpStatement()) {
-            value = MoveSet.Walk;
+            value = MOVESET.Walk;
         } else {
-            value = MoveSet.Idle;
+            value = MOVESET.Idle;
         }
         li = view.update(value, new Pair<Double, Double>(x, y), player.isOrientation(), elapsedSeconds, index);
         player.setImageHeight(li.get(0));
@@ -197,7 +210,7 @@ public class Settings {
 
     }
 
-    public boolean collisionsControlerRight(final Character c1, final Character c2) {
+    public final boolean collisionsControlerRight(final Character c1, final Character c2) {
         if (this.determinateFirstCharacterPosition(c1.getX(), c2.getX())) {
             if (c1.getX() + c1.getImageWidth() - Settings.COLLISION_BOUNDS > c2.getX() && c1.isRight()
                     && this.collisionsControlerJump(c1, c2) && this.collisionsControlerUnder(c1, c2)) {
@@ -208,7 +221,7 @@ public class Settings {
         return true;
     }
 
-    public boolean collisionsControlerLeft(final Character c1, final Character c2) {
+    public final boolean collisionsControlerLeft(final Character c1, final Character c2) {
         if (this.determinateFirstCharacterPosition(c2.getX(), c1.getX())) {
             if (c1.getX() + Settings.COLLISION_BOUNDS < c2.getX() + c2.getImageWidth() && c1.isLeft()
                     && this.collisionsControlerJump(c1, c2) && this.collisionsControlerUnder(c1, c2)) {
@@ -219,9 +232,9 @@ public class Settings {
         return true;
     }
 
-    public boolean collisionsControlerJump(final Character c1, final Character c2) {
+    public final boolean collisionsControlerJump(final Character c1, final Character c2) {
 
-        if (c1.getY() - Settings.COLLISION_BOUNDS - 50 + c1.getImageHeight() < c2.getY() && c1.getJumpStatement()) {
+        if (c1.getY() - Settings.COLLISION_BOUNDS - Settings.COLLISION_JUMP + c1.getImageHeight() < c2.getY() && c1.getJumpStatement()) {
             return false;
 
         }
@@ -229,7 +242,7 @@ public class Settings {
 
     }
 
-    public boolean collisionsControlerUnder(final Character c1, final Character c2) {
+    public final boolean collisionsControlerUnder(final Character c1, final Character c2) {
 
         if (c2.getY() - Settings.COLLISION_BOUNDS + c1.getImageHeight() < c1.getY() && c2.getJumpStatement()) {
             return false;
@@ -239,7 +252,7 @@ public class Settings {
 
     }
 
-    public boolean determinateFirstCharacterPosition(final double x1, final double x2) {
+    public final boolean determinateFirstCharacterPosition(final double x1, final double x2) {
         return (x1 > x2) ? false : true;
     }
 
@@ -248,24 +261,23 @@ public class Settings {
      * it's between the edges of the Background, otherwise the minimum or max
      * position allowed.
      * 
-     * @param value
-     *                     is the current coordinate that is "clamped"
-     * @param minValue
-     *                     is the minimum value allowed
-     * @param maxValue
-     *                     is the maximum value allowed
-     * @return
+     * @param value is the current coordinate that is "clamped"
+     * @param minValue is the minimum value allowed
+     * @param maxValue is the maximum value allowed
+     * @return the correct value
      */
-    public double clamp(double value, double minValue, double maxValue) {
-        if (value < minValue)
+    public double clamp(final double value, final double minValue, final double maxValue) {
+        if (value < minValue) {
             return minValue;
-        if (value > maxValue)
+        }
+        if (value > maxValue) {
             return maxValue;
+        }
         return value;
     }
 
     /**
-     * A method to check if the game is running
+     * A method to check if the game is running.
      * 
      * @return true if it's running, false otherwise
      */
