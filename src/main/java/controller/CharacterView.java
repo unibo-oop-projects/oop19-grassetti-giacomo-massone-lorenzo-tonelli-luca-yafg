@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Optional;
 
 import controller.animations.AnimatedImage;
-import controller.Settings.MOVESET;
+import controller.MatchController.MOVESET;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import model.Pair;
@@ -88,7 +88,7 @@ public class CharacterView {
         if (orientation) {
             this.gc.drawImage(frame, position.getX(), position.getY());
         } else {
-            this.gc.drawImage(frame, position.getX() + Settings.COLLISION_BOUNDS, position.getY(), -(frame.getWidth()), frame.getHeight());
+            this.gc.drawImage(frame, position.getX() + MatchController.COLLISION_BOUNDS, position.getY(), -(frame.getWidth()), frame.getHeight());
         }
     }
 

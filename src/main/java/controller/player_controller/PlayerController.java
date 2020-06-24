@@ -92,19 +92,23 @@ public class PlayerController {
         });
 
         scene.addEventHandler(KeyEvent.KEY_RELEASED, e -> {
-            if (e.getCode() == leftKey)
+            if (e.getCode() == leftKey) {
                 player.setLeft(false);
-            if (e.getCode() == rightKey)
+            }
+            if (e.getCode() == rightKey) {
                 player.setRight(false);
-            if (e.getCode() == upKey)
+            }
+            if (e.getCode() == upKey) {
                 player.setUp(false);
-            if (e.getCode() == downKey)
+            }
+            if (e.getCode() == downKey) {
                 player.setDown(false);
+            }
         });
     }
 
     /**
-     * A method that controls if the character can do a light attack
+     * A method that controls if the character can do a light attack.
      * 
      * @return true if the time elapsed is enough to make to the character unable to
      *         "spam" attacks, otherwise false.
@@ -115,9 +119,9 @@ public class PlayerController {
         }
         return false;
     }
-    
+
     /**
-     * A method that controls if the character can do a strong attack
+     * A method that controls if the character can do a strong attack.
      * 
      * @return true if the time elapsed is enough to make to the character unable to
      *         "spam" attacks, otherwise false.
@@ -144,7 +148,7 @@ public class PlayerController {
             lastUpdateLight = System.nanoTime();
         }
     }
-    
+
     /**
      * A method to update elapsedSeconds, representings the seconds from the last strong attack.
      * Fundamental component of the cooldown attack system.
@@ -160,6 +164,5 @@ public class PlayerController {
             lastUpdateStrong = System.nanoTime();
         }
     }
-    
-    
+
 }

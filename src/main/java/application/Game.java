@@ -6,7 +6,7 @@ package application;
 
 import java.io.FileNotFoundException;
 import controller.CharacterView;
-import controller.Settings;
+import controller.MatchController;
 import controller.animations.AnimatedImage;
 import controller.attack.AttackController;
 import controller.player_controller.PlayerController;
@@ -34,8 +34,8 @@ public class Game {
     private final Character player2;
     private CharacterView cv1 = null;
     private CharacterView cv2 = null;
-    private Settings st1 = null;
-    private Settings st2 = null;
+    private MatchController st1 = null;
+    private MatchController st2 = null;
     private AttackController atk1 = null;
     private AttackController atk2 = null;
     private PlayerController ctrl1 = null;
@@ -98,8 +98,8 @@ public class Game {
      * This method instantiate the the two Settings controller.
      */
     private void createSettingsControllers() {
-       this.st1 = new Settings(this.cv1, this.floor);
-        this.st2 = new Settings(this.cv2, this.floor);
+       this.st1 = new MatchController(this.cv1, this.floor);
+        this.st2 = new MatchController(this.cv2, this.floor);
     }
     /**
      * This method instantiate the the two AttackControllers.
@@ -126,11 +126,11 @@ public class Game {
         return player2;
     }
 
-    public final Settings getSettings1() {
+    public final MatchController getSettings1() {
         return st1;
     }
 
-    public final Settings getSettings2() {
+    public final MatchController getSettings2() {
         return st2;
     }
 

@@ -1,11 +1,14 @@
+/**
+ * This class represent the Game Background image.
+ */
 package model;
 
 import javafx.scene.image.Image;
 import view.gamefield.Sprite;
 
-public class Background extends Sprite{
+public class Background extends Sprite {
 
-    public Background(double x, double y, Image image) {
+    public Background(final double x, final double y, final Image image) {
         super(x, y, image);
     }
 

@@ -15,11 +15,7 @@ public class LightAttack extends AttackDecorator {
         super(c1, c2, Damage.LIGHT);
     }
 
-    /**
-     * The way the collision is detected depends on the type of the attack.
-     * 
-     * @return 0 if the player doesn't manage to attack, else if returns the damage.
-     */
+
     @Override
     public void hit() {
         if (!AttackController.collisionsControlerRight(c1, c2) || !AttackController.collisionsControlerLeft(c1, c2)) {
@@ -29,7 +25,7 @@ public class LightAttack extends AttackDecorator {
             c2.getBar().updateFury(15);
             if (c1.getBar().getFuryCapacity() >= 100) {
                 c1.getBar().getProgressBar().getFuryRectangle().setFill(Color.DARKORANGE);
-            }  
+            }
             if (c2.getBar().getFuryCapacity() >= 100) {
                 c2.getBar().getProgressBar().getFuryRectangle().setFill(Color.DARKORANGE);
             }

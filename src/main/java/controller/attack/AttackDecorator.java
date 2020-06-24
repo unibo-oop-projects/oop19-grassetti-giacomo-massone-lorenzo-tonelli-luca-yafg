@@ -4,7 +4,7 @@ import model.Character;
 
 public abstract class AttackDecorator implements Attack {
     /**
-     *This enum define the damage of every attack
+     *This enum define the damage of every attack.
      *
      */
     public static enum Damage {

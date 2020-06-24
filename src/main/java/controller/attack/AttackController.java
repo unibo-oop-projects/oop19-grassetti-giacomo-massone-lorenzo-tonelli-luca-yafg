@@ -6,7 +6,7 @@
  */
 package controller.attack;
 
-import controller.Settings;
+import controller.MatchController;
 import javafx.scene.paint.Color;
 import model.Character;
 import model.MediaSound;
@@ -23,7 +23,7 @@ public class AttackController {
     private Attack la;
     private Attack sa;
     private SpecialMove sm;
-    private static Settings s;
+    private static MatchController s;
     private Character c1;
 
     /**
@@ -44,7 +44,7 @@ public class AttackController {
      * @param s
      *               is the Settings used by c1
      */
-    public AttackController(final Character c1, final Character c2, final Settings s) {
+    public AttackController(final Character c1, final Character c2, final MatchController s) {
         this.c1 = c1;
         this.la = new LightAttack(c1, c2);
         this.sa = new StrongAttack(c1, c2);

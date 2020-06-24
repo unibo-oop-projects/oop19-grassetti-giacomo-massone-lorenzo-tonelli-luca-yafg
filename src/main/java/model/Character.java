@@ -35,13 +35,14 @@ public class Character extends Sprite {
     private boolean specialMove = false;
     private boolean orientation = true;
 
-    private double speed_jump = 6;
-    private final double def_speed_jump = 6;
-    private double SPEED = 350; // pixels/second
-    private final double def_speed = 350;
+    private final double defSpeedJump = 6;
+    private double speedJump = this.defSpeedJump;
+
+    private double speed = 350; // pixels/second
+    private final double defSpeed = 350;
     private final String id;
 
-    public Character(Image image, boolean player1, String id) throws FileNotFoundException {
+    public Character(final Image image, final boolean player1, final String id) throws FileNotFoundException {
         super(0, 0, image);
 
         this.id = id;
@@ -57,8 +58,9 @@ public class Character extends Sprite {
 
         this.bar = new Indicator(player1);
 
-        if (!player1)
+        if (!player1) {
             this.orientation = false;
+        }
     }
 
     /**
@@ -72,49 +74,49 @@ public class Character extends Sprite {
      * @return jump speed of the Character
      */
     public double getJumpSpeed() {
-        return this.speed_jump;
+        return this.speedJump;
     }
 
     /**
-     * Sets the JumpSpeed of the character
+     * Sets the JumpSpeed of the character.
      * 
      * @param value
      *                  is the JumpSpeed that has to be set
      */
     public void setJumpSpeed(final double value) {
-        this.speed_jump = value;
+        this.speedJump = value;
     }
 
     /**
-     * A method to return the current speed of the Character
+     * A method to return the current speed of the Character.
      * 
      * @return the current speed of the Character
      */
     public synchronized double getSpeed() {
-        return this.SPEED;
+        return this.speed;
     }
 
     /**
-     * A method to get the default speed of the Character
+     * A method to get the default speed of the Character.
      * 
      * @return the default speed of the Character
      */
     public synchronized double getDefaultSpeed() {
-        return this.def_speed;
+        return this.defSpeed;
     }
 
     /**
-     * A method to set character speed of movement
+     * A method to set character speed of movement.
      * 
      * @param d
      *              is the speed that has to be set instead of the current one
      */
     public synchronized void setSpeed(double d) {
-        this.SPEED = d;
+        this.speed = d;
     }
 
     /**
-     * A method to check if the current direction of the Character is Up
+     * A method to check if the current direction of the Character is Up.
      * 
      * @return true if is directed Up, otherwhise false.
      */
@@ -123,7 +125,7 @@ public class Character extends Sprite {
     }
 
     /**
-     * A method to set the directional flag "Up" of the Character
+     * A method to set the directional flag "Up" of the Character.
      * 
      * @param up
      *               is the boolean that the up flag has to be set to.
@@ -133,7 +135,7 @@ public class Character extends Sprite {
     }
 
     /**
-     * A method to check if the current direction of the Character is Down
+     * A method to check if the current direction of the Character is Down.
      * 
      * @return true if the Character is directed Down, otherwhise false.
      */
@@ -142,17 +144,17 @@ public class Character extends Sprite {
     }
 
     /**
-     * A method to set the directional flag "Dowm" of the Character
+     * A method to set the directional flag "Dowm" of the Character.
      * 
      * @param down
      *                 is the boolean that the down flag has to be set to.
      */
-    public final void setDown(boolean down) {
+    public final void setDown(final boolean down) {
         this.down = down;
     }
 
     /**
-     * A method to check if the current direction of the Character is Left
+     * A method to check if the current direction of the Character is Left.
      * 
      * @return true if the Character is directed Left, otherwhise false.
      */
@@ -161,18 +163,18 @@ public class Character extends Sprite {
     }
 
     /**
-     * A method to set the directional flag "Left" of the Character
+     * A method to set the directional flag "Left" of the Character.
      * 
      * @param left
      *                 the Character is the boolean that the up flag has to be set
      *                 to.
      */
-    public final void setLeft(boolean left) {
+    public final void setLeft(final boolean left) {
         this.left = left;
     }
 
     /**
-     * A method to check if the current direction of the Character is Right
+     * A method to check if the current direction of the Character is Right.
      * 
      * @return true if is directed Right, otherwhise false.
      */
@@ -181,17 +183,17 @@ public class Character extends Sprite {
     }
 
     /**
-     * A method to set the directional flag "Right" of the Character
+     * A method to set the directional flag "Right" of the Character.
      * 
      * @param right
      *                  is the boolean that the right flag has to be set to.
      */
-    public final void setRight(boolean right) {
+    public final void setRight(final boolean right) {
         this.right = right;
     }
 
     /**
-     * A method to check if the Character is doing the LightAttack
+     * A method to check if the Character is doing the LightAttack.
      * 
      * @return true if the Character is doing that, otherwhise false.
      */
@@ -200,18 +202,18 @@ public class Character extends Sprite {
     }
 
     /**
-     * A method to set the offensive flag "lightAttacking" of the Character
+     * A method to set the offensive flag "lightAttacking" of the Character.
      * 
      * @param attack
      *                   is the boolean that the lightAttacking flag has to be set
      *                   to.
      */
-    public final void setLightAttacking(boolean attack) {
+    public final void setLightAttacking(final boolean attack) {
         this.lightAttacking = attack;
     }
 
     /**
-     * A method to check if the Character is doing the StrongAttack
+     * A method to check if the Character is doing the StrongAttack.
      * 
      * @return true if the Character is doing that, otherwhise false.
      */
@@ -220,28 +222,28 @@ public class Character extends Sprite {
     }
 
     /**
-     * A method to set the offensive flag "strongAttacking" of the Character
+     * A method to set the offensive flag "strongAttacking" of the Character.
      * 
      * @param attack
      *                   is the boolean that the strongAttacking flag has to be set
      *                   to.
      */
-    public final void setStrongAttacking(boolean attack) {
+    public final void setStrongAttacking(final boolean attack) {
         this.strongAttacking = attack;
     }
 
     /**
-     * A method to set the directional flag "up" of the Character
+     * A method to set the directional flag "up" of the Character.
      * 
      * @param up
      *               is the boolean that the up flag has to be set to.
      */
-    public final void setJumping(boolean up) {
+    public final void setJumping(final boolean up) {
         this.up = up;
     }
 
     /**
-     * A method to check if the current direction of the Character is Jumping
+     * A method to check if the current direction of the Character is Jumping.
      * 
      * @return true if the Character is jumping, otherwhise false.
      */
@@ -250,9 +252,9 @@ public class Character extends Sprite {
     }
 
     /**
-     * A method to set the directional flag "Jump" of the Character
+     * A method to set the directional flag "Jump" of the Character.
      * 
-     * @param up
+     * @param value
      *               is the boolean that the up flag has to be set to.
      */
     public final void setJumpStatement(final boolean value) {
@@ -260,7 +262,7 @@ public class Character extends Sprite {
     }
 
     /**
-     * A method to check if the Character is doing the SpecialMove
+     * A method to check if the Character is doing the SpecialMove.
      * 
      * @return true if the Character is doing that, otherwhise false.
      */
@@ -269,18 +271,18 @@ public class Character extends Sprite {
     }
 
     /**
-     * A method to set the offensive flag "specialAttack" of the Character
+     * A method to set the offensive flag "specialAttack" of the Character.
      * 
      * @param specialMove
      *                        is the boolean that the specialMove flag has to be set
      *                        to.
      */
-    public void setSpecialAttack(boolean specialMove) {
+    public void setSpecialAttack(final boolean specialMove) {
         this.specialMove = specialMove;
     }
 
     /**
-     * A method to check if the the Fury indicator is full
+     * A method to check if the the Fury indicator is full.
      * 
      * @return true if it is , otherwhise false.
      */
@@ -289,17 +291,17 @@ public class Character extends Sprite {
     }
 
     /**
-     * A method to set the furyfull flag
+     * A method to set the furyfull flag.
      * 
      * @param furyFull
      *                     is the boolean that the furyFull flag has to be set to.
      */
-    public void setFuryFull(boolean furyFull) {
+    public void setFuryFull(final boolean furyFull) {
         this.furyFull = furyFull;
     }
 
     /**
-     * A method to check the current orientation of the Character
+     * A method to check the current orientation of the Character.
      * 
      * @return true if is directed Right, otherwhise false.
      */
@@ -308,7 +310,7 @@ public class Character extends Sprite {
     }
 
     /**
-     * A method to set the orientation of the character
+     * A method to set the orientation of the character.
      * 
      * @param orientation
      *                        is the value the flag orientation has to be set to
@@ -318,7 +320,7 @@ public class Character extends Sprite {
     }
 
     /**
-     * A method to get the current Id of the Character
+     * A method to get the current Id of the Character.
      * 
      * @return the ID of the Character
      */
@@ -327,7 +329,7 @@ public class Character extends Sprite {
     }
 
     /**
-     * A method to check if the current Character is the Player1
+     * A method to check if the current Character is the Player1.
      * 
      * @return true if is directed Down, otherwhise false.
      */
@@ -336,27 +338,27 @@ public class Character extends Sprite {
     }
 
     /**
-     * A method to set the Default Jump Speed of the Character
+     * A method to set the Default Jump Speed of the Character.
      * 
      * @return def_speed_jump
      */
-    public double getDef_speed_jump() {
-        return def_speed_jump;
+    public double getDefSpeedJump() {
+        return this.defSpeedJump;
     }
 
-    public void setImageWidth(double imageWidth) {
+    public final void setImageWidth(final double imageWidth) {
         this.imageWidth = imageWidth;
     }
 
-    public void setImageHeight(double imageHeight) {
+    public final void setImageHeight(final double imageHeight) {
         this.imageHeight = imageHeight;
     }
 
-    public double getImageWidth() {
+    public final double getImageWidth() {
         return imageWidth;
     }
 
-    public double getImageHeight() {
+    public final double getImageHeight() {
         return imageHeight;
     }
 

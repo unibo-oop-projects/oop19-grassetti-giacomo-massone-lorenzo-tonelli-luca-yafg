@@ -19,7 +19,7 @@ import model.MediaSound;
 import model.Pair;
 import model.MediaSound.Sounds;
 
-public class Settings {
+public class MatchController {
     private CharacterView view;
     private final Floor floor;
     private boolean runGame = true;
@@ -31,7 +31,7 @@ public class Settings {
         Light, Strong, Walk, Idle, Jump, Dead
     }
 
-    public Settings(final CharacterView view, final Floor floor) {
+    public MatchController(final CharacterView view, final Floor floor) {
         this.view = view;
         this.floor = floor;
     }
@@ -115,10 +115,10 @@ public class Settings {
         int vert = 0;
 
         if (c1.getX() == c2.getX() && c1.getY() == c2.getY() && c1.getX() == 0) {
-            c2.setX(c2.getX() + c2.getImageWidth() - Settings.COLLISION_BOUNDS);
+            c2.setX(c2.getX() + c2.getImageWidth() - MatchController.COLLISION_BOUNDS);
         }
         if (c1.getX() == c2.getX() && c1.getY() == c2.getY() && c1.getX() == this.floor.getWidth() - (c1.getImageWidth() / 1.5)) {
-            c2.setX(c2.getX() - c2.getImageWidth() + Settings.COLLISION_BOUNDS);
+            c2.setX(c2.getX() - c2.getImageWidth() + MatchController.COLLISION_BOUNDS);
         }
 
         if (c1.isLeft() && this.collisionsControlerLeft(c1, c2)) {
@@ -139,7 +139,7 @@ public class Settings {
             c1.setJumpSpeed(c1.getJumpSpeed() - 0.35);
         }
         if (c1.getY() >= Floor.FLOOR_LINE - c1.getImageHeight()) {
-            c1.setJumpSpeed(c1.getDef_speed_jump());
+            c1.setJumpSpeed(c1.getDefSpeedJump());
             c1.setJumpStatement(false);
             c1.setY(Floor.FLOOR_LINE - c1.getImageHeight());
         }
@@ -212,7 +212,7 @@ public class Settings {
 
     public final boolean collisionsControlerRight(final Character c1, final Character c2) {
         if (this.determinateFirstCharacterPosition(c1.getX(), c2.getX())) {
-            if (c1.getX() + c1.getImageWidth() - Settings.COLLISION_BOUNDS > c2.getX() && c1.isRight()
+            if (c1.getX() + c1.getImageWidth() - MatchController.COLLISION_BOUNDS > c2.getX() && c1.isRight()
                     && this.collisionsControlerJump(c1, c2) && this.collisionsControlerUnder(c1, c2)) {
                 return false;
             }
@@ -223,7 +223,7 @@ public class Settings {
 
     public final boolean collisionsControlerLeft(final Character c1, final Character c2) {
         if (this.determinateFirstCharacterPosition(c2.getX(), c1.getX())) {
-            if (c1.getX() + Settings.COLLISION_BOUNDS < c2.getX() + c2.getImageWidth() && c1.isLeft()
+            if (c1.getX() + MatchController.COLLISION_BOUNDS < c2.getX() + c2.getImageWidth() && c1.isLeft()
                     && this.collisionsControlerJump(c1, c2) && this.collisionsControlerUnder(c1, c2)) {
                 return false;
             }
@@ -234,7 +234,7 @@ public class Settings {
 
     public final boolean collisionsControlerJump(final Character c1, final Character c2) {
 
-        if (c1.getY() - Settings.COLLISION_BOUNDS - Settings.COLLISION_JUMP + c1.getImageHeight() < c2.getY() && c1.getJumpStatement()) {
+        if (c1.getY() - MatchController.COLLISION_BOUNDS - MatchController.COLLISION_JUMP + c1.getImageHeight() < c2.getY() && c1.getJumpStatement()) {
             return false;
 
         }
@@ -244,7 +244,7 @@ public class Settings {
 
     public final boolean collisionsControlerUnder(final Character c1, final Character c2) {
 
-        if (c2.getY() - Settings.COLLISION_BOUNDS + c1.getImageHeight() < c1.getY() && c2.getJumpStatement()) {
+        if (c2.getY() - MatchController.COLLISION_BOUNDS + c1.getImageHeight() < c1.getY() && c2.getJumpStatement()) {
             return false;
 
         }
