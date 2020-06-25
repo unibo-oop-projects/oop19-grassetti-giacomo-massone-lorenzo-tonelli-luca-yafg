@@ -23,9 +23,9 @@ public final class Main extends Application {
         MediaSound.Sounds.MUSIC_MENU.playMedia(Sounds.MUSIC_MENU);
         stage.setTitle("YAFG");
         try {
-            stage.getIcons().add(new Image(new FileInputStream("src/main/resources/ico/ico.png")));
+            stage.getIcons().add(new Image(new FileInputStream("../../src/main/resources/ico/ico.png")));
         } catch (FileNotFoundException e) {
-            e.printStackTrace();
+            stage.getIcons().add(new Image(new FileInputStream("src/main/resources/ico/ico.png")));
         }
         stage.show();
         MainMenuController controller = new MainMenuController(new GameViewFactoryFX(stage), stage);

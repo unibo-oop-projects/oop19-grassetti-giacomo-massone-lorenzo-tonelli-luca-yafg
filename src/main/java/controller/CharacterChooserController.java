@@ -20,6 +20,7 @@ import view.factory.GameViewFactory;
 
 public class CharacterChooserController {
     private ObjectProperty<String> characterIsChosen = new SimpleObjectProperty<>();
+    private final String PATH0 = "../../src/main/resources/characters/player";
     private final String PATH1 = "src/main/resources/characters/player";
     private final String PATH2 = "/idle/Idle_000.png";
     private final int NUMBER_OF_CHARACTERS = 4;
@@ -32,13 +33,21 @@ public class CharacterChooserController {
         
         for(int i = 0; i < NUMBER_OF_CHARACTERS; i++) {
             path = PATH1 + i + PATH2;
-            Image img;
+            Image img = null;
             try {
                 img = new Image(new FileInputStream(path));
                 list.add(new Pair<String, Image>("character " + i, img));
             } catch (FileNotFoundException e1) {
                 System.out.println("Unexpected error: file " + path + " not found");
-                e1.printStackTrace();
+            }
+            if(img==null) {
+                path = PATH0 + i + PATH2;
+                try {
+                    img = new Image(new FileInputStream(path));
+                    list.add(new Pair<String, Image>("character " + i, img));
+                } catch (FileNotFoundException e1) {
+                    System.out.println("Unexpected error: file " + path + " not found");
+                }
             }
         }
 

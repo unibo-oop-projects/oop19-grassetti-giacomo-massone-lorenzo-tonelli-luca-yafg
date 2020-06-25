@@ -53,7 +53,15 @@ public final class GameBuilder {
         try {
             stage.getIcons().add(new Image(new FileInputStream("src/main/resources/ico/ico.png")));
         } catch (FileNotFoundException e) {
-            e.printStackTrace();
+            this.integrity = false;
+        }
+        if(!this.integrity) {
+            this.integrity = true;
+            try {
+                stage.getIcons().add(new Image(new FileInputStream("../../src/main/resources/ico/ico.png")));
+            } catch (FileNotFoundException e) {
+                this.integrity = false;
+            }
         }
         this.root = new Group();
         this.scene = new Scene(root);
@@ -74,41 +82,91 @@ public final class GameBuilder {
     }
 
     /**
-     * This method build the background.
+     * This method try to build the background using setBackground.
      * @param path
      * @return the GameBuilder for other buildings 
      */
     public GameBuilder background(final String path) {
+
         try {
-            Image imageBackground = new Image(new FileInputStream("src/main/resources/background/" + path + "/background.png"));
-            this.background = new Background(0, 0, imageBackground);
-        } catch (FileNotFoundException e) {
-            this.integrity = false;
+            this.setBackground("src/main/resources/background/" + path + "/background.png");
+           
         } catch (NullPointerException e) {
             this.integrity = false;
         }
+
+        if(!integrity) {
+            try {
+                this.setBackground("../../src/main/resources/background/" + path + "/background.png");
+            }  catch (NullPointerException e) {
+                this.integrity = false;
+            }
+        }
+
         return this;
+    }
+    
+    /**
+     * Build the background.  
+     * @param path the full image path
+     * @throws FileNotFoundException
+     * @throws NullPointerException
+     */
+    private void setBackground(final String path) throws NullPointerException{
+        Image imageBackground = null;
+        try {
+            imageBackground = new Image(new FileInputStream(path));
+        } catch (FileNotFoundException e) {
+            this.integrity = false;
+        }
+        this.background = new Background(0, 0, imageBackground);
+        
     }
 
     /**
-     * This method build the floor.
+     * This method try to build the floor using setFloor.
      * @param path the name of the floor in the path
      * @return the GameBuilder for other buildings 
      */
     public GameBuilder floor(final String path) {
         try {
-            Image imgFloor = new Image(new FileInputStream("src/main/resources/background/" + path + "/floor.png"));
+           this.setFloor("src/main/resources/background/" + path + "/floor.png");
+        } catch (NullPointerException e) {
+            this.integrity = false;
+        }
+        
+        if (!this.integrity) {
+            System.out.println("aaaaaaaaaaaaa");
+            this.integrity=true;
+            try {
+                this.setFloor("../../src/main/resources/background/" + path + "/floor.png");
+              
+             } catch (NullPointerException e) {
+                 this.integrity = false;
+             }  
+        }
+        return this;
+    }
+    
+    /**
+     * Build the Floor.  
+     * @param path the full image path
+     * @throws FileNotFoundException
+     * @throws NullPointerException
+     */
+    private void setFloor(final String path) {
+        Image imgFloor;
+        try {
+            imgFloor = new Image(new FileInputStream(path));
             this.floor = new Floor(imgFloor);
             this.floor.setWidth(W);
             this.floor.setHeight(floor.getImage().getHeight());
             this.floor.setY(H - floor.getImage().getHeight());
         } catch (FileNotFoundException e) {
             this.integrity = false;
-            e.printStackTrace();
-        } catch (NullPointerException e) {
-            this.integrity = false;
         }
-        return this;
+        
+        
     }
 
     /**
@@ -120,11 +178,34 @@ public final class GameBuilder {
     public GameBuilder characters(final List<String> li) {
 
         int index = 0;
+        Image img1 = null;
+        Image img2 = null;
         try {
-            FileInputStream fi = new FileInputStream("src/main/resources/characters/player" + li.get(index) + "/idle/Idle_000.png");
-            Image img1 = new Image(fi);
-
-            this.player1 = new Character(img1, true, li.get(index));
+            img1 = this.controlCharacterImage("src/main/resources/characters/player" + li.get(index) + "/idle/Idle_000.png");
+            index++;
+            img2 = this.controlCharacterImage("src/main/resources/characters/player" + li.get(index) + "/idle/Idle_000.png");
+        } catch (NullPointerException e) {
+            this.integrity = false;
+        }
+        
+        if(this.integrity==false) {
+           this.integrity=true;
+           index = 0;
+           try {
+               img1 = this.controlCharacterImage("../../src/main/resources/characters/player" + li.get(index) + "/idle/Idle_000.png");
+               index++;
+               img2 = this.controlCharacterImage("../../src/main/resources/characters/player" + li.get(index) + "/idle/Idle_000.png");
+           } catch (NullPointerException e) {
+               this.integrity = false;
+           }
+        }
+        if(this.integrity) {
+            index=0;
+            try {
+                this.player1 = new Character(img1, true, li.get(index));
+            } catch (FileNotFoundException e) {
+                
+            }
             this.player1.setX(SPAWN_DISTANCE);
             this.player1.setY(Floor.FLOOR_LINE - this.player1.getImageHeight());
             root.getChildren().add(this.player1.getBar().getProgressBar().getHealthRectangle());
@@ -133,21 +214,38 @@ public final class GameBuilder {
 
             index++;
 
-            fi = new FileInputStream("src/main/resources/characters/player" + li.get(index) + "/idle/Idle_000.png");
-            Image img2 = new Image(fi);
-            this.player2 = new Character(img2, false, li.get(index));
+            try {
+                this.player2 = new Character(img2, false, li.get(index));
+            } catch (FileNotFoundException e) {
+               
+            }
             this.player2.setX(W - SPAWN_DISTANCE);
             this.player2.setY(Floor.FLOOR_LINE - this.player2.getImageHeight());
             root.getChildren().add(this.player2.getBar().getProgressBar().getHealthRectangle());
             root.getChildren().add(this.player2.getBar().getProgressBar().getFuryRectangle());
             this.player2.getBar().updateFury(0);
-            System.out.println(this.player1.getX() + " " + this.player1.getY() + " " + this.player1.getX() + " " + this.player1.getY());
-        } catch (FileNotFoundException e) {
-            this.integrity = false;
-        } catch (NullPointerException e) {
-            this.integrity = false;
         }
         return this;
+    }
+    
+    /**
+     * Instantiante the Character image.  
+     * @param path the full image path
+     * @throws FileNotFoundException
+     * @throws NullPointerException
+     */
+    private Image controlCharacterImage(final String path) {
+        FileInputStream fi;
+        Image img1 = null;
+        try {
+            fi = new FileInputStream(path);
+            img1 = new Image(fi);
+        } catch (FileNotFoundException e) {
+            this.integrity = false;
+        }
+        
+        return img1;
+        
     }
 
     /**
