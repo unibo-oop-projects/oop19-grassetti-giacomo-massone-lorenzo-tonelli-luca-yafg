@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <pmd>
     <useProjectRuleSet>true</useProjectRuleSet>
-    <ruleSetFile>/config/pmd/pmd.xml</ruleSetFile>
+    <ruleSetFile>C:\Users\erag0\Desktop\github\oop19-yafg\.pmd</ruleSetFile>
     <includeDerivedFiles>false</includeDerivedFiles>
-    <violationsAsErrors>false</violationsAsErrors>
+    <violationsAsErrors>true</violationsAsErrors>
     <fullBuildEnabled>true</fullBuildEnabled>
 </pmd>
