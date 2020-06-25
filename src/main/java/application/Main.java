@@ -1,9 +1,11 @@
 package application;
 
 
+import java.io.FileInputStream;
 import java.net.URL;
 import controller.MainMenuController;
 import javafx.application.Application;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import model.MediaSound;
 import model.MediaSound.Sounds;
@@ -19,6 +21,7 @@ public final class Main extends Application {
 
         MediaSound.Sounds.MUSIC_MENU.playMedia(Sounds.MUSIC_MENU);
         stage.setTitle("YAFG");
+        stage.getIcons().add(new Image(new FileInputStream("src/main/resources/ico/ico.png")));
         stage.show();
         MainMenuController controller = new MainMenuController(new GameViewFactoryFX(stage), stage);
     }
