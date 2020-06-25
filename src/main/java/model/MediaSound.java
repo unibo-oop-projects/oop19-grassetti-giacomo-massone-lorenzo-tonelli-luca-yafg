@@ -13,7 +13,8 @@ import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
 public abstract class MediaSound {
-    static String relPath = "../../";
+    //static String relPath = "../../";
+    static String relPath = "";
     public static enum Sounds {
         L_ATTACK(relPath + "src/main/resources/sounds/l_attack.mp3"),
         S_ATTACK(relPath + "src/main/resources/sounds/s_attack.mp3"),
