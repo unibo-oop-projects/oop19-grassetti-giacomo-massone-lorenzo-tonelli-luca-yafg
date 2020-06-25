@@ -50,6 +50,12 @@ public final class GameBuilder {
     public GameBuilder(final Stage stage) {
         this.stage = stage;
         this.stage.setTitle("YAFG Fight");
+        try {
+            stage.getIcons().add(new Image(new FileInputStream("src/main/resources/ico/ico.png")));
+        } catch (FileNotFoundException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
         this.root = new Group();
         this.scene = new Scene(root);
         this.stage.setScene(scene);
