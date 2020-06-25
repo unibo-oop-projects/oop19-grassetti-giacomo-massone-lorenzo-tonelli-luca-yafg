@@ -2,6 +2,7 @@ package application;
 
 
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.net.URL;
 import controller.MainMenuController;
 import javafx.application.Application;
@@ -21,7 +22,11 @@ public final class Main extends Application {
 
         MediaSound.Sounds.MUSIC_MENU.playMedia(Sounds.MUSIC_MENU);
         stage.setTitle("YAFG");
-        //stage.getIcons().add(new Image(new FileInputStream("src/main/resources/ico/ico.png")));
+        try {
+            stage.getIcons().add(new Image(new FileInputStream("src/main/resources/ico/ico.png")));
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
         stage.show();
         MainMenuController controller = new MainMenuController(new GameViewFactoryFX(stage), stage);
     }
