@@ -1,1 +1,1 @@
-packageSearchIndex = [{"l":"All Packages","url":"allpackages-index.html"},{"l":"model"}]
+packageSearchIndex = [{"l":"All Packages","url":"allpackages-index.html"},{"l":"application"},{"l":"controller"},{"l":"controller.animations"},{"l":"controller.attack"},{"l":"controller.player_controller"},{"l":"model"},{"l":"test"},{"l":"view.factory"},{"l":"view.gamefield"},{"l":"view.gameview"}]

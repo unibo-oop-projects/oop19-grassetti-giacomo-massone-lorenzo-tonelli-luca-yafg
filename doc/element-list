@@ -1,1 +1,10 @@
+application
+controller
+controller.animations
+controller.attack
+controller.player_controller
 model
+test
+view.factory
+view.gamefield
+view.gameview

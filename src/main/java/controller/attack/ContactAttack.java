@@ -10,8 +10,6 @@ public class ContactAttack extends AttackDecorator {
 
     /**
      * The way the collision is detected depends on the type of the attack.
-     * 
-     * @return 0 if the player doesn't manage to attack, else if returns the damage.
      */
     @Override
     public void hit() {
