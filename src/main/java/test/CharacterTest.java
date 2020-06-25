@@ -1,5 +1,7 @@
 package test;
-
+/**
+ * @author Giacomo Grassetti
+ */
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import org.junit.jupiter.api.Assertions;
