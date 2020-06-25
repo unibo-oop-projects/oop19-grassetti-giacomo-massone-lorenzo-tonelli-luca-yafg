@@ -64,16 +64,20 @@ public class AttackController {
         case Light:
             MediaSound.Sounds.L_ATTACK.playSound(Sounds.L_ATTACK);
             this.la.hit();
+            break;
         case Strong:
             MediaSound.Sounds.S_ATTACK.playSound(Sounds.S_ATTACK);
             this.sa.hit();
+            break;
         case Special:
             if (this.c1.getBar().getFuryCapacity() >= 100) {
+                System.out.println("Special");
                 this.sm.getService(c1.getId()).cancel();
                 this.sm.getService(c1.getId()).restart();
                 this.c1.getBar().resetFury();
                 this.c1.getBar().updateFury(0);
                 this.c1.getBar().getProgressBar().getFuryRectangle().setFill(Color.BLUE);
+                break;
             }
         default:
             break;
