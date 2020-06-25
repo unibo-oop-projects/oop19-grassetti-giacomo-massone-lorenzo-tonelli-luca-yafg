@@ -75,7 +75,7 @@ public final class GameBuilder {
 
     /**
      * This method build the background.
-     * @param path
+     * @param path the name of the background in the path
      * @return the GameBuilder for other buildings 
      */
     public GameBuilder background(final String path) {
