@@ -6,5 +6,6 @@
 }
 
 #bpane {
-	 -fx-background-image: url('../main_menu_background.jpg');
+	-fx-background-image: url('../main_menu_background.jpg');
+	-fx-background-size: 100% 100%;
 }
