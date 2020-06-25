@@ -71,7 +71,6 @@ public class AttackController {
             break;
         case Special:
             if (this.c1.getBar().getFuryCapacity() >= 100) {
-                System.out.println("Special");
                 this.sm.getService(c1.getId()).cancel();
                 this.sm.getService(c1.getId()).restart();
                 this.c1.getBar().resetFury();

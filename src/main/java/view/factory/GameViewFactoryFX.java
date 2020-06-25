@@ -48,7 +48,6 @@ public class GameViewFactoryFX implements GameViewFactory {
                 super(GameView.ViewLayouts.MAIN_MENU);
                 FXMLLoader loader = super.getFXMLLoader();
                 try {
-//                    root.getChildren().setAll((BorderPane) loader.load());
                     stage.setScene(new Scene(new Group((BorderPane) loader.load())));
                 } catch (IOException e) {
                     e.printStackTrace();

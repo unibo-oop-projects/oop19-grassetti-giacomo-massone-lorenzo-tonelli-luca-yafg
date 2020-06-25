@@ -53,7 +53,6 @@ public class CharacterChooserController {
 
         characterIsChosen.addListener(e -> {
             fighters.add(characterIsChosen.get());
-            System.out.println(characterIsChosen.get());
             if(fighters.size() == NUMBER_OF_FIGHTERS) {
                 List<String> backgrounds = Arrays.asList("desert", "forest", "graveyard");
                 String bg = backgrounds.get(new Random().nextInt(backgrounds.size()));

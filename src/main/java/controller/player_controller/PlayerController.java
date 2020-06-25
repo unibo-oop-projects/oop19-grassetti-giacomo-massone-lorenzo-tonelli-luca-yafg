@@ -73,8 +73,6 @@ public class PlayerController {
                 if (canLightAtk()) {
                     player.setLightAttacking(true);
                     this.atk.attack(Type.Light);
-                    System.out.println("Health: " + player.getBar().getHealthCapacity());
-                    System.out.println("Light");
                     this.updateLightAtkTimer();
                 }
             }
@@ -83,8 +81,6 @@ public class PlayerController {
                 if (canStrongAtk()) {
                     player.setStrongAttacking(true);
                     this.atk.attack(Type.Strong);
-                    System.out.println("Health: " + player.getBar().getHealthCapacity());
-                    System.out.println("Strong");
                     this.updateStrongAtkTimer();
                 }
             }

@@ -21,7 +21,6 @@ public class MainMenuController {
             System.exit(0);
         });
         ObservableMap<String, Runnable> entries = new ObservableMapWrapper<>(map);
-        System.out.println(entries.values());
         factory.getMainMenu(entries);
     }
 }
