@@ -6,7 +6,7 @@ package view.gameview;
 public interface GameView {
 
     /**
-     * all the layouts needed for the game
+     * all the layouts needed for the game.
      */
     enum ViewLayouts {
         MAIN_MENU,
@@ -14,7 +14,7 @@ public interface GameView {
     }
 
     /**
-     * a method that can be used to update the view
+     * a method that can be used to update the view.
      */
     void update();
 }

@@ -15,7 +15,7 @@ public class IndicatorView {
     private Rectangle furybar;
 
     /**
-     * IndicatorView Constructor's
+     * IndicatorView Constructor's.
      * @param width
      * @param heigh
      * @param color

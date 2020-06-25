@@ -25,7 +25,7 @@ import javafx.util.Pair;
 import javafx.beans.property.ObjectProperty;
 import javafx.collections.MapChangeListener;
 import javafx.collections.ObservableMap;
-import javafx.event.*;
+import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import view.gameview.AbstractGameViewFX;
 import view.gameview.GameView;
@@ -44,7 +44,7 @@ public class GameViewFactoryFX implements GameViewFactory {
 
             private final VBox box;
 
-            public MainMenu() {
+            MainMenu() {
                 super(GameView.ViewLayouts.MAIN_MENU);
                 FXMLLoader loader = super.getFXMLLoader();
                 try {
@@ -87,8 +87,10 @@ public class GameViewFactoryFX implements GameViewFactory {
             private BorderPane brPane = null;
             private final Label playerLabel;
             private int playerCounter = 0;
+            private static final double CANVAS_LEN = 150.0;
+            private static final double DRAW_AT = 50;
 
-            public CharacterChooser() {
+            CharacterChooser() {
                 super(GameView.ViewLayouts.CHARACTER_CHOOSER);
 
                 loader = super.getFXMLLoader();
@@ -105,8 +107,8 @@ public class GameViewFactoryFX implements GameViewFactory {
 
                 characters.forEach(c -> {
                     ImageView im = new ImageView(c.getValue());
-                    im.setFitHeight(150.0);
-                    im.setFitWidth(150.0);
+                    im.setFitHeight(CANVAS_LEN);
+                    im.setFitWidth(CANVAS_LEN);
                     im.setPreserveRatio(true);
                     btList.add(new Button(c.getKey(), im));
                 });
@@ -121,8 +123,8 @@ public class GameViewFactoryFX implements GameViewFactory {
                         }
                         this.choiche = Optional.of(bt);
                         bt.setDisable(true);
-                        context.clearRect(0, 0, 300, 300);
-                        context.drawImage(characters.get(Integer.parseInt(getChosen(bt))).getValue(), 50, 50);
+                        context.clearRect(0, 0, CANVAS_LEN + CANVAS_LEN, CANVAS_LEN + CANVAS_LEN);
+                        context.drawImage(characters.get(Integer.parseInt(getChosen(bt))).getValue(), DRAW_AT, DRAW_AT);
                         this.decisionButton.setDisable(false);
                     };
                     bt.addEventHandler(MouseEvent.MOUSE_CLICKED, eh);
@@ -152,7 +154,7 @@ public class GameViewFactoryFX implements GameViewFactory {
             }
 
             private void clearCanvas() {
-                context.clearRect(0, 0, 300, 300);
+                context.clearRect(0, 0, CANVAS_LEN + CANVAS_LEN, CANVAS_LEN + CANVAS_LEN);
             }
         }
         return new CharacterChooser();

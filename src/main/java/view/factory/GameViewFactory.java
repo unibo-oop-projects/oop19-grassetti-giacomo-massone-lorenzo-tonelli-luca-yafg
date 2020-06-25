@@ -14,17 +14,17 @@ import view.gameview.GameView;
 public interface GameViewFactory {
 
     /**
-     * sets the view to the main menu
+     * sets the view to the main menu.
      * @param entries
      * @return the {@link GameView} representing the main menu
      */
-    public GameView getMainMenu(ObservableMap<String, Runnable> entries);
+    GameView getMainMenu(ObservableMap<String, Runnable> entries);
 
     /**
-     * sets the view to the character chooser menu
+     * sets the view to the character chooser menu.
      * @param characters the list of characters present in a game
      * @param chosen an ObjectProperty<String> containing the id of the chosen character
      * @return the {@link GameView} representing the character chooser menu
      */
-    public GameView getCharacterChooser(final List<Pair<String, Image>>  characters, ObjectProperty<String> chosen);
+    GameView getCharacterChooser(List<Pair<String, Image>>  characters, ObjectProperty<String> chosen);
 }
