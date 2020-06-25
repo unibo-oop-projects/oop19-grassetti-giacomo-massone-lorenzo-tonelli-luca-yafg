@@ -1,6 +1,5 @@
  /**
  * This Class represent a full game object with all the Views and Controllers instantiated.
- * @author Luca Tonelli
  */
 package application;
 
@@ -80,10 +79,8 @@ public class Game {
             this.animation1 = new AnimatedImage(this.player1, this.player1.getId());
             this.animation2 = new AnimatedImage(this.player2, this.player2.getId());
         } catch (FileNotFoundException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         } catch (NullPointerException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
     }
