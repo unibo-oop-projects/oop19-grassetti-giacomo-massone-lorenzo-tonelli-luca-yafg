@@ -4,6 +4,7 @@ import java.util.List;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.stage.Stage;
+import model.MediaSound;
 
 public class GameApplication extends Application {
 
@@ -25,6 +26,16 @@ public class GameApplication extends Application {
         if(at!=null) {
             at.start();
             stage.show();
+        }else {
+            MediaSound.Sounds.MUSIC_MENU.stopLastMediaPlayer();
+            try {
+                new Main().start(new Stage());
+                stage.close();
+            } catch (Exception ex) {
+                ex.printStackTrace();
+            }
+            stage.close();
+            this.stop();
         }
         System.out.println("launched");
         stage.show();
