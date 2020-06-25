@@ -210,6 +210,12 @@ public class MatchController {
 
     }
 
+    /**
+     * This method control the right collision of a character
+     * @param c1 current player
+     * @param c2 enemy player
+     * @return false if it isn't in collision
+     */
     public final boolean collisionsControlerRight(final Character c1, final Character c2) {
         if (this.determinateFirstCharacterPosition(c1.getX(), c2.getX())) {
             if (c1.getX() + c1.getImageWidth() - MatchController.COLLISION_BOUNDS > c2.getX() && c1.isRight()
@@ -221,6 +227,12 @@ public class MatchController {
         return true;
     }
 
+    /**
+     * This method control the left collision of a character
+     * @param c1 current player
+     * @param c2 enemy player
+     * @return false if it isn't in collision
+     */
     public final boolean collisionsControlerLeft(final Character c1, final Character c2) {
         if (this.determinateFirstCharacterPosition(c2.getX(), c1.getX())) {
             if (c1.getX() + MatchController.COLLISION_BOUNDS < c2.getX() + c2.getImageWidth() && c1.isLeft()
@@ -232,6 +244,12 @@ public class MatchController {
         return true;
     }
 
+    /**
+     * This method control the jumping collision of a character
+     * @param c1 current player
+     * @param c2 enemy player
+     * @return false if it isn't in collision
+     */
     public final boolean collisionsControlerJump(final Character c1, final Character c2) {
 
         if (c1.getY() - MatchController.COLLISION_BOUNDS - MatchController.COLLISION_JUMP + c1.getImageHeight() < c2.getY() && c1.getJumpStatement()) {
@@ -242,6 +260,12 @@ public class MatchController {
 
     }
 
+    /**
+     * This method control the collision of a character that go under a jumping character
+     * @param c1 current player
+     * @param c2 enemy player
+     * @return false if it isn't in collision
+     */
     public final boolean collisionsControlerUnder(final Character c1, final Character c2) {
 
         if (c2.getY() - MatchController.COLLISION_BOUNDS + c1.getImageHeight() < c1.getY() && c2.getJumpStatement()) {
@@ -252,6 +276,12 @@ public class MatchController {
 
     }
 
+    /**
+     * This method determinate the character that is in the left
+     * @param x1 x of character 1
+     * @param x2 x of character 2
+     * @return true if character 1 is in the left of character 2
+     */
     public final boolean determinateFirstCharacterPosition(final double x1, final double x2) {
         return (x1 > x2) ? false : true;
     }
