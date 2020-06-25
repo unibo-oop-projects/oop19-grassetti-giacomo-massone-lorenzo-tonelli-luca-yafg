@@ -22,6 +22,7 @@ public final class Main extends Application {
 
         MediaSound.Sounds.MUSIC_MENU.playMedia(Sounds.MUSIC_MENU);
         stage.setTitle("YAFG");
+        
         try {
             stage.getIcons().add(new Image(new FileInputStream("../../src/main/resources/ico/ico.png")));
         } catch (FileNotFoundException e) {
@@ -33,6 +34,10 @@ public final class Main extends Application {
 
     public static URL getFXMLURL(final String fxmlFile) {
         return ClassLoader.getSystemResource("layouts/" + fxmlFile + ".fxml");
+    }
+    
+    public static URL getURL(final String url) {
+        return ClassLoader.getSystemResource(url);
     }
 
 

@@ -193,20 +193,20 @@ public class AnimatedImage {
      */
     public void initImageList(final String id) throws FileNotFoundException {
         this.idle = initImage(
-                Collections.nCopies(new File("src/main/resources/characters/player" + id + "/idle").listFiles().length, idlePath),
+                Collections.nCopies(new File(this.relPath + "src/main/resources/characters/player" + id + "/idle").listFiles().length, idlePath),
                 id);
         this.walk = initImage(
-                Collections.nCopies(new File("src/main/resources/characters/player" + id + "/walk").listFiles().length, walkPath),
+                Collections.nCopies(new File(this.relPath + "src/main/resources/characters/player" + id + "/walk").listFiles().length, walkPath),
                 id);
         this.lightAtk = initImage(Collections
-                .nCopies(new File("src/main/resources/characters/player" + id + "/attack").listFiles().length, lightAtkPath), id);
+                .nCopies(new File(this.relPath + "src/main/resources/characters/player" + id + "/attack").listFiles().length, lightAtkPath), id);
         this.strongAtk = initImage(Collections.nCopies(
-                new File("src/main/resources/characters/player" + id + "/strong_attack").listFiles().length, strongAtkPath), id);
+                new File(this.relPath + "src/main/resources/characters/player" + id + "/strong_attack").listFiles().length, strongAtkPath), id);
         this.jump = initImage(
-                Collections.nCopies(new File("src/main/resources/characters/player" + id + "/jump").listFiles().length, jumpPath),
+                Collections.nCopies(new File(this.relPath + "src/main/resources/characters/player" + id + "/jump").listFiles().length, jumpPath),
                 id);
         this.dead = initImage(Collections
-                .nCopies(new File("src/main/resources/characters/player" + id + "/dead").listFiles().length, deathPath), id);
+                .nCopies(new File(this.relPath + "src/main/resources/characters/player" + id + "/dead").listFiles().length, deathPath), id);
     }
 
 }

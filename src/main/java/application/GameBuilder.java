@@ -94,7 +94,6 @@ public final class GameBuilder {
         } catch (NullPointerException e) {
             this.integrity = false;
         }
-
         if(!integrity) {
             try {
                 this.setBackground("../../src/main/resources/background/" + path + "/background.png");
@@ -102,7 +101,7 @@ public final class GameBuilder {
                 this.integrity = false;
             }
         }
-
+       
         return this;
     }
     
@@ -136,7 +135,6 @@ public final class GameBuilder {
         }
         
         if (!this.integrity) {
-            System.out.println("aaaaaaaaaaaaa");
             this.integrity=true;
             try {
                 this.setFloor("../../src/main/resources/background/" + path + "/floor.png");
