@@ -38,10 +38,6 @@ public class GameViewFactoryFX implements GameViewFactory {
         this.stage = stage;
     }
 
-//    private <T extends Node> void setRoot(Object ob) {
-//        root.getChildren().setAll((T) ob);
-//    }
-
     @Override
     public final GameView getMainMenu(final ObservableMap<String, Runnable> entries) {
         class MainMenu extends AbstractGameViewFX {
@@ -76,42 +72,6 @@ public class GameViewFactoryFX implements GameViewFactory {
         }
             return new MainMenu();
     }
-
-    //@Override
-//    public GameView getGameField(int fieldHight, int fieldWidth, Sprite character1, Sprite character2, final
-//            Sprite background, final Sprite floor, List<Rectangle> bars) {
-
-//        class GameField extends AbstractGameViewFX {
-
-//            private final Canvas canvas;// = (Canvas) super.getRoot().lookup("game_field_canvas");
-//            private final GraphicsContext context;// = canvas.getGraphicsContext2D();
-//
-//            public GameField() {
-//                super(GameView.ViewLayouts.GAME_FIELD);
-//
-//                try {
-//                    this.canvas = (Canvas) super.getFXMLLoader().load();
-//                } catch (IOException e) {
-//                    e.printStackTrace();
-//                    this.canvas = null;
-//                }
-//
-//                root.getChildren().setAll(canvas);
-//                this.gp = (GridPane) super.getFXMLLoader().getNamespace().get("main_menu_gridpane");
-//                canvas.setHeight(fieldHight);
-//                canvas.setWidth(fieldWidth);
-//                this.getRoot().getChildren().addAll(bars);
-//            }
-//
-//            public void update() {
-//                context.drawImage(background.getImage(), background.getX(), background.getY());
-//                context.drawImage(floor.getImage(), floor.getX(), floor.getY());
-//                context.drawImage(character1.getImage(), character1.getX(), character1.getY());
-//                context.drawImage(character2.getImage(), character2.getX(), character2.getY());
-//            }
-//        }
-//        return new GameField();
-//    }
 
     @Override
     public final GameView getCharacterChooser(final List<Pair<String, Image>>  characters, final ObjectProperty<String> chosen) {

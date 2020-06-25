@@ -11,8 +11,10 @@ public interface GameView {
     enum ViewLayouts {
         MAIN_MENU,
         CHARACTER_CHOOSER,
-        GAME_FIELD;
     }
 
+    /**
+     * a method that can be used to update the view
+     */
     void update();
 }
