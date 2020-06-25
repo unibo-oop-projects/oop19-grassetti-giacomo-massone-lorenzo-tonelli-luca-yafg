@@ -19,7 +19,7 @@ public class FloorTest {
        fl.setHeight(30);
        Assertions.assertEquals(30, fl.getHeight());
     }
-    
+
     @Test
     void testWidht() throws FileNotFoundException {
        Floor fl = new Floor(new Image(new FileInputStream("src/main/resources/floor/test.png")));

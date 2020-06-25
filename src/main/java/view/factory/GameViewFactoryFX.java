@@ -33,8 +33,8 @@ import view.gameview.GameView;
 public class GameViewFactoryFX implements GameViewFactory {
 
     private final Stage stage; 
-    
-    public GameViewFactoryFX(Stage stage) {
+
+    public GameViewFactoryFX(final Stage stage) {
         this.stage = stage;
     }
 
@@ -43,7 +43,7 @@ public class GameViewFactoryFX implements GameViewFactory {
 //    }
 
     @Override
-    public GameView getMainMenu(ObservableMap<String, Runnable> entries) {
+    public final GameView getMainMenu(final ObservableMap<String, Runnable> entries) {
         class MainMenu extends AbstractGameViewFX {
 
             private final VBox box;
@@ -57,7 +57,7 @@ public class GameViewFactoryFX implements GameViewFactory {
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
-                this.box= (VBox) loader.getNamespace().get("main_menu_vbox");
+                this.box = (VBox) loader.getNamespace().get("main_menu_vbox");
                 entries.addListener((MapChangeListener.Change<? extends String, ? extends Runnable> change) -> {
                     this.updateVBox();
                 });
@@ -80,9 +80,9 @@ public class GameViewFactoryFX implements GameViewFactory {
     //@Override
 //    public GameView getGameField(int fieldHight, int fieldWidth, Sprite character1, Sprite character2, final
 //            Sprite background, final Sprite floor, List<Rectangle> bars) {
-//        
+
 //        class GameField extends AbstractGameViewFX {
-//            
+
 //            private final Canvas canvas;// = (Canvas) super.getRoot().lookup("game_field_canvas");
 //            private final GraphicsContext context;// = canvas.getGraphicsContext2D();
 //
@@ -114,7 +114,7 @@ public class GameViewFactoryFX implements GameViewFactory {
 //    }
 
     @Override
-    public GameView getCharacterChooser(final List<Pair<String, Image>>  characters, ObjectProperty<String> chosen) {
+    public final GameView getCharacterChooser(final List<Pair<String, Image>>  characters, final ObjectProperty<String> chosen) {
 
         class CharacterChooser extends AbstractGameViewFX {
 
@@ -127,7 +127,7 @@ public class GameViewFactoryFX implements GameViewFactory {
             private BorderPane brPane = null;
             private final Label playerLabel;
             private int playerCounter = 0;
-            
+
             public CharacterChooser() {
                 super(GameView.ViewLayouts.CHARACTER_CHOOSER);
 
@@ -156,7 +156,7 @@ public class GameViewFactoryFX implements GameViewFactory {
 
                 btList.forEach(bt -> {
                     EventHandler<MouseEvent> eh = e -> {
-                        if(!choiche.isEmpty()) {
+                        if (!choiche.isEmpty()) {
                             this.choiche.get().setDisable(false);
                         }
                         this.choiche = Optional.of(bt);
@@ -182,15 +182,15 @@ public class GameViewFactoryFX implements GameViewFactory {
                 stage.setScene(new Scene(new Group(brPane)));
             }
 
-            private String getChosen(Button player) {
+            private String getChosen(final Button player) {
                 return player.getText().split(" ")[1];
             }
-            
+
             private void updatePlayerLabel() {
                 this.playerCounter++;
                 this.playerLabel.setText("Choose your character: Player " + this.playerCounter);
             }
-            
+
             private void clearCanvas() {
                 context.clearRect(0, 0, 300, 300);
             }

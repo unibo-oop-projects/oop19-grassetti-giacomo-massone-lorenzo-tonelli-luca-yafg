@@ -11,15 +11,14 @@ public abstract class AbstractGameViewFX implements GameView {
 
     private FXMLLoader loader;
 
-    public AbstractGameViewFX(ViewLayouts layout) {
+    public AbstractGameViewFX(final ViewLayouts layout) {
         this.loader = new FXMLLoader(Main.getFXMLURL(layout.name().toLowerCase()));
     }
 
-    public FXMLLoader getFXMLLoader() {
+    public final FXMLLoader getFXMLLoader() {
         return this.loader;
     }
 
     @Override
     public void update() { }
-    
 }

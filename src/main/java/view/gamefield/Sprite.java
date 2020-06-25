@@ -1,4 +1,3 @@
-
 /**
  * Represents an image intended to be drawn on a screen in a specific position.
  */
@@ -14,7 +13,7 @@ public class Sprite {
     private Image image;
     private ImageView imageView;
 
-    public Sprite(double x, double y, Image image) {
+    public Sprite(final double x, final double y, final Image image) {
         this.x = x;
         this.y = y;
         this.image = image;
@@ -27,7 +26,7 @@ public class Sprite {
         return width;
     }
 
-    protected void setWidth(double width) {
+    protected void setWidth(final double width) {
         this.width = width;
     }
 
@@ -35,10 +34,10 @@ public class Sprite {
         return height;
     }
 
-    protected void setHeight(double height) {
+    protected void setHeight(final double height) {
         this.height = height;
     }
-    
+
     public double getImageWidth() {
         return this.image.getWidth();
     }
@@ -46,37 +45,37 @@ public class Sprite {
     public double getImageHeight() {
         return this.image.getHeight();
     }
-    
-    public void setX(double x) {
-        this.x=x;
+
+    public final void setX(final double x) {
+        this.x = x;
     }
 
-    public void setY(double y) {
-        this.y=y;
+    public final void setY(final double y) {
+        this.y = y;
     }
 
-    protected void setImage(Image image) {
+    protected final void setImage(final Image image) {
         this.image = image;
     }
-    
-    public double getX() {
+
+    public final double getX() {
         return x;
     }
 
-    public double getY() {
+    public final double getY() {
         return y;
     }
 
-    public Image getImage() {
+    public final Image getImage() {
         return this.image;
     }
 
-    protected ImageView getImageView() {
+    protected final ImageView getImageView() {
         return this.imageView;
     }
-    
+
     @Override
-    public int hashCode() {
+    public final int hashCode() {
         final int prime = 31;
         int result = 1;
         result = prime * result + ((image == null) ? 0 : image.hashCode());
@@ -89,24 +88,31 @@ public class Sprite {
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj)
+    public final boolean equals(final Object obj) {
+        if (this == obj) {
             return true;
-        if (obj == null)
+        }
+        if (obj == null) {
             return false;
-        if (getClass() != obj.getClass())
+        }
+        if (getClass() != obj.getClass()) {
             return false;
+        }
         Sprite other = (Sprite) obj;
         if (image == null) {
-            if (other.image != null)
+            if (other.image != null) {
                 return false;
-        } else if (!image.equals(other.image))
+            }
+        } else if (!image.equals(other.image)) {
             return false;
-        if (Double.doubleToLongBits(x) != Double.doubleToLongBits(other.x))
+        }
+        if (Double.doubleToLongBits(x) != Double.doubleToLongBits(other.x)) {
             return false;
-        if (Double.doubleToLongBits(y) != Double.doubleToLongBits(other.y))
+        }
+        if (Double.doubleToLongBits(y) != Double.doubleToLongBits(other.y)) {
             return false;
+        }
         return true;
     }
-    
+
 }

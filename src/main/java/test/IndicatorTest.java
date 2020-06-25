@@ -14,13 +14,13 @@ class IndicatorTest {
         Indicator bar = new Indicator(true);
         Assertions.assertEquals(100, bar.getHealthCapacity());
     }
-    
+
     @Test
     void testFuryCapacity() {
         Indicator bar = new Indicator(true);
         Assertions.assertEquals(0, bar.getFuryCapacity());
     }
-    
+
     @Test
     void testUpdateHealth() {
         Indicator bar = new Indicator(true);
@@ -29,7 +29,7 @@ class IndicatorTest {
         bar.updateHealth(20);
         Assertions.assertEquals(30, bar.getHealthCapacity());
     }
-    
+
     @Test
     void testSetFury() {
         Indicator bar = new Indicator(true);
@@ -38,7 +38,7 @@ class IndicatorTest {
         bar.setFuryCapacity(20);
         Assertions.assertEquals(100, bar.getFuryCapacity());
     }
-    
+
     @Test
     void testResetFury() {
         Indicator bar = new Indicator(true);

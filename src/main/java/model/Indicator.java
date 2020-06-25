@@ -13,22 +13,22 @@ public class Indicator{
 
     public static final int MAX_CAPACITY = 100;
     public static final int MIN_CAPACITY = 0;
-    
+
     private boolean dead = false;
     public IndicatorView progressBar;
     private int currentHealthCapacity;
     private int currentFuryCapacity;
-    
+
     /**
      * Indicator Costructor's
-     * @param player1: true if is the first player
+     * @param player1 true if is the first player.
      */
     public Indicator(boolean player1) {
         this.currentHealthCapacity = 100;
         this.currentFuryCapacity = 0;
-        this.progressBar = new IndicatorView(100,30, Color.RED, player1);
+        this.progressBar = new IndicatorView(100, 30, Color.RED, player1);
     }
-    
+
     /**
      * get current health capacity
      * @return int: currentHealtCapacity
@@ -36,7 +36,7 @@ public class Indicator{
     public int getHealthCapacity() {
         return this.currentHealthCapacity;
     }
-    
+
     /**
      * get current fury capacity
      * @return int: currentFuryCapacity
@@ -44,34 +44,34 @@ public class Indicator{
     public int getFuryCapacity() {
         return this.currentFuryCapacity;
     }
-    
+
     /**
      * set current health capacity
      */
     public void setHealthCapacity(int num) {
         this.currentHealthCapacity = num;
     }
-    
+
     /**
      * increase health
      * @param num: value to add
      */
     public void increaseHealth(int num) {
-        if(this.currentHealthCapacity + num >= MAX_CAPACITY) {
+        if (this.currentHealthCapacity + num >= MAX_CAPACITY) {
             this.currentHealthCapacity = MAX_CAPACITY;
             return;
         }
         this.currentHealthCapacity += num; 
         this.progressBar.getHealthRectangle().setWidth(this.currentHealthCapacity);
     }
-    
+
     /**
      * increase fury
      */
     public void setFuryCapacity(int num) {
         this.currentFuryCapacity += num;
     }
-    
+
     /**
      * reset fury to 0
      */
@@ -85,7 +85,7 @@ public class Indicator{
     public IndicatorView getProgressBar() {
         return this.progressBar;
     }
-    
+
     /**
      * Update health value after damage 
      * @param damage: value of damage
@@ -99,7 +99,7 @@ public class Indicator{
             this.dead = false;
         }
     }
-    
+
     /**
      * Update Fury after damage or attack
      * @param num: value to increase
@@ -110,13 +110,12 @@ public class Indicator{
             this.progressBar.getFuryRectangle().setWidth(this.currentFuryCapacity);
         }
     }
-    
+
     /**
      * @return true if player is dead
      */
     public boolean isDead() {
         return this.dead;
     }
-    
 
 }

@@ -13,26 +13,25 @@ public class IndicatorView {
     // create a progressbar 
     private Rectangle healthbar;
     private Rectangle furybar;
-    
+
     /**
      * IndicatorView Constructor's
-     * @param width:
+     * @param width
      * @param heigh
      * @param color
-     * @param player1: true if is the first player
+     * @param player1 true if is the first player.
      */
-    public IndicatorView(double width, double heigh, Paint color, boolean player1) {
-        if(player1) {
-            
+    public IndicatorView(final double width, final double heigh, final Paint color, final boolean player1) {
+        if (player1) {
             this.healthbar = new Rectangle(width, heigh, color);
             this.furybar = new Rectangle(0, heigh, width, heigh);
             this.furybar.setFill(Color.BLUE);
-        }else{
-            this.healthbar = new Rectangle(application.GameBuilder.W-width, 0 ,100, heigh);
+        } else {
+            this.healthbar = new Rectangle(application.GameBuilder.W - width, 0, 100, heigh);
             this.healthbar.setFill(Color.RED);
-            this.furybar = new Rectangle(application.GameBuilder.W-width, heigh ,0, heigh);
+            this.furybar = new Rectangle(application.GameBuilder.W - width, heigh, 0, heigh);
             this.furybar.setFill(Color.BLUE);
-        }     
+        }
     }
      /**
       * @return healthbar 
@@ -40,7 +39,7 @@ public class IndicatorView {
     public Rectangle getHealthRectangle() {
         return this.healthbar;
     }
-    
+
     /**
      * @return furybar 
      */
