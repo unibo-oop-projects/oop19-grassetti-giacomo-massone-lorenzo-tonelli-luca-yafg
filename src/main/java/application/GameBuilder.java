@@ -53,7 +53,6 @@ public final class GameBuilder {
         try {
             stage.getIcons().add(new Image(new FileInputStream("src/main/resources/ico/ico.png")));
         } catch (FileNotFoundException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
         this.root = new Group();
