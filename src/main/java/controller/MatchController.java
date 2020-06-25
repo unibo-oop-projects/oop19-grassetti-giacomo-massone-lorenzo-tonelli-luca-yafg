@@ -23,8 +23,9 @@ public class MatchController {
     private CharacterView view;
     private final Floor floor;
     private boolean runGame = true;
+
     /**
-     * This enum define the right frame that the CharacterView have to draw. 
+     * This enum define the right frame that the CharacterView have to draw.
      *
      */
     public static enum MOVESET {
@@ -35,12 +36,14 @@ public class MatchController {
         this.view = view;
         this.floor = floor;
     }
+
     /**
      * This constant is used to adjust the collision when the character jump.
      */
     public static final int COLLISION_JUMP = 50;
     /**
-     * This constant is used to adjust the collision when a character collide with another character.
+     * This constant is used to adjust the collision when a character collide with
+     * another character.
      */
     public static final int COLLISION_BOUNDS = 125;
 
@@ -106,9 +109,12 @@ public class MatchController {
      * Updates the current position of the characters based on current speed and on
      * elapsed time using the flags in Character.
      * 
-     * @param c1 is the current player
-     * @param c2 is the enemy player
-     * @param elapsedSeconds since the previous call of the method
+     * @param c1
+     *                           is the current player
+     * @param c2
+     *                           is the enemy player
+     * @param elapsedSeconds
+     *                           since the previous call of the method
      */
     public void updateCharacterPosition(final Character c1, final Character c2, final double elapsedSeconds) {
         int horiz = 0;
@@ -127,7 +133,8 @@ public class MatchController {
         if (c1.isRight() && this.collisionsControlerRight(c1, c2)) {
             horiz = horiz + 3;
         }
-        c1.setX(this.clamp(c1.getX() + horiz * c1.getSpeed() * elapsedSeconds, 0, this.floor.getWidth() - (c1.getImageWidth() / 1.5)));
+        c1.setX(this.clamp(c1.getX() + horiz * c1.getSpeed() * elapsedSeconds, 0,
+                this.floor.getWidth() - (c1.getImageWidth() / 1.5)));
 
         if (c1.isUp() && !c1.getJumpStatement()) {
             MediaSound.Sounds.JUMP.playSound(Sounds.JUMP);
@@ -164,6 +171,8 @@ public class MatchController {
      *                           seconds passed from last main cycle
      * @param player
      *                           that will be drawn
+     * @throws FileNotFoundException
+     *                                   when images not found
      */
     public void drawPlayer(final double elapsedSeconds, final Character player) throws FileNotFoundException {
         List<Double> li = new LinkedList<>();
@@ -212,8 +221,11 @@ public class MatchController {
 
     /**
      * This method control the right collision of a character
-     * @param c1 current player
-     * @param c2 enemy player
+     * 
+     * @param c1
+     *               current player
+     * @param c2
+     *               enemy player
      * @return false if it isn't in collision
      */
     public final boolean collisionsControlerRight(final Character c1, final Character c2) {
@@ -229,8 +241,11 @@ public class MatchController {
 
     /**
      * This method control the left collision of a character
-     * @param c1 current player
-     * @param c2 enemy player
+     * 
+     * @param c1
+     *               current player
+     * @param c2
+     *               enemy player
      * @return false if it isn't in collision
      */
     public final boolean collisionsControlerLeft(final Character c1, final Character c2) {
@@ -246,13 +261,17 @@ public class MatchController {
 
     /**
      * This method control the jumping collision of a character
-     * @param c1 current player
-     * @param c2 enemy player
+     * 
+     * @param c1
+     *               current player
+     * @param c2
+     *               enemy player
      * @return false if it isn't in collision
      */
     public final boolean collisionsControlerJump(final Character c1, final Character c2) {
 
-        if (c1.getY() - MatchController.COLLISION_BOUNDS - MatchController.COLLISION_JUMP + c1.getImageHeight() < c2.getY() && c1.getJumpStatement()) {
+        if (c1.getY() - MatchController.COLLISION_BOUNDS - MatchController.COLLISION_JUMP + c1.getImageHeight() < c2.getY()
+                && c1.getJumpStatement()) {
             return false;
 
         }
@@ -261,9 +280,13 @@ public class MatchController {
     }
 
     /**
-     * This method control the collision of a character that go under a jumping character
-     * @param c1 current player
-     * @param c2 enemy player
+     * This method control the collision of a character that go under a jumping
+     * character
+     * 
+     * @param c1
+     *               current player
+     * @param c2
+     *               enemy player
      * @return false if it isn't in collision
      */
     public final boolean collisionsControlerUnder(final Character c1, final Character c2) {
@@ -278,8 +301,11 @@ public class MatchController {
 
     /**
      * This method determinate the character that is in the left
-     * @param x1 x of character 1
-     * @param x2 x of character 2
+     * 
+     * @param x1
+     *               x of character 1
+     * @param x2
+     *               x of character 2
      * @return true if character 1 is in the left of character 2
      */
     public final boolean determinateFirstCharacterPosition(final double x1, final double x2) {
@@ -291,9 +317,12 @@ public class MatchController {
      * it's between the edges of the Background, otherwise the minimum or max
      * position allowed.
      * 
-     * @param value is the current coordinate that is "clamped"
-     * @param minValue is the minimum value allowed
-     * @param maxValue is the maximum value allowed
+     * @param value
+     *                     is the current coordinate that is "clamped"
+     * @param minValue
+     *                     is the minimum value allowed
+     * @param maxValue
+     *                     is the maximum value allowed
      * @return the correct value
      */
     public double clamp(final double value, final double minValue, final double maxValue) {

@@ -9,7 +9,7 @@ package model;
 import javafx.scene.paint.Color;
 import view.gamefield.IndicatorView;
 
-public class Indicator{
+public class Indicator {
 
     public static final int MAX_CAPACITY = 100;
     public static final int MIN_CAPACITY = 0;
@@ -21,7 +21,9 @@ public class Indicator{
 
     /**
      * Indicator Costructor's
-     * @param player1 true if is the first player.
+     * 
+     * @param player1
+     *                    true if is the first player.
      */
     public Indicator(boolean player1) {
         this.currentHealthCapacity = 100;
@@ -31,6 +33,7 @@ public class Indicator{
 
     /**
      * get current health capacity
+     * 
      * @return int: currentHealtCapacity
      */
     public int getHealthCapacity() {
@@ -39,6 +42,7 @@ public class Indicator{
 
     /**
      * get current fury capacity
+     * 
      * @return int: currentFuryCapacity
      */
     public int getFuryCapacity() {
@@ -46,27 +50,34 @@ public class Indicator{
     }
 
     /**
-     * set current health capacity
+     * Set the capacity of the HealthBar
+     * 
+     * @param num
+     *                is the capacity
      */
     public void setHealthCapacity(int num) {
         this.currentHealthCapacity = num;
     }
 
     /**
-     * increase health
-     * @param num: value to add
+     * Increases health
+     * 
+     * @param num:
+     *                 value to add
      */
     public void increaseHealth(int num) {
         if (this.currentHealthCapacity + num >= MAX_CAPACITY) {
             this.currentHealthCapacity = MAX_CAPACITY;
-            return;
         }
-        this.currentHealthCapacity += num; 
+        this.currentHealthCapacity += num;
         this.progressBar.getHealthRectangle().setWidth(this.currentHealthCapacity);
     }
 
     /**
-     * increase fury
+     * Sets the fury capacity
+     * 
+     * @param num
+     *                is the num that has to be sets
      */
     public void setFuryCapacity(int num) {
         this.currentFuryCapacity += num;
@@ -78,8 +89,10 @@ public class Indicator{
     public void resetFury() {
         this.currentFuryCapacity = MIN_CAPACITY;
     }
+
     /**
      * get the progress bar
+     * 
      * @return IndicatorView
      */
     public IndicatorView getProgressBar() {
@@ -87,13 +100,15 @@ public class Indicator{
     }
 
     /**
-     * Update health value after damage 
-     * @param damage: value of damage
+     * Update health value after damage
+     * 
+     * @param damage:
+     *                    value of damage
      */
     public void updateHealth(int damage) {
-        if(this.currentHealthCapacity - damage <= MIN_CAPACITY) {
+        if (this.currentHealthCapacity - damage <= MIN_CAPACITY) {
             this.dead = true;
-        }else {
+        } else {
             this.currentHealthCapacity -= damage;
             this.progressBar.getHealthRectangle().setWidth(this.currentHealthCapacity);
             this.dead = false;
@@ -102,10 +117,12 @@ public class Indicator{
 
     /**
      * Update Fury after damage or attack
-     * @param num: value to increase
+     * 
+     * @param num:
+     *                 value to increase
      */
     public void updateFury(int num) {
-        if(this.currentFuryCapacity < MAX_CAPACITY) {
+        if (this.currentFuryCapacity < MAX_CAPACITY) {
             this.currentFuryCapacity += num;
             this.progressBar.getFuryRectangle().setWidth(this.currentFuryCapacity);
         }

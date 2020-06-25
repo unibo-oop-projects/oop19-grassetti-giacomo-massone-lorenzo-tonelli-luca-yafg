@@ -29,6 +29,7 @@ public class AnimatedImage {
     private List<Image> strongAtk;
     private List<Image> jump;
     private List<Image> dead;
+    private String relPath = "../../";
     private String idlePath = "src/main/resources/characters/player%d/idle/Idle_00%d.png";
     private String walkPath = "src/main/resources/characters/player%d/walk/Walk_00%d.png";
     private String lightAtkPath = "src/main/resources/characters/player%d/attack/Attack_00%d.png";
@@ -170,6 +171,10 @@ public class AnimatedImage {
             try {
                 return new Image(new FileInputStream(y));
             } catch (FileNotFoundException e) {
+                try {
+                    return new Image(new FileInputStream(relPath.concat(y)));
+                } catch (FileNotFoundException e1) {
+                }
             }
             return null;
         }).collect(Collectors.toList());
