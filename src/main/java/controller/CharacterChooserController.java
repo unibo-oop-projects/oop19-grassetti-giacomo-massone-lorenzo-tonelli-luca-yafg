@@ -1,3 +1,6 @@
+/**
+ * this class serves as a controller for the character chooser menu
+ */
 package controller;
 
 import java.io.FileInputStream;

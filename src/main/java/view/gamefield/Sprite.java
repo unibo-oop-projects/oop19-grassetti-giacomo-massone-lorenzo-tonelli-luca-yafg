@@ -22,26 +22,46 @@ public class Sprite {
         this.width = imageView.getFitWidth();
     }
 
+    /**
+     * @return width
+     */
     public double getWidth() {
         return width;
     }
 
+    /**
+     * set Image width.
+     * @param width the width
+     */
     protected void setWidth(final double width) {
         this.width = width;
     }
 
+    /**
+     * @return height
+     */
     public double getHeight() {
         return height;
     }
 
+    /**
+     * set height.
+     * @param height the height
+     */
     protected void setHeight(final double height) {
         this.height = height;
     }
 
+    /**
+     * @return Image width
+     */
     public double getImageWidth() {
         return this.image.getWidth();
     }
 
+    /**
+     * @return Image height
+     */
     public double getImageHeight() {
         return this.image.getHeight();
     }

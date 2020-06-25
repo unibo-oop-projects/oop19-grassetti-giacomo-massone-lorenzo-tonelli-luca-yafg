@@ -1,3 +1,6 @@
+/**
+ * this class serves as a controller for the main menu
+ */
 package controller;
 
 import java.util.HashMap;

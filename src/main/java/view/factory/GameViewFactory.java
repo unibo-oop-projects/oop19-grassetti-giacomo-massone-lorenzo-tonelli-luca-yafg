@@ -13,10 +13,18 @@ import view.gameview.GameView;
 
 public interface GameViewFactory {
 
-    public GameView getMainMenu(ObservableMap<String, Runnable> entries);
+    /**
+     * sets the view to the main menu.
+     * @param entries
+     * @return the {@link GameView} representing the main menu
+     */
+    GameView getMainMenu(ObservableMap<String, Runnable> entries);
 
-//    public GameView<T> getGameField(int fieldHight, int fieldWidth, Sprite character1, Sprite character2, final
-//            Sprite background, final Sprite floor, List<Rectangle> bars);
-
-    public GameView getCharacterChooser(final List<Pair<String, Image>>  characters, ObjectProperty<String> chosen);
+    /**
+     * sets the view to the character chooser menu.
+     * @param characters the list of characters present in a game
+     * @param chosen an ObjectProperty<String> containing the id of the chosen character
+     * @return the {@link GameView} representing the character chooser menu
+     */
+    GameView getCharacterChooser(List<Pair<String, Image>>  characters, ObjectProperty<String> chosen);
 }

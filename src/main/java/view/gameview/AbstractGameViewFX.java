@@ -1,6 +1,6 @@
 /**
- * This abstract {@link GameView} uses JavaFX Group as the root.
- * The update method needs to be implemented differently for every view.
+ * This abstract {@link GameView} uses JavaFX.
+ * The default update method does nothing.
  */
 package view.gameview;
 
@@ -15,6 +15,9 @@ public abstract class AbstractGameViewFX implements GameView {
         this.loader = new FXMLLoader(Main.getFXMLURL(layout.name().toLowerCase()));
     }
 
+    /**
+     * @return the {@link FXMLLoader} the implementation should use to change the Stage
+     */
     public final FXMLLoader getFXMLLoader() {
         return this.loader;
     }

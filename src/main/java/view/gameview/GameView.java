@@ -6,13 +6,15 @@ package view.gameview;
 public interface GameView {
 
     /**
-     * all the layouts needed for the game
+     * all the layouts needed for the game.
      */
     enum ViewLayouts {
         MAIN_MENU,
         CHARACTER_CHOOSER,
-        GAME_FIELD;
     }
 
+    /**
+     * a method that can be used to update the view.
+     */
     void update();
 }
