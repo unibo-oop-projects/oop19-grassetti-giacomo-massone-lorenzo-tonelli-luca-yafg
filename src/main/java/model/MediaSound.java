@@ -13,18 +13,20 @@ import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
 public abstract class MediaSound {
-
+    static String relPath = "../../";
     public static enum Sounds {
-        L_ATTACK("src/main/resources/sounds/l_attack.mp3"), S_ATTACK("src/main/resources/sounds/s_attack.mp3"), L_HIT(
-                "src/main/resources/sounds/oof.mp3"), S_HIT(
-                        "src/main/resources/sounds/oof_errape.mp3"), JUMP("src/main/resources/sounds/jump.wav"), MUSIC_FIGHT(
-                                "src/main/resources/sounds/musicFight.mp3"), MUSIC_MENU(
-                                        "src/main/resources/sounds/musicMenu.mp3"), DEATH(
-                                                "src/main/resources/sounds/death.mp3"), SPECIAL_MOVE_0(
-                                                        "src/main/resources/sounds/s_move_0.wav"), SPECIAL_MOVE_1(
-                                                                "src/main/resources/sounds/s_move_1.wav"), SPECIAL_MOVE_2(
-                                                                        "src/main/resources/sounds/s_move_2.wav"), SPECIAL_MOVE_3(
-                                                                                "src/main/resources/sounds/s_move_3.wav");
+        L_ATTACK(relPath + "src/main/resources/sounds/l_attack.mp3"),
+        S_ATTACK(relPath + "src/main/resources/sounds/s_attack.mp3"),
+        L_HIT(relPath + "src/main/resources/sounds/oof.mp3"),
+        S_HIT(relPath + "src/main/resources/sounds/oof_errape.mp3"),
+        JUMP(relPath + "src/main/resources/sounds/jump.wav"),
+        MUSIC_FIGHT(relPath + "src/main/resources/sounds/musicFight.mp3"),
+        MUSIC_MENU(relPath + "src/main/resources/sounds/musicMenu.mp3"),
+        DEATH(relPath + "src/main/resources/sounds/death.mp3"), 
+        SPECIAL_MOVE_0(relPath + "src/main/resources/sounds/s_move_0.wav"), 
+        SPECIAL_MOVE_1(relPath + "src/main/resources/sounds/s_move_1.wav"), 
+        SPECIAL_MOVE_2(relPath + "src/main/resources/sounds/s_move_2.wav"),
+        SPECIAL_MOVE_3(relPath + "src/main/resources/sounds/s_move_3.wav");
 
         private String sound;
         private MediaPlayer mp;
