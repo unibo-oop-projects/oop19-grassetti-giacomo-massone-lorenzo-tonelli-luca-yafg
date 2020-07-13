@@ -17,16 +17,19 @@ plugins {
 }
 
 sourceSets {
-	main {
-		resources {
-			srcDirs("resources")
-			}
-		}
-   test {
-		resources {
-			srcDirs("resources")
-			}
-		}
+    main {
+        resources {
+            srcDirs("resources")
+        }
+    }
+    test {
+        java{
+           srcDirs("src/main/java")
+        }
+        resources {
+            srcDirs("resources")
+        }
+    }
 }
 repositories {
     jcenter() // Contains the whole Maven Central + other stuff
@@ -55,8 +58,8 @@ dependencies {
     
     // JUnit API and testing engine
     implementation("org.junit.jupiter:junit-jupiter-api:5.7.0-M1")
-    testImplementation("org.junit.jupiter:junit-jupiter-api:5.5.2")
-    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.5.2")
+    testImplementation("org.junit.jupiter:junit-jupiter-api:5.7.0-M1")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.7.0-M1")
    
     // ini4j API
    	implementation("org.ini4j:ini4j:0.5.4")
